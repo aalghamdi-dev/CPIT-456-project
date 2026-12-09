@@ -1,6 +1,6 @@
 # Loan Desk Estimator
 
-A small, offline browser tool for comparing Basic COCOMO I with the COCOMO II Early Design model using a campus equipment-loan system as the case study.
+A small, browser tool for comparing Basic COCOMO I with the COCOMO II Early Design model using a campus equipment-loan system as the case study.
 
 ## Run it
 
