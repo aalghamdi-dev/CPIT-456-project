@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan desk estimator · CPIT-456</title>
+<style>
+:root{--ink:#183638;--muted:#506667;--green:#006c64;--blue:#48648b;--line:#cbd7d2;--paper:#f4f5ef;--surface:#fff;--pale:#e2f0e9;--error:#982f22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Segoe UI",Arial,sans-serif}
+header{background:#183d3d;color:#fff}
+.mast,main,footer{max-width:1192px;margin:auto;padding-inline:32px}
+.mast{display:flex;align-items:center;justify-content:space-between;padding-block:14px;font-size:.91rem}
+.brand{display:flex;gap:11px;align-items:center;font-weight:650}
+.mark{width:22px;height:21px;background:linear-gradient(to top,#a2d9bb 42%,transparent 42%) left/5px 100% no-repeat,linear-gradient(to top,#a2d9bb 70%,transparent 70%) center/5px 100% no-repeat,linear-gradient(to top,#a2d9bb 100%,transparent 100%) right/5px 100% no-repeat}
+.mast span:last-child{font-variant-numeric:tabular-nums}
+.intro{padding:28px 0 23px}
+h1,h2,h3,p{margin:0}
+h1{font:500 clamp(2.25rem,4.5vw,3.7rem)/1.12 Georgia,serif;letter-spacing:-.045em}
+.intro p{margin-top:9px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(300px,.83fr) minmax(440px,1.5fr);gap:22px;align-items:start}
+.card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:24px}
+h2{font:500 1.54rem/1.25 Georgia,serif}
+h3{font-size:.95rem;font-weight:650}
+.card-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+button,select,input{font:inherit;color:inherit}
+button{background:transparent;color:var(--green);border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0;font-size:.88rem}
+button:hover{color:var(--ink)}
+input,select{background:#fff;border:1px solid #9eaead;border-radius:4px;padding:6px 9px;min-width:0;max-width:100%;font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid #30867c;outline-offset:3px}
+[aria-invalid=true]{border-color:var(--error);background:#fff6f3}
+.inputs{margin:18px 0 0;display:grid;gap:8px}
+.inputrow{display:grid;grid-template-columns:1fr 91px;align-items:center;gap:8px;font-size:.93rem}
+.inputrow input{text-align:right;width:100%}
+.small,.note{font-size:.84rem;color:var(--muted)}
+.section-label{display:flex;justify-content:space-between;color:var(--muted);font-size:.81rem;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:6px}
+.settings{border-top:1px solid var(--line);padding-top:14px;margin-top:17px;display:grid;gap:13px}
+.setting{display:grid;gap:4px;font-size:.91rem;font-weight:600}
+.setting select,.setting input{font-weight:400;width:100%}
+.error{margin-top:10px;color:var(--error);font-size:.87rem}
+[hidden],.error:empty{display:none!important}
+.results{display:grid;gap:15px}
+.size{border-radius:4px;background:var(--pale);color:#174d43;padding:4px 9px;font-size:.87rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chart{background:#f1f6f2;border-radius:6px;padding:16px 18px 18px;margin:19px 0}
+.chart h3{margin-bottom:14px}
+.series{display:grid;grid-template-columns:85px 1fr 67px;align-items:center;gap:12px;font-size:.88rem;margin-top:10px}
+.track{height:12px;background:#dce6e0;border-radius:2px;overflow:hidden}
+.bar{height:100%;background:var(--blue)}
+.series:last-child .bar{background:var(--green)}
+.number,td{font-variant-numeric:tabular-nums;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:right;padding:12px 5px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left;padding-left:0}
+thead th{font-size:.83rem;color:var(--muted);font-weight:600}
+tbody th{font-weight:400}
+tbody tr:last-child th,tbody tr:last-child td{font-weight:650}
+#finding{margin-top:16px;font-size:.97rem;color:#19584e}
+#placeholder{padding:24px 0;color:var(--error)}
+details{background:#fff;border:1px solid var(--line);border-radius:8px}
+summary{cursor:pointer;padding:13px 18px;font-weight:600}
+.detail{padding:0 18px 16px;font-size:.92rem}
+.detail p+p{margin-top:10px}
+a{color:var(--green);text-underline-offset:2px}
+footer{font-size:.82rem;color:var(--muted);padding-block:22px 30px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.mast,main,footer{padding-inline:18px}.intro{padding-top:22px}.card{padding:19px}.results{gap:12px}.layout{gap:14px}}
+@media(max-width:420px){.series{grid-template-columns:74px 1fr 55px;gap:7px}th,td{font-size:.86rem;padding:10px 2px}.card-title{flex-wrap:wrap}.size{font-size:.81rem}}
+</style>
+</head>
+<body>
+<header><div class="mast"><div class="brand"><span class="mark" aria-hidden="true"></span>Software estimation</div><span>CPIT-456</span></div></header>
+<main>
+<div class="intro"><h1>Loan desk estimator</h1><p>Compare two COCOMO estimates for a campus equipment-loan system. Edit an assumption to see the change.</p></div>
+<div class="layout">
+<section class="card" aria-labelledby="inputs-heading">
+<div class="card-title"><h2 id="inputs-heading">Case assumptions</h2><button type="button" id="restore">Restore baseline</button></div>
+<form id="case-form" novalidate>
+<div class="inputs"><div class="section-label"><span>Software module</span><span>New LOC</span></div>
+<label class="inputrow">Equipment catalog<input id="catalog" type="number" required min="0" max="1000000" step="1" value="900" aria-label="Equipment catalog lines of code"></label>
+<label class="inputrow">Reservations<input id="reservations" type="number" required min="0" max="1000000" step="1" value="1350" aria-label="Reservations lines of code"></label>
+<label class="inputrow">Checkout and returns<input id="loans" type="number" required min="0" max="1000000" step="1" value="1750" aria-label="Checkout and returns lines of code"></label>
+<label class="inputrow">Loan history<input id="history" type="number" required min="0" max="1000000" step="1" value="800" aria-label="Loan history lines of code"></label>
+</div>
+<div class="settings">
+<label class="setting">Labor rate (SAR per person-month)<input id="rate" type="number" required min="0.01" max="1000000" step="0.01" value="14000"></label>
+<label class="setting">COCOMO I development mode<select id="mode"><option value="organic">Organic</option><option value="semidetached">Semi-detached</option><option value="embedded">Embedded</option></select></label>
+<label class="setting">COCOMO II team experience (PREX)<select id="experience"><option value="1.12">Low · 1.12</option><option selected value="1">Nominal · 1.00</option><option value="0.87">High · 0.87</option></select></label>
+</div>
+<p class="error" role="alert" id="error"></p>
+</form>
+</section>
+<div class="results">
+<section class="card" id="comparison" aria-labelledby="results-heading">
+<div class="card-title"><h2 id="results-heading">Model comparison</h2><span class="size" id="size"></span></div>
+<div id="placeholder" hidden>Estimates will appear when the inputs are valid.</div>
+<div id="values">
+<div class="chart"><h3>Development effort <span class="small">(person-months)</span></h3>
+<div class="series"><span>COCOMO I</span><div class="track" aria-hidden="true"><div class="bar" id="bar1"></div></div><span class="number" id="effort1"></span></div>
+<div class="series"><span>COCOMO II</span><div class="track" aria-hidden="true"><div class="bar" id="bar2"></div></div><span class="number" id="effort2"></span></div>
+</div>
+<table aria-label="Estimated duration, staffing and labor cost"><thead><tr><th scope="col">Estimate</th><th scope="col">I · Basic</th><th scope="col">II · Early Design</th></tr></thead>
+<tbody><tr><th scope="row">Duration (months)</th><td id="time1"></td><td id="time2"></td></tr>
+<tr><th scope="row">Average staff (FTE)</th><td id="staff1"></td><td id="staff2"></td></tr>
+<tr><th scope="row">Labor cost (SAR)</th><td id="cost1"></td><td id="cost2"></td></tr></tbody></table>
+<p id="finding" aria-live="polite" aria-atomic="true"></p></div>
+</section>
+<details><summary>How the estimates work</summary><div class="detail">
+<p>Add the four module sizes and divide by 1,000 to get KLOC. Count new, delivered logical source lines. Exclude comments and third-party code. The starting sizes and labor rate are assumptions for this case.</p>
+<p>Basic COCOMO uses a pair of effort coefficients for each development mode. The baseline assumes a small team familiar with internal loan procedures. The Early Design calculation uses the 2000 calibration, with all five scale factors at nominal and a normal schedule.</p>
+<p id="equations"></p>
+<p>PREX represents experience with the application, platform and development tools. The other Early Design effort multipliers stay at 1.00. Both models divide effort by months for average full-time equivalent staff (FTE) and multiply effort by the labor rate for cost. Costs exclude equipment purchases and ongoing support.</p>
+<p>Model sources · <a href="https://ocw.mit.edu/courses/16-851-satellite-engineering-fall-2003/5d9af82827551ee0b09dfb50b5053a57_l16_software.pdf">MIT Basic COCOMO lecture</a> and <a href="https://info.usherbrooke.ca/llavoie/enseignement/References/CocomoII_Model_Manual.pdf">USC COCOMO II manual, §1.2 and tables 62–63</a>.</p>
+</div></details>
+</div></div></main>
+<footer>Albaraa Alghamdi · CPIT-456 course project</footer>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const form = byId("case-form");
+const moduleFields = ["catalog", "reservations", "loans", "history"].map(byId);
+const numericFields = [...moduleFields, byId("rate")];
+const modes = {
+  organic: {a: 2.4, b: 1.05, d: 0.38},
+  semidetached: {a: 3.0, b: 1.12, d: 0.35},
+  embedded: {a: 3.6, b: 1.20, d: 0.32}
+};
+const nominalScaleFactors = [3.72, 3.04, 4.24, 3.29, 4.68];
+const exponent = 0.91 + 0.01 * nominalScaleFactors.reduce((sum, value) => sum + value, 0);
+const scheduleExponent = 0.28 + 0.2 * (exponent - 0.91);
+const format = (n, digits) => n.toLocaleString("en-US", {minimumFractionDigits: digits, maximumFractionDigits: digits});
+
+function compare() {
+  const size = moduleFields.reduce((sum, field) => sum + field.valueAsNumber, 0);
+  const kloc = size / 1000;
+  const {a, b, d} = modes[byId("mode").value];
+  const experience = Number(byId("experience").value);
+  byId("equations").textContent = "For the selected mode, Basic effort = " + a + " × KLOC^" + b + " and months = 2.5 × effort^" + d + ". Early Design effort = 2.94 × KLOC^" + exponent.toFixed(4) + " × " + experience.toFixed(2) + " and months = 3.67 × effort^" + scheduleExponent.toFixed(5) + ".";
+  let error = "";
+  for (const field of numericFields) {
+    field.removeAttribute("aria-describedby");
+    field.setAttribute("aria-invalid", String(!field.validity.valid));
+    if (!field.validity.valid) {
+      field.setAttribute("aria-describedby", "error");
+      if (!error) error = field.id === "rate"
+        ? "Enter a labor rate from 0.01 to 1,000,000 SAR, with up to two decimal places."
+        : "Enter a whole number from 0 to 1,000,000 for each module.";
+    }
+  }
+  if (!error && size === 0) {
+    error = "Enter at least one line of code across the four modules.";
+    moduleFields.forEach(field => { field.setAttribute("aria-invalid", "true"); field.setAttribute("aria-describedby", "error"); });
+  }
+  byId("error").textContent = error;
+  byId("values").hidden = Boolean(error);
+  byId("placeholder").hidden = !error;
+  byId("size").hidden = Boolean(error);
+  if (error) return;
+  byId("size").textContent = format(size, 0) + " LOC · " + format(kloc, 3) + " KLOC";
+  const basic = a * kloc ** b;
+  const early = 2.94 * kloc ** exponent * experience;
+  const estimates = [[basic, 2.5 * basic ** d], [early, 3.67 * early ** scheduleExponent]];
+  const rate = byId("rate").valueAsNumber;
+  estimates.forEach(([effort, duration], index) => {
+    const suffix = index + 1;
+    byId("effort" + suffix).textContent = format(effort, 2);
+    byId("time" + suffix).textContent = format(duration, 2);
+    byId("staff" + suffix).textContent = format(effort / duration, 2);
+    byId("cost" + suffix).textContent = format(effort * rate, 0);
+    byId("bar" + suffix).style.width = (100 * effort / Math.max(basic, early)) + "%";
+  });
+  const difference = 100 * (early / basic - 1);
+  byId("finding").textContent = "Early Design estimates " + format(Math.abs(difference), 1) + "% " + (difference >= 0 ? "more" : "less") + " effort than Basic COCOMO.";
+}
+form.addEventListener("input", compare);
+form.addEventListener("submit", event => event.preventDefault());
+byId("restore").addEventListener("click", () => { form.reset(); compare(); });
+compare();
+</script></body></html>
