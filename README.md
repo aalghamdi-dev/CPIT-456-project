@@ -1,16 +1,25 @@
 # Loan Desk Estimator
 
-A small, browser tool for comparing Basic COCOMO I with the COCOMO II Early Design model using a campus equipment-loan system as the case study.
+A browser tool for comparing **Basic COCOMO I** with the **COCOMO II Early Design** model using a campus equipment-loan system as the case study (`CPIT-456`).
 
 ## Run it
 
 Download or clone this repository, then open `loan-desk-estimator.html` in a modern browser. No installation, server, or internet connection is needed.
 
-## Use it
+## Features
 
-Edit the estimated new lines of code for each module, the monthly labor rate in SAR, or the model assumptions. The page calculates effort, duration, average staffing, and estimated labor cost for both models. Choose **Restore baseline** to return to the example values.
+- **Module breakdown & custom modules:** Edit estimated new logical LOC for each module, view each module's percentage share of total size, or add/remove modules dynamically.
+- **Quick scenarios:** Switch between **Baseline (4.8 KLOC)**, **Tight & complex**, and **Large scale (20 KLOC)** presets, or click **Restore baseline** to reset.
+- **Full COCOMO I & II controls:** Choose the COCOMO I development mode (`Organic`, `Semi-detached`, `Embedded`), select COCOMO II `PREX` across the 7-point rating scale, and expand **Advanced COCOMO II parameters** to adjust all 5 Scale Factors (`PREC`, `FLEX`, `RESL`, `TEAM`, `PMAT`) and the remaining 6 Early Design Effort Multipliers (`RCPX`, `RUSE`, `PDIF`, `PERS`, `FCIL`, `SCED`).
+- **Visual & tabular comparison:** View side-by-side effort and labor cost bars, a difference column (`II vs I`) across every metric, a live SVG **Size sensitivity curve** (`KLOC vs. Effort`), live substituted formulas in **How the estimates work**, and a **Print / PDF** view.
 
-The starting case uses 4,800 LOC across four modules and a labor rate of SAR 14,000 per person-month. These are illustrative project assumptions, not measured results. COCOMO II uses nominal scale factors and lets you vary the team experience multiplier (PREX).
+## Verify calculations
+
+Run the included Node.js verification script to check the COCOMO I and COCOMO II Early Design formulas inside `loan-desk-estimator.html`:
+
+```sh
+node verify-cocomo.mjs
+```
 
 ## References
 

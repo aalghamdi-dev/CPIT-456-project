@@ -3,175 +3,2612 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loan desk estimator · CPIT-456</title>
+<meta name="color-scheme" content="light">
+<title>Loan Desk Estimator · Software Estimation (CPIT-456)</title>
+<script>
+try {
+  const savedTheme = localStorage.getItem("ldes-theme");
+  if (savedTheme === "dark" || savedTheme === "light") {
+    document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+    document.documentElement.dataset.theme = savedTheme;
+  }
+} catch (_) {}
+</script>
 <style>
-:root{--ink:#183638;--muted:#506667;--green:#006c64;--blue:#48648b;--line:#cbd7d2;--paper:#f4f5ef;--surface:#fff;--pale:#e2f0e9;--error:#982f22}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Segoe UI",Arial,sans-serif}
-header{background:#183d3d;color:#fff}
-.mast,main,footer{max-width:1192px;margin:auto;padding-inline:32px}
-.mast{display:flex;align-items:center;justify-content:space-between;padding-block:14px;font-size:.91rem}
-.brand{display:flex;gap:11px;align-items:center;font-weight:650}
-.mark{width:22px;height:21px;background:linear-gradient(to top,#a2d9bb 42%,transparent 42%) left/5px 100% no-repeat,linear-gradient(to top,#a2d9bb 70%,transparent 70%) center/5px 100% no-repeat,linear-gradient(to top,#a2d9bb 100%,transparent 100%) right/5px 100% no-repeat}
-.mast span:last-child{font-variant-numeric:tabular-nums}
-.intro{padding:28px 0 23px}
-h1,h2,h3,p{margin:0}
-h1{font:500 clamp(2.25rem,4.5vw,3.7rem)/1.12 Georgia,serif;letter-spacing:-.045em}
-.intro p{margin-top:9px;color:var(--muted)}
-.layout{display:grid;grid-template-columns:minmax(300px,.83fr) minmax(440px,1.5fr);gap:22px;align-items:start}
-.card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:24px}
-h2{font:500 1.54rem/1.25 Georgia,serif}
-h3{font-size:.95rem;font-weight:650}
-.card-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-button,select,input{font:inherit;color:inherit}
-button{background:transparent;color:var(--green);border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0;font-size:.88rem}
-button:hover{color:var(--ink)}
-input,select{background:#fff;border:1px solid #9eaead;border-radius:4px;padding:6px 9px;min-width:0;max-width:100%;font-variant-numeric:tabular-nums}
-:focus-visible{outline:3px solid #30867c;outline-offset:3px}
-[aria-invalid=true]{border-color:var(--error);background:#fff6f3}
-.inputs{margin:18px 0 0;display:grid;gap:8px}
-.inputrow{display:grid;grid-template-columns:1fr 91px;align-items:center;gap:8px;font-size:.93rem}
-.inputrow input{text-align:right;width:100%}
-.small,.note{font-size:.84rem;color:var(--muted)}
-.section-label{display:flex;justify-content:space-between;color:var(--muted);font-size:.81rem;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:6px}
-.settings{border-top:1px solid var(--line);padding-top:14px;margin-top:17px;display:grid;gap:13px}
-.setting{display:grid;gap:4px;font-size:.91rem;font-weight:600}
-.setting select,.setting input{font-weight:400;width:100%}
-.error{margin-top:10px;color:var(--error);font-size:.87rem}
-[hidden],.error:empty{display:none!important}
-.results{display:grid;gap:15px}
-.size{border-radius:4px;background:var(--pale);color:#174d43;padding:4px 9px;font-size:.87rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-.chart{background:#f1f6f2;border-radius:6px;padding:16px 18px 18px;margin:19px 0}
-.chart h3{margin-bottom:14px}
-.series{display:grid;grid-template-columns:85px 1fr 67px;align-items:center;gap:12px;font-size:.88rem;margin-top:10px}
-.track{height:12px;background:#dce6e0;border-radius:2px;overflow:hidden}
-.bar{height:100%;background:var(--blue)}
-.series:last-child .bar{background:var(--green)}
-.number,td{font-variant-numeric:tabular-nums;text-align:right}
-table{width:100%;border-collapse:collapse;font-size:.95rem}
-th,td{text-align:right;padding:12px 5px;border-bottom:1px solid var(--line)}
-th:first-child{text-align:left;padding-left:0}
-thead th{font-size:.83rem;color:var(--muted);font-weight:600}
-tbody th{font-weight:400}
-tbody tr:last-child th,tbody tr:last-child td{font-weight:650}
-#finding{margin-top:16px;font-size:.97rem;color:#19584e}
-#placeholder{padding:24px 0;color:var(--error)}
-details{background:#fff;border:1px solid var(--line);border-radius:8px}
-summary{cursor:pointer;padding:13px 18px;font-weight:600}
-.detail{padding:0 18px 16px;font-size:.92rem}
-.detail p+p{margin-top:10px}
-a{color:var(--green);text-underline-offset:2px}
-footer{font-size:.82rem;color:var(--muted);padding-block:22px 30px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.mast,main,footer{padding-inline:18px}.intro{padding-top:22px}.card{padding:19px}.results{gap:12px}.layout{gap:14px}}
-@media(max-width:420px){.series{grid-template-columns:74px 1fr 55px;gap:7px}th,td{font-size:.86rem;padding:10px 2px}.card-title{flex-wrap:wrap}.size{font-size:.81rem}}
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-subtle: #F1F5F9;
+  --surface-hover: #F8FAFC;
+  --text: #172033;
+  --text-secondary: #64748B;
+  --accent-primary: #2563EB;
+  --accent-primary-soft: #EFF6FF;
+  --accent-secondary: #0F766E;
+  --accent-secondary-soft: #F0FDFA;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --success: #16A34A;
+  --success-soft: #F0FDF4;
+  --warning: #D97706;
+  --warning-soft: #FFFBEB;
+  --error: #DC2626;
+  --error-soft: #FEF2F2;
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --surface: #111827;
+  --surface-subtle: #1E293B;
+  --surface-hover: #172133;
+  --text: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --accent-primary: #3B82F6;
+  --accent-primary-soft: rgba(59, 130, 246, 0.14);
+  --accent-secondary: #14B8A6;
+  --accent-secondary-soft: rgba(20, 184, 166, 0.14);
+  --border: #1F2937;
+  --border-strong: #334155;
+  --success: #22C55E;
+  --success-soft: rgba(34, 197, 94, 0.12);
+  --warning: #F59E0B;
+  --warning-soft: rgba(245, 158, 11, 0.12);
+  --error: #F87171;
+  --error-soft: rgba(248, 113, 113, 0.12);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p, figure { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden], .error:empty { display: none !important; }
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Header */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner, .main-wrap, .app-footer {
+  max-inline-size: 1280px;
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+
+.header-inner {
+  min-block-size: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 7px;
+  background: var(--accent-primary);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.course-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: 36px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-xs);
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+}
+
+.btn:active { transform: translateY(0.5px); }
+
+.btn-primary {
+  background: #2563EB;
+  border-color: #2563EB;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #1D4ED8;
+  border-color: #1D4ED8;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--accent-primary);
+  padding-inline: 6px;
+}
+
+.btn-ghost:hover {
+  background: var(--accent-primary-soft);
+  border-color: transparent;
+}
+
+/* Intro */
+.page-intro {
+  padding-block: 26px 22px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.page-intro h1 {
+  font-size: clamp(1.875rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.page-intro p {
+  margin-block-start: 6px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  max-inline-size: 68ch;
+}
+
+.size-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.size-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--accent-secondary);
+}
+
+/* Main two-column workspace + full-width analytics band */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.analytics-band {
+  margin-block-start: 24px;
+  display: grid;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 22px;
+  min-width: 0;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 18px;
+}
+
+.panel-head h2 {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.section-block + .section-block {
+  margin-block-start: 22px;
+  padding-block-start: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.block-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 10px;
+}
+
+.block-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.block-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scenarios */
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.scenario-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 11px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-align: left;
+  min-block-size: 64px;
+}
+
+.scenario-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+
+.scenario-card[aria-pressed="true"] {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+  box-shadow: 0 0 0 1px var(--accent-primary);
+}
+
+.scenario-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.scenario-sub {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.scenario-card[aria-pressed="true"] .scenario-name {
+  color: var(--accent-primary);
+}
+
+/* Form Controls */
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+
+input, select {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  min-block-size: 38px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+input:hover, select:hover {
+  border-color: var(--text-secondary);
+}
+
+[aria-invalid="true"] {
+  border-color: var(--error) !important;
+  background: var(--error-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .scenario-card, input, select, .bar, .kpi-card {
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, width 0.25s ease-out;
+  }
+}
+
+/* Module Editor */
+.module-list {
+  display: grid;
+  gap: 8px;
+}
+
+.module-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 11px;
+  background: var(--surface-hover);
+  display: grid;
+  gap: 7px;
+}
+
+.module-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 108px auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.module-name-input {
+  border-color: transparent;
+  background: transparent;
+  padding: 4px 6px;
+  min-block-size: 32px;
+  font-weight: 500;
+  font-size: 14px;
+  width: 100%;
+}
+
+.module-name-input:hover {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.module-name-input:focus {
+  background: var(--surface);
+  border-color: var(--accent-primary);
+}
+
+.loc-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.loc-input {
+  text-align: right;
+  width: 100%;
+  padding-inline-end: 36px;
+  min-block-size: 34px;
+  font-weight: 500;
+}
+
+.loc-unit {
+  position: absolute;
+  inset-inline-end: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.remove-module {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 30px;
+  block-size: 30px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.remove-module:hover {
+  color: var(--error);
+  background: var(--error-soft);
+  border-color: rgba(220, 38, 38, 0.25);
+}
+
+.module-bar-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.module-track {
+  block-size: 5px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.module-fill {
+  block-size: 100%;
+  background: var(--accent-primary);
+  border-radius: 999px;
+  width: 0;
+}
+
+.share {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  min-inline-size: 42px;
+  text-align: right;
+}
+
+/* Rate & Drivers */
+.field-group {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.currency-wrap {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.currency-wrap:focus-within {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 1px;
+  border-color: var(--accent-primary);
+}
+
+.currency-wrap.is-invalid {
+  border-color: var(--error);
+  background: var(--error-soft);
+}
+
+.currency-prefix {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 11px;
+  background: var(--surface-subtle);
+  border-inline-end: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.currency-wrap input {
+  border: 0;
+  border-radius: 0;
+  flex: 1;
+  background: transparent;
+}
+
+.currency-wrap input:focus-visible { outline: none; }
+
+.currency-suffix {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Toggletips */
+.tip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.tip-btn:hover {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.tip-popover {
+  max-inline-size: 290px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--text);
+  color: var(--surface);
+  font-size: 12.5px;
+  line-height: 1.45;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+}
+
+@supports (position-area: block-end) {
+  .tip-popover {
+    inset: auto;
+    margin: 6px 0 0 0;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+/* Collapsible Advanced */
+.advanced-details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-hover);
+}
+
+.advanced-details summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 11px 13px;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.advanced-details summary::-webkit-details-marker { display: none; }
+
+.summary-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chevron {
+  inline-size: 15px;
+  block-size: 15px;
+  color: var(--text-secondary);
+  transition: transform 0.16s ease;
+}
+
+details[open] .chevron { transform: rotate(90deg); }
+
+.summary-badges {
+  display: inline-flex;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.advanced-body {
+  padding: 2px 13px 14px;
+  display: grid;
+  gap: 14px;
+}
+
+.adv-group-title {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding-block-end: 6px;
+  border-bottom: 1px solid var(--border);
+  margin-block-end: 8px;
+}
+
+.adv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.adv-item {
+  display: grid;
+  gap: 4px;
+}
+
+.adv-item label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.adv-item select {
+  min-block-size: 34px;
+  padding: 5px 8px;
+  font-size: 12.5px;
+}
+
+.error {
+  margin-block-end: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  background: var(--error-soft);
+  color: var(--error);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.module-footer {
+  margin-block-start: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.custom-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+/* Results Dashboard */
+.results-col {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.model-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.dot-i { inline-size: 9px; block-size: 9px; border-radius: 50%; background: var(--accent-primary); }
+.dot-ii { inline-size: 9px; block-size: 9px; border-radius: 50%; background: var(--accent-secondary); }
+
+/* 4 KPI Cards */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  padding: 16px 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kpi-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kpi-icon {
+  inline-size: 30px;
+  block-size: 30px;
+  border-radius: 7px;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.kpi-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.kpi-unit {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.delta-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+}
+
+.delta-badge.is-higher {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.delta-badge.is-lower {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.kpi-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-block-start: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.kpi-model {
+  display: grid;
+  gap: 2px;
+}
+
+.kpi-model-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.kpi-num {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Automated Insights Banner */
+.insight-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: var(--shadow-xs);
+}
+
+.insight-icon {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+  margin-block-start: 2px;
+}
+
+.insight-body {
+  display: grid;
+  gap: 3px;
+}
+
+.insight-heading {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.insight-text {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Comparison Charts Card */
+.viz-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.card-title-sm {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.card-subtitle-sm {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-block-start: 2px;
+}
+
+.bar-metrics {
+  display: grid;
+  gap: 16px;
+  margin-block-start: 16px;
+}
+
+.bar-group {
+  display: grid;
+  gap: 7px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-hover);
+}
+
+.bar-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.bar-series {
+  display: grid;
+  grid-template-columns: 112px 1fr 105px;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.bar-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.track {
+  block-size: 10px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.bar {
+  block-size: 100%;
+  border-radius: 999px;
+  width: 0;
+}
+
+.bar-i { background: var(--accent-primary); }
+.bar-ii { background: var(--accent-secondary); }
+
+.bar-val {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Comparison Table */
+.table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+table {
+  width: 100%;
+  min-inline-size: 620px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+th, td {
+  padding: 12px 16px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+th:first-child, td:first-child {
+  text-align: left;
+  white-space: normal;
+}
+
+thead th {
+  background: var(--surface-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-block: 11px;
+}
+
+tbody tr:last-child th, tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover {
+  background: var(--surface-hover);
+}
+
+tbody th {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.model-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.diff-higher { color: var(--warning); font-weight: 600; }
+.diff-lower { color: var(--success); font-weight: 600; }
+.diff-even { color: var(--text-secondary); }
+
+/* SVG Sensitivity Curve */
+.svg-wrap {
+  position: relative;
+  margin-block-start: 14px;
+}
+
+.curve-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--surface-hover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: crosshair;
+}
+
+.svg-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--text);
+  color: var(--surface);
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+  z-index: 5;
+}
+
+.curve-caption {
+  margin-block-start: 8px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+/* Methodology Details */
+.explain-details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.explain-details summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 15px 20px;
+  font-size: 15px;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.explain-details summary::-webkit-details-marker { display: none; }
+
+.explain-body {
+  padding: 0 20px 18px;
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.explain-body strong { color: var(--text); }
+
+.calc-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+  color: var(--text);
+}
+
+.calc-line {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.explain-body a {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.placeholder-box {
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 36px 24px;
+  text-align: center;
+  color: var(--error);
+  font-weight: 500;
+}
+
+/* Footer */
+.app-footer {
+  padding-block: 28px 34px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.print-only-header { display: none; }
+
+/* Responsive */
+@media (max-width: 1040px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-inner, .main-wrap, .app-footer { padding-inline: 16px; }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .scenario-grid { grid-template-columns: 1fr; }
+  .adv-grid { grid-template-columns: 1fr; }
+  .panel { padding: 16px; }
+  .bar-series { grid-template-columns: 96px 1fr 86px; gap: 8px; }
+}
+
+@media (max-width: 440px) {
+  .module-row { grid-template-columns: minmax(0, 1fr) 92px auto; }
+  .kpi-values { grid-template-columns: 1fr; gap: 8px; }
+  th, td { padding: 9px 10px; font-size: 12.5px; }
+}
+
+/* Dedicated Print / PDF Stylesheet */
+@media print {
+  :root, :root[data-theme="dark"] {
+    color-scheme: light !important;
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-subtle: #F8FAFC;
+    --surface-hover: #FFFFFF;
+    --text: #111827;
+    --text-secondary: #4B5563;
+    --accent-primary: #2563EB;
+    --accent-secondary: #0F766E;
+    --border: #D1D5DB;
+    --border-strong: #9CA3AF;
+  }
+
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111827 !important;
+    font-size: 10pt;
+  }
+
+  .app-header, .header-actions, .scenario-grid, .block-actions, .remove-module,
+  .module-footer, .screen-only, #add-module, #restore, .tip-btn, .tip-popover,
+  .svg-tooltip, .page-intro .size-pill {
+    display: none !important;
+  }
+
+  .print-only-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #172033;
+    padding-block-end: 10px;
+    margin-block-end: 14px;
+  }
+
+  .print-only-header h2 { font-size: 15pt; margin: 0; }
+  .print-meta { font-size: 9pt; color: #4B5563; text-align: right; }
+
+  .main-wrap, .app-footer {
+    max-inline-size: none;
+    padding-inline: 0;
+  }
+
+  .page-intro { padding-block: 0 12px; }
+  .page-intro h1 { font-size: 18pt; }
+  .page-intro p { font-size: 10pt; }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .analytics-band {
+    margin-block-start: 14px;
+    gap: 14px;
+  }
+
+  .panel, .kpi-card, .insight-card, .explain-details {
+    box-shadow: none;
+    border: 1px solid #D1D5DB;
+    break-inside: avoid;
+    padding: 12px 14px;
+    background: #FFFFFF !important;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .kpi-num { font-size: 14pt; }
+  .module-item { padding: 6px 8px; background: #FFFFFF !important; }
+  .module-name-input, input, select {
+    border: 0;
+    padding: 0;
+    min-block-size: auto;
+    background: transparent !important;
+  }
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: none !important;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .loc-unit { position: static; margin-inline-start: 4px; }
+  .loc-wrap { justify-content: flex-end; }
+  .loc-input { padding-inline-end: 0; width: 76px; text-align: right; }
+  .presets-section { display: none; }
+  .table-wrapper { overflow: visible; border: 1px solid #D1D5DB; }
+  table { min-inline-size: 0; font-size: 9.5pt; }
+  th, td { padding: 8px 10px; }
+  details { break-inside: avoid; }
+}
 </style>
 </head>
 <body>
-<header><div class="mast"><div class="brand"><span class="mark" aria-hidden="true"></span>Software estimation</div><span>CPIT-456</span></div></header>
-<main>
-<div class="intro"><h1>Loan desk estimator</h1><p>Compare two COCOMO estimates for a campus equipment-loan system. Edit an assumption to see the change.</p></div>
-<div class="layout">
-<section class="card" aria-labelledby="inputs-heading">
-<div class="card-title"><h2 id="inputs-heading">Case assumptions</h2><button type="button" id="restore">Restore baseline</button></div>
-<form id="case-form" novalidate>
-<div class="inputs"><div class="section-label"><span>Software module</span><span>New LOC</span></div>
-<label class="inputrow">Equipment catalog<input id="catalog" type="number" required min="0" max="1000000" step="1" value="900" aria-label="Equipment catalog lines of code"></label>
-<label class="inputrow">Reservations<input id="reservations" type="number" required min="0" max="1000000" step="1" value="1350" aria-label="Reservations lines of code"></label>
-<label class="inputrow">Checkout and returns<input id="loans" type="number" required min="0" max="1000000" step="1" value="1750" aria-label="Checkout and returns lines of code"></label>
-<label class="inputrow">Loan history<input id="history" type="number" required min="0" max="1000000" step="1" value="800" aria-label="Loan history lines of code"></label>
-</div>
-<div class="settings">
-<label class="setting">Labor rate (SAR per person-month)<input id="rate" type="number" required min="0.01" max="1000000" step="0.01" value="14000"></label>
-<label class="setting">COCOMO I development mode<select id="mode"><option value="organic">Organic</option><option value="semidetached">Semi-detached</option><option value="embedded">Embedded</option></select></label>
-<label class="setting">COCOMO II team experience (PREX)<select id="experience"><option value="1.12">Low · 1.12</option><option selected value="1">Nominal · 1.00</option><option value="0.87">High · 0.87</option></select></label>
-</div>
-<p class="error" role="alert" id="error"></p>
-</form>
-</section>
-<div class="results">
-<section class="card" id="comparison" aria-labelledby="results-heading">
-<div class="card-title"><h2 id="results-heading">Model comparison</h2><span class="size" id="size"></span></div>
-<div id="placeholder" hidden>Estimates will appear when the inputs are valid.</div>
-<div id="values">
-<div class="chart"><h3>Development effort <span class="small">(person-months)</span></h3>
-<div class="series"><span>COCOMO I</span><div class="track" aria-hidden="true"><div class="bar" id="bar1"></div></div><span class="number" id="effort1"></span></div>
-<div class="series"><span>COCOMO II</span><div class="track" aria-hidden="true"><div class="bar" id="bar2"></div></div><span class="number" id="effort2"></span></div>
-</div>
-<table aria-label="Estimated duration, staffing and labor cost"><thead><tr><th scope="col">Estimate</th><th scope="col">I · Basic</th><th scope="col">II · Early Design</th></tr></thead>
-<tbody><tr><th scope="row">Duration (months)</th><td id="time1"></td><td id="time2"></td></tr>
-<tr><th scope="row">Average staff (FTE)</th><td id="staff1"></td><td id="staff2"></td></tr>
-<tr><th scope="row">Labor cost (SAR)</th><td id="cost1"></td><td id="cost2"></td></tr></tbody></table>
-<p id="finding" aria-live="polite" aria-atomic="true"></p></div>
-</section>
-<details><summary>How the estimates work</summary><div class="detail">
-<p>Add the four module sizes and divide by 1,000 to get KLOC. Count new, delivered logical source lines. Exclude comments and third-party code. The starting sizes and labor rate are assumptions for this case.</p>
-<p>Basic COCOMO uses a pair of effort coefficients for each development mode. The baseline assumes a small team familiar with internal loan procedures. The Early Design calculation uses the 2000 calibration, with all five scale factors at nominal and a normal schedule.</p>
-<p id="equations"></p>
-<p>PREX represents experience with the application, platform and development tools. The other Early Design effort multipliers stay at 1.00. Both models divide effort by months for average full-time equivalent staff (FTE) and multiply effort by the labor rate for cost. Costs exclude equipment purchases and ongoing support.</p>
-<p>Model sources · <a href="https://ocw.mit.edu/courses/16-851-satellite-engineering-fall-2003/5d9af82827551ee0b09dfb50b5053a57_l16_software.pdf">MIT Basic COCOMO lecture</a> and <a href="https://info.usherbrooke.ca/llavoie/enseignement/References/CocomoII_Model_Manual.pdf">USC COCOMO II manual, §1.2 and tables 62–63</a>.</p>
-</div></details>
-</div></div></main>
-<footer>Albaraa Alghamdi · CPIT-456 course project</footer>
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="2" y="8" width="3" height="6" rx="1" fill="currentColor"/>
+          <rect x="6.5" y="5" width="3" height="9" rx="1" fill="currentColor"/>
+          <rect x="11" y="2" width="3" height="12" rx="1" fill="currentColor"/>
+        </svg>
+      </span>
+      <span>Software Estimation</span>
+      <span class="course-badge">CPIT-456</span>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn" id="copy-summary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span id="copy-label">Copy summary</span>
+      </button>
+      <button type="button" class="btn" id="theme-toggle" aria-label="Toggle color theme">
+        <svg id="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg id="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden>
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <span id="theme-label">Dark mode</span>
+      </button>
+      <button type="button" class="btn btn-primary" id="print-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"/>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="8"/>
+        </svg>
+        Export PDF
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="main-wrap">
+  <div class="print-only-header">
+    <div>
+      <h2>Software Estimation Report · Loan Desk Estimator</h2>
+      <div>Basic COCOMO I vs. COCOMO II Early Design Analysis</div>
+    </div>
+    <div class="print-meta">
+      <div>Course: CPIT-456</div>
+      <div id="print-date"></div>
+    </div>
+  </div>
+
+  <section class="page-intro">
+    <div>
+      <h1>Loan Desk Estimator</h1>
+      <p>Compare Basic COCOMO I with COCOMO II Early Design to estimate software development effort, duration, staffing, and labor cost.</p>
+    </div>
+    <div class="size-pill" id="size" aria-live="polite">
+      <span class="size-dot" aria-hidden="true"></span>
+      <span id="size-text">4,800 LOC · 4.800 KLOC</span>
+    </div>
+  </section>
+
+  <div class="workspace">
+    <!-- Left Column: Estimation Configuration -->
+    <section class="panel" aria-labelledby="config-heading">
+      <div class="panel-head">
+        <h2 id="config-heading">Estimation Configuration</h2>
+        <button type="button" class="btn btn-ghost" id="restore">Restore baseline</button>
+      </div>
+
+      <form id="case-form" novalidate>
+        <p class="error" role="alert" id="error"></p>
+        <div class="section-block presets-section">
+          <div class="block-label">
+            <span class="block-title">Quick Scenarios</span>
+            <span class="custom-badge" id="custom-badge" hidden>Custom</span>
+          </div>
+          <div class="scenario-grid" role="group" aria-label="Quick Scenarios">
+            <button type="button" class="scenario-card" data-preset="baseline" aria-pressed="true">
+              <span class="scenario-name">Baseline (4.8 KLOC)</span>
+              <span class="scenario-sub">Organic · Nominal</span>
+            </button>
+            <button type="button" class="scenario-card" data-preset="tight" aria-pressed="false">
+              <span class="scenario-name">Tight &amp; Complex</span>
+              <span class="scenario-sub">6.5 KLOC · 85% SCED</span>
+            </button>
+            <button type="button" class="scenario-card" data-preset="large" aria-pressed="false">
+              <span class="scenario-name">Large Scale (20 KLOC)</span>
+              <span class="scenario-sub">Embedded · High PREX</span>
+            </button>
+          </div>
+        </div>
+
+        <fieldset class="section-block">
+          <div class="block-label">
+            <legend class="block-title">Software Modules</legend>
+            <span class="block-meta" id="module-count">4 modules</span>
+          </div>
+          <div class="module-list" id="module-list"></div>
+          <div class="module-footer">
+            <button type="button" class="btn btn-ghost" id="add-module">+ Add module</button>
+            <span class="field-hint">New logical source lines (LOC)</span>
+          </div>
+        </fieldset>
+
+        <div class="section-block field-group">
+          <div class="block-label">
+            <span class="block-title">Labor Rate &amp; Primary Drivers</span>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label for="rate">Monthly Labor Rate</label>
+              <span class="field-hint">Saudi Riyal (SAR) per person-month</span>
+            </div>
+            <div class="currency-wrap" id="rate-wrap">
+              <span class="currency-prefix">SAR</span>
+              <input id="rate" name="rate" type="number" required min="0.01" max="1000000" step="0.01" value="14000" aria-label="Monthly labor rate in SAR">
+              <span class="currency-suffix">/ month</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label for="mode">COCOMO I Development Mode</label>
+              <button type="button" class="tip-btn" popovertarget="tip-mode" popovertargetaction="toggle" aria-expanded="false" aria-label="About COCOMO I development mode">?</button>
+              <div id="tip-mode" popover="auto" class="tip-popover" role="tooltip">
+                Determines Basic COCOMO I exponents (a, b, d): Organic suits small familiar teams, Semi-detached suits mixed projects, Embedded fits tight hardware/software constraints.
+              </div>
+            </div>
+            <select id="mode" name="mode">
+              <option value="organic">Organic (small familiar team)</option>
+              <option value="semidetached">Semi-detached (mixed experience)</option>
+              <option value="embedded">Embedded (tight constraints)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <div class="field-label-row">
+              <label for="experience">COCOMO II Team Experience (PREX)</label>
+              <button type="button" class="tip-btn" popovertarget="tip-prex" popovertargetaction="toggle" aria-expanded="false" aria-label="About PREX multiplier">?</button>
+              <div id="tip-prex" popover="auto" class="tip-popover" role="tooltip">
+                Personnel Experience (PREX) combines application, platform, and language/tool familiarity. Values below 1.00 reduce estimated effort.
+              </div>
+            </div>
+            <select id="experience" name="experience">
+              <option value="1.59">Extra Low · 1.59</option>
+              <option value="1.33">Very Low · 1.33</option>
+              <option value="1.12">Low · 1.12</option>
+              <option value="1.00" selected>Nominal · 1.00</option>
+              <option value="0.87">High · 0.87</option>
+              <option value="0.74">Very High · 0.74</option>
+              <option value="0.62">Extra High · 0.62</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <details class="advanced-details" id="advanced-panel">
+            <summary>
+              <span class="summary-left">
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+                Advanced COCOMO II Drivers
+              </span>
+              <span class="summary-badges">
+                <span class="summary-badge" id="sf-summary">E = 1.0997</span>
+                <span class="summary-badge" id="em-summary">Other EM = 1.00</span>
+              </span>
+            </summary>
+            <div class="advanced-body">
+              <fieldset>
+                <div class="adv-group-title">
+                  <span>Scale Factors (SF)</span>
+                  <span>Controls diseconomy of scale (E)</span>
+                </div>
+                <div class="adv-grid" id="sf-grid"></div>
+              </fieldset>
+              <fieldset>
+                <div class="adv-group-title">
+                  <span>Early Design Multipliers (EM)</span>
+                  <span>Cost &amp; schedule drivers</span>
+                </div>
+                <div class="adv-grid" id="em-grid"></div>
+              </fieldset>
+            </div>
+          </details>
+        </div>
+
+        <p class="field-hint" style="margin-block-start:12px;">Scale factors default to nominal (E = 1.0997) unless customized above.</p>
+      </form>
+    </section>
+
+    <!-- Right Column: Estimation Results -->
+    <section class="results-col" id="comparison" aria-labelledby="results-heading">
+      <div class="dashboard-header">
+        <h2 id="results-heading" style="font-size:20px;font-weight:650;letter-spacing:-0.015em;">Estimation Results</h2>
+        <div class="model-legend">
+          <span class="legend-pill"><span class="dot-i" aria-hidden="true"></span>COCOMO I — Basic</span>
+          <span class="legend-pill"><span class="dot-ii" aria-hidden="true"></span>COCOMO II — Early Design</span>
+        </div>
+      </div>
+
+      <div id="placeholder" class="placeholder-box" hidden>
+        <div id="placeholder-msg">Estimates will appear once all module sizes and the labor rate are valid.</div>
+        <button type="button" class="btn" id="placeholder-restore" style="margin-block-start:12px;">Restore valid baseline</button>
+      </div>
+
+      <div id="values" style="display:grid;gap:18px;">
+        <!-- 4 KPI Cards -->
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-title-wrap">
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                </span>
+                <div>
+                  <div class="kpi-label">Development Effort</div>
+                  <div class="kpi-unit">Person-Months</div>
+                </div>
+              </div>
+              <span class="delta-badge" id="kpi-diff-effort"></span>
+            </div>
+            <div class="kpi-values">
+              <div class="kpi-model">
+                <span class="kpi-model-tag"><span class="dot-i" aria-hidden="true"></span>Basic I</span>
+                <span class="kpi-num" id="kpi-effort1"></span>
+              </div>
+              <div class="kpi-model">
+                <span class="kpi-model-tag"><span class="dot-ii" aria-hidden="true"></span>Early Design II</span>
+                <span class="kpi-num" id="kpi-effort2"></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-title-wrap">
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </span>
+                <div>
+                  <div class="kpi-label">Duration</div>
+                  <div class="kpi-unit">Calendar Months</div>
+                </div>
+              </div>
+              <span class="delta-badge" id="kpi-diff-time"></span>
+            </div>
+            <div class="kpi-values">
+              <div class="kpi-model">
+                <span class="kpi-model-tag"><span class="dot-i" aria-hidden="true"></span>Basic I</span>
+                <span class="kpi-num" id="kpi-time1"></span>
+              </div>
+              <div class="kpi-model">
+                <span class="kpi-model-tag"><span class="dot-ii" aria-hidden="true"></span>Early Design II</span>
+                <span class="kpi-num" id="kpi-time2"></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-title-wrap">
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <div>
+                  <div class="kpi-label">Average Staffing</div>
+                  <div class="kpi-unit">Full-Time Equivalent (FTE)</div>
+                </div>
+              </div>
+              <span class="delta-badge" id="kpi-diff-staff"></span>
+            </div>
+            <div class="kpi-values">
+              <div class="kpi-model">
+                <span class="kpi-model-tag"><span class="dot-i" aria-hidden="true"></span>Basic I</span>
+                <span class="kpi-num" id="kpi-staff1"></span>
+              </div>
+              <div class="kpi-model">
+                <span class="kpi-model-tag"><span class="dot-ii" aria-hidden="true"></span>Early Design II</span>
+                <span class="kpi-num" id="kpi-staff2"></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-title-wrap">
+                <span class="kpi-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </span>
+                <div>
+                  <div class="kpi-label">Total Labor Cost</div>
+                  <div class="kpi-unit">Saudi Riyals (SAR)</div>
+                </div>
+              </div>
+              <span class="delta-badge" id="kpi-diff-cost"></span>
+            </div>
+            <div class="kpi-values">
+              <div class="kpi-model">
+                <span class="kpi-model-tag"><span class="dot-i" aria-hidden="true"></span>Basic I</span>
+                <span class="kpi-num" id="kpi-cost1"></span>
+              </div>
+              <div class="kpi-model">
+                <span class="kpi-model-tag"><span class="dot-ii" aria-hidden="true"></span>Early Design II</span>
+                <span class="kpi-num" id="kpi-cost2"></span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Automated Insights -->
+        <div class="insight-card" aria-live="polite" aria-atomic="true">
+          <svg class="insight-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2h6c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/>
+          </svg>
+          <div class="insight-body">
+            <div class="insight-heading">Automated Comparison Insight</div>
+            <p class="insight-text" id="finding"></p>
+          </div>
+        </div>
+
+        <!-- Side-by-side Horizontal Comparison Charts -->
+        <section class="panel">
+          <h3 class="card-title-sm">Side-by-Side Comparison</h3>
+          <p class="card-subtitle-sm">Proportional bar scales normalized independently per metric across COCOMO I and COCOMO II.</p>
+          <div class="bar-metrics">
+            <div class="bar-group">
+              <div class="bar-group-head">
+                <span>Development Effort (PM)</span>
+                <span class="block-meta" id="bar-diff-effort"></span>
+              </div>
+              <div class="bar-series">
+                <span class="bar-label"><span class="dot-i" aria-hidden="true"></span>COCOMO I</span>
+                <div class="track" aria-hidden="true"><div class="bar bar-i" id="bar1"></div></div>
+                <span class="bar-val" id="effort1"></span>
+              </div>
+              <div class="bar-series">
+                <span class="bar-label"><span class="dot-ii" aria-hidden="true"></span>COCOMO II</span>
+                <div class="track" aria-hidden="true"><div class="bar bar-ii" id="bar2"></div></div>
+                <span class="bar-val" id="effort2"></span>
+              </div>
+            </div>
+
+            <div class="bar-group">
+              <div class="bar-group-head">
+                <span>Duration (Calendar Months)</span>
+                <span class="block-meta" id="bar-diff-time"></span>
+              </div>
+              <div class="bar-series">
+                <span class="bar-label"><span class="dot-i" aria-hidden="true"></span>COCOMO I</span>
+                <div class="track" aria-hidden="true"><div class="bar bar-i" id="timebar1"></div></div>
+                <span class="bar-val" id="timebarval1"></span>
+              </div>
+              <div class="bar-series">
+                <span class="bar-label"><span class="dot-ii" aria-hidden="true"></span>COCOMO II</span>
+                <div class="track" aria-hidden="true"><div class="bar bar-ii" id="timebar2"></div></div>
+                <span class="bar-val" id="timebarval2"></span>
+              </div>
+            </div>
+
+            <div class="bar-group">
+              <div class="bar-group-head">
+                <span>Labor Cost (SAR)</span>
+                <span class="block-meta" id="bar-diff-cost"></span>
+              </div>
+              <div class="bar-series">
+                <span class="bar-label"><span class="dot-i" aria-hidden="true"></span>COCOMO I</span>
+                <div class="track" aria-hidden="true"><div class="bar bar-i" id="costbar1"></div></div>
+                <span class="bar-val" id="costbarval1"></span>
+              </div>
+              <div class="bar-series">
+                <span class="bar-label"><span class="dot-ii" aria-hidden="true"></span>COCOMO II</span>
+                <div class="track" aria-hidden="true"><div class="bar bar-ii" id="costbar2"></div></div>
+                <span class="bar-val" id="costbarval2"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <!-- Full-Width Analytical Sections -->
+  <div class="analytics-band" id="analytics">
+    <!-- Difference Analysis Table -->
+    <section class="panel" aria-labelledby="diff-heading">
+      <div style="margin-block-end:14px;">
+        <h3 id="diff-heading" class="card-title-sm">Difference Analysis</h3>
+        <p class="card-subtitle-sm">Detailed comparison showing absolute variance, percentage delta, and which model produces the higher estimate.</p>
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="table-caption" class="table-wrapper">
+        <table>
+          <caption id="table-caption" class="visually-hidden">Detailed difference analysis between Basic COCOMO I and COCOMO II Early Design</caption>
+          <colgroup>
+            <col style="width:26%">
+            <col style="width:18%">
+            <col style="width:20%">
+            <col style="width:22%">
+            <col style="width:14%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col">COCOMO I — Basic</th>
+              <th scope="col">COCOMO II — Early Design</th>
+              <th scope="col">Difference (II − I)</th>
+              <th scope="col">Higher Model</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Effort (person-months)</th>
+              <td id="table-effort1"></td>
+              <td id="table-effort2"></td>
+              <td id="diff-effort"></td>
+              <td id="higher-effort"></td>
+            </tr>
+            <tr>
+              <th scope="row">Duration (months)</th>
+              <td id="time1"></td>
+              <td id="time2"></td>
+              <td id="diff-time"></td>
+              <td id="higher-time"></td>
+            </tr>
+            <tr>
+              <th scope="row">Average staff (FTE)</th>
+              <td id="staff1"></td>
+              <td id="staff2"></td>
+              <td id="diff-staff"></td>
+              <td id="higher-staff"></td>
+            </tr>
+            <tr>
+              <th scope="row">Labor cost (SAR)</th>
+              <td id="cost1"></td>
+              <td id="cost2"></td>
+              <td id="diff-cost"></td>
+              <td id="higher-cost"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sensitivity Curve -->
+    <section class="panel" aria-labelledby="curve-heading">
+      <div class="dashboard-header">
+        <div>
+          <h3 id="curve-heading" class="card-title-sm">Size Sensitivity Curve (KLOC vs. Effort)</h3>
+          <p class="card-subtitle-sm screen-only">Hover, tap, or focus and use Left/Right arrow keys to inspect effort projections at any project size.</p>
+        </div>
+        <div class="model-legend" style="font-size:12px;">
+          <span class="legend-pill"><span class="dot-i" aria-hidden="true"></span>COCOMO I — Basic</span>
+          <span class="legend-pill"><span class="dot-ii" aria-hidden="true"></span>COCOMO II — Early Design</span>
+        </div>
+      </div>
+      <figure class="svg-wrap">
+        <svg id="sensitivity-svg" class="curve-svg" viewBox="0 0 920 265" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight Home End Escape" role="img" aria-labelledby="svg-title" aria-describedby="curve-caption">
+          <title id="svg-title">Effort sensitivity curve comparing Basic COCOMO I and COCOMO II Early Design across project size in KLOC</title>
+        </svg>
+        <div id="svg-tooltip" class="svg-tooltip" hidden></div>
+        <figcaption class="curve-caption" id="curve-caption"></figcaption>
+      </figure>
+    </section>
+
+    <!-- Methodology & Live Equations -->
+    <details class="explain-details" id="explain-panel">
+      <summary>
+        <span>Methodology, Live Equations &amp; References</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </summary>
+      <div class="explain-body">
+        <p>Sum all module sizes and divide by 1,000 to obtain <strong>KLOC</strong> (thousands of new, delivered logical source lines of code, excluding comments and third-party libraries).</p>
+        <p><strong>Basic COCOMO I</strong> applies mode-specific coefficients <code>(a, b, d)</code>. <strong>COCOMO II Early Design</strong> uses the 2000 calibration (<code>A = 2.94</code>), five scale factors yielding exponent <code>E</code>, and seven effort multipliers (<code>EAF</code>). Schedule duration uses nominal-schedule effort <code>PM_NS</code> (excluding <code>SCED</code>) before applying the schedule factor.</p>
+        <div class="calc-box" aria-live="polite">
+          <div class="calc-line" id="equations"></div>
+          <div class="calc-line" id="substitutions"></div>
+        </div>
+        <p>Both models compute average full-time equivalent staff as <code>Effort / Duration</code> and labor cost as <code>Effort × Labor rate</code>. Costs exclude hardware purchases and ongoing post-release maintenance.</p>
+        <p>Model sources · <a href="https://ocw.mit.edu/courses/16-851-satellite-engineering-fall-2003/5d9af82827551ee0b09dfb50b5053a57_l16_software.pdf" target="_blank" rel="noopener">MIT Basic COCOMO lecture</a> and <a href="https://info.usherbrooke.ca/llavoie/enseignement/References/CocomoII_Model_Manual.pdf" target="_blank" rel="noopener">USC COCOMO II manual, §1.2 and tables 62–63</a>.</p>
+      </div>
+    </details>
+  </div>
+</main>
+
+<footer class="app-footer">
+  <span>Albaraa Alghamdi · CPIT-456 Software Estimation Course Project</span>
+  <span>Illustrative assumptions for academic comparison, not measured actuals.</span>
+</footer>
+
 <script>
 "use strict";
 const byId = id => document.getElementById(id);
-const form = byId("case-form");
-const moduleFields = ["catalog", "reservations", "loans", "history"].map(byId);
-const numericFields = [...moduleFields, byId("rate")];
-const modes = {
-  organic: {a: 2.4, b: 1.05, d: 0.38},
-  semidetached: {a: 3.0, b: 1.12, d: 0.35},
-  embedded: {a: 3.6, b: 1.20, d: 0.32}
+
+const COCOMO_I_MODES = {
+  organic: {a: 2.4, b: 1.05, d: 0.38, label: "Organic"},
+  semidetached: {a: 3.0, b: 1.12, d: 0.35, label: "Semi-detached"},
+  embedded: {a: 3.6, b: 1.20, d: 0.32, label: "Embedded"}
 };
-const nominalScaleFactors = [3.72, 3.04, 4.24, 3.29, 4.68];
-const exponent = 0.91 + 0.01 * nominalScaleFactors.reduce((sum, value) => sum + value, 0);
-const scheduleExponent = 0.28 + 0.2 * (exponent - 0.91);
-const format = (n, digits) => n.toLocaleString("en-US", {minimumFractionDigits: digits, maximumFractionDigits: digits});
+
+const SCALE_FACTORS = [
+  {id: "PREC", label: "Precedentedness (PREC)", options: [["Very Low", 6.20], ["Low", 4.96], ["Nominal", 3.72], ["High", 2.48], ["Very High", 1.24], ["Extra High", 0.00]], defaultIdx: 2},
+  {id: "FLEX", label: "Dev. Flexibility (FLEX)", options: [["Very Low", 5.07], ["Low", 4.05], ["Nominal", 3.04], ["High", 2.03], ["Very High", 1.01], ["Extra High", 0.00]], defaultIdx: 2},
+  {id: "RESL", label: "Risk Resolution (RESL)", options: [["Very Low", 7.07], ["Low", 5.65], ["Nominal", 4.24], ["High", 2.83], ["Very High", 1.41], ["Extra High", 0.00]], defaultIdx: 2},
+  {id: "TEAM", label: "Team Cohesion (TEAM)", options: [["Very Low", 5.48], ["Low", 4.38], ["Nominal", 3.29], ["High", 2.19], ["Very High", 1.10], ["Extra High", 0.00]], defaultIdx: 2},
+  {id: "PMAT", label: "Process Maturity (PMAT)", options: [["Very Low", 7.80], ["Low", 6.24], ["Nominal", 4.68], ["High", 3.12], ["Very High", 1.56], ["Extra High", 0.00]], defaultIdx: 2}
+];
+
+const EARLY_MULTIPLIERS = [
+  {id: "RCPX", label: "Reliability & Complexity (RCPX)", options: [["Extra Low", 0.49], ["Very Low", 0.60], ["Low", 0.83], ["Nominal", 1.00], ["High", 1.33], ["Very High", 1.91], ["Extra High", 2.72]], defaultIdx: 3},
+  {id: "RUSE", label: "Required Reuse (RUSE)", options: [["Low", 0.95], ["Nominal", 1.00], ["High", 1.07], ["Very High", 1.15], ["Extra High", 1.24]], defaultIdx: 1},
+  {id: "PDIF", label: "Platform Difficulty (PDIF)", options: [["Low", 0.87], ["Nominal", 1.00], ["High", 1.29], ["Very High", 1.81], ["Extra High", 2.61]], defaultIdx: 1},
+  {id: "PERS", label: "Personnel Capability (PERS)", options: [["Extra Low", 2.12], ["Very Low", 1.62], ["Low", 1.26], ["Nominal", 1.00], ["High", 0.83], ["Very High", 0.63], ["Extra High", 0.50]], defaultIdx: 3},
+  {id: "FCIL", label: "Facilities (FCIL)", options: [["Extra Low", 1.43], ["Very Low", 1.30], ["Low", 1.10], ["Nominal", 1.00], ["High", 0.87], ["Very High", 0.73], ["Extra High", 0.62]], defaultIdx: 3},
+  {id: "SCED", label: "Required Schedule (SCED)", options: [["Very Low (75%)", 1.43, 0.75], ["Low (85%)", 1.14, 0.85], ["Nominal (100%)", 1.00, 1.00], ["High (130%)", 1.00, 1.30], ["Very High (160%)", 1.00, 1.60]], defaultIdx: 2}
+];
+
+const BASELINE_MODULES = [
+  {name: "Equipment catalog", loc: 900},
+  {name: "Reservations", loc: 1350},
+  {name: "Checkout and returns", loc: 1750},
+  {name: "Loan history", loc: 800}
+];
+
+const PRESETS = {
+  baseline: {
+    modules: BASELINE_MODULES,
+    rate: 14000,
+    mode: "organic",
+    experience: "1.00",
+    sf: {PREC: 2, FLEX: 2, RESL: 2, TEAM: 2, PMAT: 2},
+    em: {RCPX: 3, RUSE: 1, PDIF: 1, PERS: 3, FCIL: 3, SCED: 2}
+  },
+  tight: {
+    modules: [
+      {name: "Equipment catalog", loc: 1200},
+      {name: "Reservations", loc: 1800},
+      {name: "Checkout and returns", loc: 2400},
+      {name: "Loan history", loc: 1100}
+    ],
+    rate: 16500,
+    mode: "semidetached",
+    experience: "1.12",
+    sf: {PREC: 1, FLEX: 1, RESL: 1, TEAM: 2, PMAT: 1},
+    em: {RCPX: 4, RUSE: 2, PDIF: 2, PERS: 3, FCIL: 3, SCED: 1}
+  },
+  large: {
+    modules: [
+      {name: "Core catalog & inventory", loc: 4200},
+      {name: "Scheduling & approvals", loc: 5300},
+      {name: "Checkout & mobile API", loc: 6500},
+      {name: "Audit, analytics & reports", loc: 4000}
+    ],
+    rate: 15000,
+    mode: "embedded",
+    experience: "0.87",
+    sf: {PREC: 2, FLEX: 2, RESL: 3, TEAM: 3, PMAT: 3},
+    em: {RCPX: 4, RUSE: 2, PDIF: 2, PERS: 4, FCIL: 4, SCED: 2}
+  }
+};
+
+let moduleSeq = 0;
+
+function format(n, digits) {
+  return n.toLocaleString("en-US", {minimumFractionDigits: digits, maximumFractionDigits: digits});
+}
+
+function formatSigned(n, digits, prefix = "") {
+  const sign = n > 0 ? "+" : n < 0 ? "-" : "";
+  return sign + prefix + format(Math.abs(n), digits);
+}
+
+function computeModels({kloc, rate, modeKey, prex, scaleSum, eafNoSced, scedEm, scedPct}) {
+  const {a, b, d} = COCOMO_I_MODES[modeKey];
+  const basicEffort = a * kloc ** b;
+  const basicDuration = 2.5 * basicEffort ** d;
+
+  const exponent = 0.91 + 0.01 * scaleSum;
+  const scheduleExponent = 0.28 + 0.2 * (exponent - 0.91);
+  const eafTotal = prex * eafNoSced * scedEm;
+  const earlyEffortNs = 2.94 * kloc ** exponent * (prex * eafNoSced);
+  const earlyEffort = earlyEffortNs * scedEm;
+  const earlyDuration = 3.67 * earlyEffortNs ** scheduleExponent * scedPct;
+
+  return {
+    exponent,
+    scheduleExponent,
+    eafTotal,
+    basic: {
+      effort: basicEffort,
+      duration: basicDuration,
+      staff: basicEffort / basicDuration,
+      cost: basicEffort * rate
+    },
+    early: {
+      effort: earlyEffort,
+      effortNs: earlyEffortNs,
+      duration: earlyDuration,
+      staff: earlyEffort / earlyDuration,
+      cost: earlyEffort * rate
+    }
+  };
+}
+
+function createAdvancedControls() {
+  const sfGrid = byId("sf-grid");
+  for (const sf of SCALE_FACTORS) {
+    const wrap = document.createElement("div");
+    wrap.className = "adv-item";
+    const id = "sf-" + sf.id;
+    const label = document.createElement("label");
+    label.setAttribute("for", id);
+    label.textContent = sf.label;
+    const select = document.createElement("select");
+    select.id = id;
+    select.name = id;
+    sf.options.forEach(([name, val], idx) => {
+      const opt = document.createElement("option");
+      opt.value = String(val);
+      opt.textContent = name + " · " + val.toFixed(2);
+      if (idx === sf.defaultIdx) opt.selected = true;
+      select.appendChild(opt);
+    });
+    wrap.append(label, select);
+    sfGrid.appendChild(wrap);
+  }
+
+  const emGrid = byId("em-grid");
+  for (const em of EARLY_MULTIPLIERS) {
+    const wrap = document.createElement("div");
+    wrap.className = "adv-item";
+    const id = "em-" + em.id;
+    const label = document.createElement("label");
+    label.setAttribute("for", id);
+    label.textContent = em.label;
+    const select = document.createElement("select");
+    select.id = id;
+    select.name = id;
+    em.options.forEach((optData, idx) => {
+      const [name, val, schedPct] = optData;
+      const opt = document.createElement("option");
+      opt.value = String(val);
+      if (schedPct !== undefined) opt.dataset.schedPct = String(schedPct);
+      opt.textContent = name + " · " + val.toFixed(2);
+      if (idx === em.defaultIdx) opt.selected = true;
+      select.appendChild(opt);
+    });
+    wrap.append(label, select);
+    emGrid.appendChild(wrap);
+  }
+}
+
+function addModuleRow(name, loc) {
+  moduleSeq += 1;
+  const list = byId("module-list");
+  const item = document.createElement("div");
+  item.className = "module-item";
+
+  const row = document.createElement("div");
+  row.className = "module-row";
+
+  const nameId = "mod-name-" + moduleSeq;
+  const locId = "mod-loc-" + moduleSeq;
+
+  const nameInput = document.createElement("input");
+  nameInput.type = "text";
+  nameInput.id = nameId;
+  nameInput.className = "module-name-input";
+  nameInput.value = name;
+  nameInput.placeholder = "Module name";
+  nameInput.maxLength = 60;
+  nameInput.setAttribute("aria-label", "Module name");
+
+  const locWrap = document.createElement("div");
+  locWrap.className = "loc-wrap";
+  const locInput = document.createElement("input");
+  locInput.type = "number";
+  locInput.id = locId;
+  locInput.className = "loc-input";
+  locInput.required = true;
+  locInput.min = "0";
+  locInput.max = "1000000";
+  locInput.step = "1";
+  locInput.value = String(loc);
+  locInput.setAttribute("aria-label", name + " lines of code");
+  const locUnit = document.createElement("span");
+  locUnit.className = "loc-unit";
+  locUnit.textContent = "LOC";
+  locWrap.append(locInput, locUnit);
+
+  const removeBtn = document.createElement("button");
+  removeBtn.type = "button";
+  removeBtn.className = "remove-module";
+  removeBtn.textContent = "×";
+  removeBtn.setAttribute("aria-label", "Remove " + name);
+  removeBtn.addEventListener("click", () => {
+    if (list.children.length <= 1) return;
+    item.remove();
+    updateModuleCount();
+    markPresetInactive();
+    compare();
+  });
+
+  nameInput.addEventListener("input", () => {
+    const labelText = nameInput.value.trim() || "module";
+    removeBtn.setAttribute("aria-label", "Remove " + labelText);
+    locInput.setAttribute("aria-label", labelText + " lines of code");
+  });
+
+  row.append(nameInput, locWrap, removeBtn);
+
+  const barRow = document.createElement("div");
+  barRow.className = "module-bar-row";
+  const track = document.createElement("div");
+  track.className = "module-track";
+  track.setAttribute("aria-hidden", "true");
+  const fill = document.createElement("div");
+  fill.className = "module-fill";
+  track.appendChild(fill);
+
+  const share = document.createElement("span");
+  share.className = "share";
+  share.textContent = "0%";
+
+  barRow.append(track, share);
+  item.append(row, barRow);
+  list.appendChild(item);
+  updateModuleCount();
+  return nameInput;
+}
+
+function setModules(modules) {
+  const list = byId("module-list");
+  list.innerHTML = "";
+  for (const mod of modules) {
+    addModuleRow(mod.name, mod.loc);
+  }
+}
+
+function updateModuleCount() {
+  const list = byId("module-list");
+  const count = list.children.length;
+  byId("module-count").textContent = count + (count === 1 ? " module" : " modules");
+  for (const btn of list.querySelectorAll(".remove-module")) {
+    btn.hidden = count <= 1;
+  }
+}
+
+function applyPreset(key) {
+  const preset = PRESETS[key];
+  if (!preset) return;
+  setModules(preset.modules);
+  byId("rate").value = String(preset.rate);
+  byId("mode").value = preset.mode;
+  byId("experience").value = preset.experience;
+
+  for (const sf of SCALE_FACTORS) {
+    byId("sf-" + sf.id).selectedIndex = preset.sf[sf.id];
+  }
+  for (const em of EARLY_MULTIPLIERS) {
+    byId("em-" + em.id).selectedIndex = preset.em[em.id];
+  }
+
+  for (const btn of document.querySelectorAll("[data-preset]")) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.preset === key));
+  }
+  byId("custom-badge").hidden = true;
+  compare();
+}
+
+function markPresetInactive() {
+  for (const btn of document.querySelectorAll("[data-preset]")) {
+    btn.setAttribute("aria-pressed", "false");
+  }
+  byId("custom-badge").hidden = false;
+}
+
+function updateDeltaBadge(id, pct) {
+  const el = byId(id);
+  el.textContent = formatSigned(pct, 1) + "%";
+  el.className = "delta-badge" + (pct > 0.05 ? " is-higher" : pct < -0.05 ? " is-lower" : "");
+}
+
+function setTableDiff(diffId, higherId, diff, pct, digits, prefix = "") {
+  const diffCell = byId(diffId);
+  const higherCell = byId(higherId);
+  const absEps = 0.0005;
+  diffCell.textContent = formatSigned(diff, digits, prefix) + " (" + formatSigned(pct, 1) + "%)";
+  higherCell.textContent = "";
+  const pill = document.createElement("span");
+  pill.className = "model-pill";
+  if (diff > absEps) {
+    diffCell.className = "diff-higher";
+    const dot = document.createElement("span");
+    dot.className = "dot-ii";
+    dot.setAttribute("aria-hidden", "true");
+    pill.append(dot, "COCOMO II");
+  } else if (diff < -absEps) {
+    diffCell.className = "diff-lower";
+    const dot = document.createElement("span");
+    dot.className = "dot-i";
+    dot.setAttribute("aria-hidden", "true");
+    pill.append(dot, "COCOMO I");
+  } else {
+    diffCell.className = "diff-even";
+    pill.textContent = "Equal";
+  }
+  higherCell.appendChild(pill);
+}
+
+function computeNiceMax(rawMax) {
+  if (rawMax <= 0) return 10;
+  const targetStep = rawMax / 4;
+  const pow = 10 ** Math.floor(Math.log10(targetStep));
+  const norm = targetStep / pow;
+  const niceNorm = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(n => norm <= n) || 10;
+  return niceNorm * pow * 4;
+}
+
+let lastCurveState = null;
+
+function renderSensitivityCurve(currentKloc, params) {
+  const svg = byId("sensitivity-svg");
+  const minKloc = 0;
+  const maxKloc = Math.max(25, Math.ceil(currentKloc * 1.4 / 5) * 5);
+  const steps = 48;
+
+  const xSamples = [];
+  for (let i = 0; i <= steps; i++) {
+    xSamples.push(minKloc + (maxKloc - minKloc) * (i / steps));
+  }
+  if (currentKloc > minKloc && currentKloc < maxKloc && !xSamples.some(x => Math.abs(x - currentKloc) < 1e-6)) {
+    xSamples.push(currentKloc);
+    xSamples.sort((a, b) => a - b);
+  }
+
+  const pointsI = [];
+  const pointsII = [];
+  let rawMaxEffort = 1;
+
+  for (const k of xSamples) {
+    const res = k === 0 ? {basic: {effort: 0}, early: {effort: 0}} : computeModels({...params, kloc: k});
+    pointsI.push([k, res.basic.effort]);
+    pointsII.push([k, res.early.effort]);
+    rawMaxEffort = Math.max(rawMaxEffort, res.basic.effort, res.early.effort);
+  }
+
+  const currentRes = computeModels({...params, kloc: currentKloc});
+  rawMaxEffort = Math.max(rawMaxEffort, currentRes.basic.effort, currentRes.early.effort);
+  const maxEffort = computeNiceMax(rawMaxEffort * 1.06);
+
+  const W = 920, H = 265;
+  const pad = {left: 68, right: 26, top: 20, bottom: 42};
+  const width = W - pad.left - pad.right;
+  const height = H - pad.top - pad.bottom;
+
+  const mapX = k => pad.left + ((k - minKloc) / (maxKloc - minKloc)) * width;
+  const mapY = e => pad.top + height - (e / maxEffort) * height;
+  const toPath = pts => pts.map(([k, e], idx) => (idx === 0 ? "M" : "L") + mapX(k).toFixed(2) + "," + mapY(e).toFixed(2)).join(" ");
+
+  const xCurr = mapX(Math.max(minKloc, Math.min(maxKloc, currentKloc)));
+  const yI = mapY(currentRes.basic.effort);
+  const yII = mapY(currentRes.early.effort);
+
+  const ns = "http://www.w3.org/2000/svg";
+  while (svg.lastChild && svg.lastChild.tagName !== "title") {
+    svg.removeChild(svg.lastChild);
+  }
+
+  const addEl = (tag, attrs, text) => {
+    const el = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+    if (text !== undefined) el.textContent = text;
+    svg.appendChild(el);
+    return el;
+  };
+
+  for (const frac of [0, 0.25, 0.5, 0.75, 1]) {
+    const yt = maxEffort * frac;
+    const y = mapY(yt).toFixed(2);
+    const yDecimals = Math.abs(yt * 10 - Math.round(yt * 10)) > 1e-6 ? 2 : Math.abs(yt - Math.round(yt)) > 1e-6 ? 1 : 0;
+    addEl("line", {x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: "var(--border)", "stroke-width": 1});
+    addEl("text", {x: pad.left - 10, y: Number(y) + 4, "text-anchor": "end", fill: "var(--text-secondary)", "font-size": 11.5}, format(yt, yDecimals));
+  }
+
+  for (const frac of [0, 0.25, 0.5, 0.75, 1]) {
+    const xt = minKloc + (maxKloc - minKloc) * frac;
+    const x = mapX(xt).toFixed(2);
+    const xDecimals = Number.isInteger(xt) ? 0 : 1;
+    addEl("text", {x, y: H - 22, "text-anchor": "middle", fill: "var(--text-secondary)", "font-size": 11.5}, format(xt, xDecimals) + " KLOC");
+  }
+
+  addEl("text", {x: pad.left + width / 2, y: H - 5, "text-anchor": "middle", fill: "var(--text-secondary)", "font-size": 11, "font-weight": 600}, "Project Size (KLOC)");
+  addEl("text", {x: 16, y: pad.top + height / 2, "text-anchor": "middle", fill: "var(--text-secondary)", "font-size": 11, "font-weight": 600, transform: `rotate(-90 16 ${pad.top + height / 2})`}, "Effort (PM)");
+
+  addEl("line", {x1: xCurr.toFixed(2), y1: pad.top, x2: xCurr.toFixed(2), y2: pad.top + height, stroke: "var(--border-strong)", "stroke-dasharray": "5 4", "stroke-width": 1.4});
+  addEl("path", {d: toPath(pointsI), fill: "none", stroke: "var(--accent-primary)", "stroke-width": 2.5, "stroke-linecap": "round", "stroke-linejoin": "round"});
+  addEl("path", {d: toPath(pointsII), fill: "none", stroke: "var(--accent-secondary)", "stroke-width": 2.5, "stroke-linecap": "round", "stroke-linejoin": "round"});
+
+  addEl("circle", {cx: xCurr.toFixed(2), cy: yI.toFixed(2), r: 5.5, fill: "var(--accent-primary)", stroke: "var(--surface)", "stroke-width": 2});
+  addEl("circle", {cx: xCurr.toFixed(2), cy: yII.toFixed(2), r: 5.5, fill: "var(--accent-secondary)", stroke: "var(--surface)", "stroke-width": 2});
+
+  const hoverLine = addEl("line", {x1: 0, y1: pad.top, x2: 0, y2: pad.top + height, stroke: "var(--text-secondary)", "stroke-width": 1, "stroke-dasharray": "2 2", visibility: "hidden"});
+  const hoverDotI = addEl("circle", {cx: 0, cy: 0, r: 4.5, fill: "var(--accent-primary)", stroke: "var(--surface)", "stroke-width": 1.5, visibility: "hidden"});
+  const hoverDotII = addEl("circle", {cx: 0, cy: 0, r: 4.5, fill: "var(--accent-secondary)", stroke: "var(--surface)", "stroke-width": 1.5, visibility: "hidden"});
+
+  lastCurveState = {minKloc, maxKloc, maxEffort, pad, width, height, W, H, params, currentKloc, mapX, mapY, hoverLine, hoverDotI, hoverDotII};
+
+  byId("curve-caption").textContent =
+    "Reference marker at " + format(currentKloc, 2) + " KLOC: Basic COCOMO I = " + format(currentRes.basic.effort, 2) +
+    " PM, COCOMO II Early Design = " + format(currentRes.early.effort, 2) + " PM.";
+}
 
 function compare() {
-  const size = moduleFields.reduce((sum, field) => sum + field.valueAsNumber, 0);
-  const kloc = size / 1000;
-  const {a, b, d} = modes[byId("mode").value];
-  const experience = Number(byId("experience").value);
-  byId("equations").textContent = "For the selected mode, Basic effort = " + a + " × KLOC^" + b + " and months = 2.5 × effort^" + d + ". Early Design effort = 2.94 × KLOC^" + exponent.toFixed(4) + " × " + experience.toFixed(2) + " and months = 3.67 × effort^" + scheduleExponent.toFixed(5) + ".";
+  const locInputs = Array.from(document.querySelectorAll(".loc-input"));
+  const rateField = byId("rate");
+  const rateWrap = byId("rate-wrap");
+  const numericFields = [...locInputs, rateField];
+
   let error = "";
+  let size = 0;
+  let largestMod = {name: "", loc: -1};
+
   for (const field of numericFields) {
     field.removeAttribute("aria-describedby");
-    field.setAttribute("aria-invalid", String(!field.validity.valid));
-    if (!field.validity.valid) {
+    const valid = field.validity.valid;
+    field.setAttribute("aria-invalid", String(!valid));
+    if (field === rateField) rateWrap.classList.toggle("is-invalid", !valid);
+    if (!valid) {
       field.setAttribute("aria-describedby", "error");
-      if (!error) error = field.id === "rate"
-        ? "Enter a labor rate from 0.01 to 1,000,000 SAR, with up to two decimal places."
-        : "Enter a whole number from 0 to 1,000,000 for each module.";
+      if (!error) {
+        error = field === rateField
+          ? "Enter a monthly labor rate between 0.01 and 1,000,000 SAR (up to two decimal places)."
+          : "Enter a whole number between 0 and 1,000,000 LOC for each module.";
+      }
+    } else if (field !== rateField) {
+      size += field.valueAsNumber;
+      const item = field.closest(".module-item");
+      const modName = item.querySelector(".module-name-input").value.trim() || "Unnamed module";
+      if (field.valueAsNumber > largestMod.loc) {
+        largestMod = {name: modName, loc: field.valueAsNumber};
+      }
     }
   }
+
   if (!error && size === 0) {
-    error = "Enter at least one line of code across the four modules.";
-    moduleFields.forEach(field => { field.setAttribute("aria-invalid", "true"); field.setAttribute("aria-describedby", "error"); });
+    error = "Enter at least 1 line of code across your software modules.";
+    locInputs.forEach(field => {
+      field.setAttribute("aria-invalid", "true");
+      field.setAttribute("aria-describedby", "error");
+    });
   }
+
+  for (const field of locInputs) {
+    const item = field.closest(".module-item");
+    const shareEl = item.querySelector(".share");
+    const fillEl = item.querySelector(".module-fill");
+    if (size > 0 && field.validity.valid) {
+      const pct = (field.valueAsNumber / size) * 100;
+      shareEl.textContent = format(pct, 1) + "%";
+      fillEl.style.width = pct.toFixed(1) + "%";
+    } else {
+      shareEl.textContent = "—";
+      fillEl.style.width = "0%";
+    }
+  }
+
+  const scaleSum = SCALE_FACTORS.reduce((sum, sf) => sum + Number(byId("sf-" + sf.id).value), 0);
+  const exponentPreview = 0.91 + 0.01 * scaleSum;
+  byId("sf-summary").textContent = "E = " + exponentPreview.toFixed(4);
+
+  let eafNoSced = 1;
+  for (const em of EARLY_MULTIPLIERS) {
+    if (em.id !== "SCED") eafNoSced *= Number(byId("em-" + em.id).value);
+  }
+  const scedSelect = byId("em-SCED");
+  const scedEm = Number(scedSelect.value);
+  const scedPct = Number(scedSelect.selectedOptions[0].dataset.schedPct || "1");
+  const prex = Number(byId("experience").value);
+  byId("em-summary").textContent = "Other EM = " + (eafNoSced * scedEm).toFixed(2);
+
   byId("error").textContent = error;
+  if (error) byId("placeholder-msg").textContent = error;
   byId("values").hidden = Boolean(error);
+  byId("analytics").hidden = Boolean(error);
   byId("placeholder").hidden = !error;
   byId("size").hidden = Boolean(error);
   if (error) return;
-  byId("size").textContent = format(size, 0) + " LOC · " + format(kloc, 3) + " KLOC";
-  const basic = a * kloc ** b;
-  const early = 2.94 * kloc ** exponent * experience;
-  const estimates = [[basic, 2.5 * basic ** d], [early, 3.67 * early ** scheduleExponent]];
-  const rate = byId("rate").valueAsNumber;
-  estimates.forEach(([effort, duration], index) => {
-    const suffix = index + 1;
-    byId("effort" + suffix).textContent = format(effort, 2);
-    byId("time" + suffix).textContent = format(duration, 2);
-    byId("staff" + suffix).textContent = format(effort / duration, 2);
-    byId("cost" + suffix).textContent = format(effort * rate, 0);
-    byId("bar" + suffix).style.width = (100 * effort / Math.max(basic, early)) + "%";
-  });
-  const difference = 100 * (early / basic - 1);
-  byId("finding").textContent = "Early Design estimates " + format(Math.abs(difference), 1) + "% " + (difference >= 0 ? "more" : "less") + " effort than Basic COCOMO.";
+
+  const kloc = size / 1000;
+  const rate = rateField.valueAsNumber;
+  const modeKey = byId("mode").value;
+  const modeCfg = COCOMO_I_MODES[modeKey];
+  const params = {kloc, rate, modeKey, prex, scaleSum, eafNoSced, scedEm, scedPct};
+  const res = computeModels(params);
+
+  byId("size-text").textContent = format(size, 0) + " LOC · " + format(kloc, 3) + " KLOC";
+
+  // KPI cards
+  byId("kpi-effort1").textContent = format(res.basic.effort, 2);
+  byId("kpi-effort2").textContent = format(res.early.effort, 2);
+  byId("kpi-time1").textContent = format(res.basic.duration, 2);
+  byId("kpi-time2").textContent = format(res.early.duration, 2);
+  byId("kpi-staff1").textContent = format(res.basic.staff, 2);
+  byId("kpi-staff2").textContent = format(res.early.staff, 2);
+  byId("kpi-cost1").textContent = format(res.basic.cost, 0);
+  byId("kpi-cost2").textContent = format(res.early.cost, 0);
+
+  const effPct = (res.early.effort / res.basic.effort - 1) * 100;
+  const timePct = (res.early.duration / res.basic.duration - 1) * 100;
+  const staffPct = (res.early.staff / res.basic.staff - 1) * 100;
+  const costPct = (res.early.cost / res.basic.cost - 1) * 100;
+
+  updateDeltaBadge("kpi-diff-effort", effPct);
+  updateDeltaBadge("kpi-diff-time", timePct);
+  updateDeltaBadge("kpi-diff-staff", staffPct);
+  updateDeltaBadge("kpi-diff-cost", costPct);
+
+  // Horizontal comparison bars
+  byId("effort1").textContent = format(res.basic.effort, 2) + " PM";
+  byId("effort2").textContent = format(res.early.effort, 2) + " PM";
+  const maxEff = Math.max(res.basic.effort, res.early.effort) || 1;
+  byId("bar1").style.width = (100 * res.basic.effort / maxEff) + "%";
+  byId("bar2").style.width = (100 * res.early.effort / maxEff) + "%";
+  byId("bar-diff-effort").textContent = formatSigned(res.early.effort - res.basic.effort, 2) + " PM (" + formatSigned(effPct, 1) + "%)";
+
+  byId("timebarval1").textContent = format(res.basic.duration, 2) + " mo";
+  byId("timebarval2").textContent = format(res.early.duration, 2) + " mo";
+  const maxTime = Math.max(res.basic.duration, res.early.duration) || 1;
+  byId("timebar1").style.width = (100 * res.basic.duration / maxTime) + "%";
+  byId("timebar2").style.width = (100 * res.early.duration / maxTime) + "%";
+  byId("bar-diff-time").textContent = formatSigned(res.early.duration - res.basic.duration, 2) + " mo (" + formatSigned(timePct, 1) + "%)";
+
+  byId("costbarval1").textContent = "SAR " + format(res.basic.cost, 0);
+  byId("costbarval2").textContent = "SAR " + format(res.early.cost, 0);
+  const maxCost = Math.max(res.basic.cost, res.early.cost) || 1;
+  byId("costbar1").style.width = (100 * res.basic.cost / maxCost) + "%";
+  byId("costbar2").style.width = (100 * res.early.cost / maxCost) + "%";
+  byId("bar-diff-cost").textContent = formatSigned(res.early.cost - res.basic.cost, 0, "SAR ") + " (" + formatSigned(costPct, 1) + "%)";
+
+  // Table
+  byId("table-effort1").textContent = format(res.basic.effort, 2);
+  byId("table-effort2").textContent = format(res.early.effort, 2);
+  byId("time1").textContent = format(res.basic.duration, 2);
+  byId("time2").textContent = format(res.early.duration, 2);
+  byId("staff1").textContent = format(res.basic.staff, 2);
+  byId("staff2").textContent = format(res.early.staff, 2);
+  byId("cost1").textContent = "SAR " + format(res.basic.cost, 0);
+  byId("cost2").textContent = "SAR " + format(res.early.cost, 0);
+
+  setTableDiff("diff-effort", "higher-effort", res.early.effort - res.basic.effort, effPct, 2);
+  setTableDiff("diff-time", "higher-time", res.early.duration - res.basic.duration, timePct, 2);
+  setTableDiff("diff-staff", "higher-staff", res.early.staff - res.basic.staff, staffPct, 2);
+  setTableDiff("diff-cost", "higher-cost", res.early.cost - res.basic.cost, costPct, 0, "SAR ");
+
+  // Automated insight
+  const topPct = size > 0 ? (largestMod.loc / size) * 100 : 0;
+  const costDiff = res.early.cost - res.basic.cost;
+  const higherWord = effPct >= 0 ? "higher" : "lower";
+  byId("finding").textContent =
+    "COCOMO II Early Design projects " + format(Math.abs(effPct), 1) + "% " + higherWord +
+    " effort than Basic COCOMO I (" + modeCfg.label + " mode), resulting in a " +
+    formatSigned(costDiff, 0, "SAR ") + " labor cost variance and " +
+    formatSigned(res.early.duration - res.basic.duration, 2) + " months schedule difference. " +
+    "Largest module: " + largestMod.name + " (" + format(topPct, 1) + "% of total LOC).";
+
+  // Equations & numerical substitutions
+  byId("equations").textContent =
+    "Formulas (" + modeCfg.label + "): Basic PM = " + modeCfg.a + " × KLOC^" + modeCfg.b +
+    ", TDEV = 2.5 × PM^" + modeCfg.d + " | Early Design E = 0.91 + 0.01×(" + scaleSum.toFixed(2) + ") = " +
+    res.exponent.toFixed(4) + ", PM = 2.94 × KLOC^" + res.exponent.toFixed(4) + " × " + res.eafTotal.toFixed(3) +
+    ", TDEV = 3.67 × PM_NS^" + res.scheduleExponent.toFixed(5) + (scedPct !== 1 ? " × " + scedPct.toFixed(2) : "") + ".";
+
+  byId("substitutions").textContent =
+    "Substituted (KLOC = " + format(kloc, 3) + "): Basic PM = " + format(res.basic.effort, 2) +
+    " (" + format(res.basic.duration, 2) + " mo) | Early Design PM_NS = " + format(res.early.effortNs, 2) +
+    ", PM = " + format(res.early.effort, 2) + " (" + format(res.early.duration, 2) + " mo).";
+
+  renderSensitivityCurve(kloc, params);
 }
-form.addEventListener("input", compare);
-form.addEventListener("submit", event => event.preventDefault());
-byId("restore").addEventListener("click", () => { form.reset(); compare(); });
-compare();
-</script></body></html>
+
+// Interactive SVG hover, touch & keyboard scrubbing using exact SVG coordinates
+function setupCurveInteraction() {
+  const svg = byId("sensitivity-svg");
+  const tooltip = byId("svg-tooltip");
+  let activeK = null;
+
+  const showAtKloc = k => {
+    if (!lastCurveState) return;
+    const {minKloc, maxKloc, params, mapX, mapY, hoverLine, hoverDotI, hoverDotII} = lastCurveState;
+    const clampedK = Math.max(minKloc, Math.min(maxKloc, k));
+    activeK = clampedK;
+    const res = clampedK === 0 ? {basic: {effort: 0}, early: {effort: 0}} : computeModels({...params, kloc: clampedK});
+
+    const cx = mapX(clampedK).toFixed(2);
+    const cyI = mapY(res.basic.effort).toFixed(2);
+    const cyII = mapY(res.early.effort).toFixed(2);
+
+    hoverLine.setAttribute("x1", cx);
+    hoverLine.setAttribute("x2", cx);
+    hoverLine.setAttribute("visibility", "visible");
+    hoverDotI.setAttribute("cx", cx);
+    hoverDotI.setAttribute("cy", cyI);
+    hoverDotI.setAttribute("visibility", "visible");
+    hoverDotII.setAttribute("cx", cx);
+    hoverDotII.setAttribute("cy", cyII);
+    hoverDotII.setAttribute("visibility", "visible");
+
+    tooltip.textContent = format(clampedK, 2) + " KLOC · Basic I: " + format(res.basic.effort, 2) + " PM · Early II: " + format(res.early.effort, 2) + " PM";
+    tooltip.hidden = false;
+
+    const rect = svg.getBoundingClientRect();
+    const pxX = (Number(cx) / lastCurveState.W) * rect.width;
+    const pxY = (Math.min(Number(cyI), Number(cyII)) / lastCurveState.H) * rect.height;
+    const tipX = Math.min(rect.width - tooltip.offsetWidth - 8, Math.max(8, pxX + 12));
+    const tipY = Math.max(8, pxY - 40);
+    tooltip.style.left = tipX + "px";
+    tooltip.style.top = tipY + "px";
+  };
+
+  const hideTooltip = () => {
+    tooltip.hidden = true;
+    activeK = null;
+    if (lastCurveState) {
+      lastCurveState.hoverLine.setAttribute("visibility", "hidden");
+      lastCurveState.hoverDotI.setAttribute("visibility", "hidden");
+      lastCurveState.hoverDotII.setAttribute("visibility", "hidden");
+    }
+  };
+
+  svg.addEventListener("pointermove", event => {
+    if (!lastCurveState) return;
+    const {minKloc, maxKloc, pad, width, W} = lastCurveState;
+    const rect = svg.getBoundingClientRect();
+    let svgX;
+    const ctm = svg.getScreenCTM();
+    if (ctm) {
+      const pt = svg.createSVGPoint();
+      pt.x = event.clientX;
+      pt.y = event.clientY;
+      svgX = pt.matrixTransform(ctm.inverse()).x;
+    } else {
+      svgX = ((event.clientX - rect.left) / rect.width) * W;
+    }
+    const clampedX = Math.max(pad.left, Math.min(pad.left + width, svgX));
+    const k = minKloc + ((clampedX - pad.left) / width) * (maxKloc - minKloc);
+    showAtKloc(k);
+  });
+
+  svg.addEventListener("keydown", event => {
+    if (!lastCurveState) return;
+    const step = lastCurveState.maxKloc / 25;
+    const baseK = activeK !== null ? activeK : lastCurveState.currentKloc;
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showAtKloc(baseK + step);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showAtKloc(baseK - step);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      showAtKloc(lastCurveState.minKloc);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      showAtKloc(lastCurveState.maxKloc);
+    } else if (event.key === "Escape") {
+      hideTooltip();
+    }
+  });
+
+  svg.addEventListener("pointerleave", hideTooltip);
+  svg.addEventListener("blur", hideTooltip);
+}
+
+// Theme Toggle
+function setupThemeToggle() {
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const btn = byId("theme-toggle");
+  const label = byId("theme-label");
+  const moonIcon = byId("icon-moon");
+  const sunIcon = byId("icon-sun");
+
+  const syncLabel = theme => {
+    const isDark = theme === "dark";
+    label.textContent = isDark ? "Light mode" : "Dark mode";
+    moonIcon.hidden = isDark;
+    sunIcon.hidden = !isDark;
+  };
+
+  syncLabel(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+
+  btn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    meta.content = next;
+    syncLabel(next);
+    try { localStorage.setItem("ldes-theme", next); } catch (_) {}
+  });
+}
+
+// Copy plain-text estimation summary
+function setupCopySummary() {
+  const btn = byId("copy-summary");
+  const label = byId("copy-label");
+  let timer = null;
+
+  btn.addEventListener("click", async () => {
+    if (byId("values").hidden) return;
+    const summary = [
+      "Loan Desk Estimator (CPIT-456)",
+      "Size: " + byId("size-text").textContent,
+      "COCOMO I (Basic): " + byId("effort1").textContent + ", " + byId("timebarval1").textContent + ", " + byId("staff1").textContent + " FTE, " + byId("cost1").textContent,
+      "COCOMO II (Early Design): " + byId("effort2").textContent + ", " + byId("timebarval2").textContent + ", " + byId("staff2").textContent + " FTE, " + byId("cost2").textContent,
+      "Insight: " + byId("finding").textContent
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(summary);
+      label.textContent = "Copied!";
+    } catch (_) {
+      label.textContent = "Copy failed";
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => { label.textContent = "Copy summary"; }, 1800);
+  });
+}
+
+// Keep toggletip aria-expanded synchronized and expand details when printing
+document.addEventListener("toggle", event => {
+  const target = event.target;
+  if (!(target instanceof HTMLElement) || !target.hasAttribute("popover") || !target.id) return;
+  const trigger = document.querySelector(`[popovertarget="${CSS.escape(target.id)}"]`);
+  if (trigger) trigger.setAttribute("aria-expanded", String(event.newState === "open"));
+}, true);
+
+let printOpenStates = null;
+window.addEventListener("beforeprint", () => {
+  const detailsEls = Array.from(document.querySelectorAll("details"));
+  printOpenStates = detailsEls.map(d => d.open);
+  detailsEls.forEach(d => { d.open = true; });
+});
+window.addEventListener("afterprint", () => {
+  if (!printOpenStates) return;
+  const detailsEls = Array.from(document.querySelectorAll("details"));
+  detailsEls.forEach((d, idx) => { d.open = Boolean(printOpenStates[idx]); });
+  printOpenStates = null;
+});
+
+createAdvancedControls();
+applyPreset("baseline");
+setupCurveInteraction();
+setupThemeToggle();
+setupCopySummary();
+byId("print-date").textContent = "Generated: " + new Date().toLocaleDateString("en-US", {year: "numeric", month: "short", day: "numeric"});
+
+byId("case-form").addEventListener("input", () => {
+  markPresetInactive();
+  compare();
+});
+byId("case-form").addEventListener("submit", event => event.preventDefault());
+byId("restore").addEventListener("click", () => applyPreset("baseline"));
+byId("placeholder-restore").addEventListener("click", () => applyPreset("baseline"));
+byId("add-module").addEventListener("click", () => {
+  const count = byId("module-list").children.length + 1;
+  const input = addModuleRow("Module " + count, 500);
+  markPresetInactive();
+  compare();
+  input.focus();
+  input.select();
+});
+for (const btn of document.querySelectorAll("[data-preset]")) {
+  btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+}
+byId("print-btn").addEventListener("click", () => window.print());
+</script>
+</body>
+</html>
