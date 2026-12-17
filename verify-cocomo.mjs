@@ -116,9 +116,10 @@ const requiredIds = [
   "kpi-staff1", "kpi-staff2", "kpi-cost1", "kpi-cost2",
   "bar1", "bar2", "timebar1", "timebar2", "costbar1", "costbar2",
   "table-effort1", "table-effort2", "diff-effort", "higher-effort",
-  "sensitivity-svg", "svg-tooltip", "finding", "equations", "substitutions",
+  "sensitivity-svg", "svg-tooltip", "finding", "eaf-breakdown", "equations", "substitutions",
   "print-btn", "theme-toggle", "copy-summary", "custom-badge",
-  "placeholder-msg", "placeholder-restore", "icon-moon", "icon-sun"
+  "placeholder-msg", "placeholder-restore", "icon-moon", "icon-sun",
+  "other-em-readout", "active-params-pill"
 ];
 for (const id of requiredIds) {
   assert.ok(html.includes(`id="${id}"`), `Missing expected DOM id="${id}"`);
