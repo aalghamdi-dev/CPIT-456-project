@@ -3,175 +3,4264 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loan desk estimator · CPIT-456</title>
+<meta name="color-scheme" content="light">
+<title>Loan Desk Estimator · Software Estimation (CPIT-456)</title>
+<script>
+try {
+  let savedTheme = localStorage.getItem("ldes-theme");
+  if (savedTheme !== "dark" && savedTheme !== "light") {
+    savedTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+  document.documentElement.dataset.theme = savedTheme;
+} catch (_) {}
+</script>
 <style>
-:root{--ink:#183638;--muted:#506667;--green:#006c64;--blue:#48648b;--line:#cbd7d2;--paper:#f4f5ef;--surface:#fff;--pale:#e2f0e9;--error:#982f22}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Segoe UI",Arial,sans-serif}
-header{background:#183d3d;color:#fff}
-.mast,main,footer{max-width:1192px;margin:auto;padding-inline:32px}
-.mast{display:flex;align-items:center;justify-content:space-between;padding-block:14px;font-size:.91rem}
-.brand{display:flex;gap:11px;align-items:center;font-weight:650}
-.mark{width:22px;height:21px;background:linear-gradient(to top,#a2d9bb 42%,transparent 42%) left/5px 100% no-repeat,linear-gradient(to top,#a2d9bb 70%,transparent 70%) center/5px 100% no-repeat,linear-gradient(to top,#a2d9bb 100%,transparent 100%) right/5px 100% no-repeat}
-.mast span:last-child{font-variant-numeric:tabular-nums}
-.intro{padding:28px 0 23px}
-h1,h2,h3,p{margin:0}
-h1{font:500 clamp(2.25rem,4.5vw,3.7rem)/1.12 Georgia,serif;letter-spacing:-.045em}
-.intro p{margin-top:9px;color:var(--muted)}
-.layout{display:grid;grid-template-columns:minmax(300px,.83fr) minmax(440px,1.5fr);gap:22px;align-items:start}
-.card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:24px}
-h2{font:500 1.54rem/1.25 Georgia,serif}
-h3{font-size:.95rem;font-weight:650}
-.card-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-button,select,input{font:inherit;color:inherit}
-button{background:transparent;color:var(--green);border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0;font-size:.88rem}
-button:hover{color:var(--ink)}
-input,select{background:#fff;border:1px solid #9eaead;border-radius:4px;padding:6px 9px;min-width:0;max-width:100%;font-variant-numeric:tabular-nums}
-:focus-visible{outline:3px solid #30867c;outline-offset:3px}
-[aria-invalid=true]{border-color:var(--error);background:#fff6f3}
-.inputs{margin:18px 0 0;display:grid;gap:8px}
-.inputrow{display:grid;grid-template-columns:1fr 91px;align-items:center;gap:8px;font-size:.93rem}
-.inputrow input{text-align:right;width:100%}
-.small,.note{font-size:.84rem;color:var(--muted)}
-.section-label{display:flex;justify-content:space-between;color:var(--muted);font-size:.81rem;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:6px}
-.settings{border-top:1px solid var(--line);padding-top:14px;margin-top:17px;display:grid;gap:13px}
-.setting{display:grid;gap:4px;font-size:.91rem;font-weight:600}
-.setting select,.setting input{font-weight:400;width:100%}
-.error{margin-top:10px;color:var(--error);font-size:.87rem}
-[hidden],.error:empty{display:none!important}
-.results{display:grid;gap:15px}
-.size{border-radius:4px;background:var(--pale);color:#174d43;padding:4px 9px;font-size:.87rem;white-space:nowrap;font-variant-numeric:tabular-nums}
-.chart{background:#f1f6f2;border-radius:6px;padding:16px 18px 18px;margin:19px 0}
-.chart h3{margin-bottom:14px}
-.series{display:grid;grid-template-columns:85px 1fr 67px;align-items:center;gap:12px;font-size:.88rem;margin-top:10px}
-.track{height:12px;background:#dce6e0;border-radius:2px;overflow:hidden}
-.bar{height:100%;background:var(--blue)}
-.series:last-child .bar{background:var(--green)}
-.number,td{font-variant-numeric:tabular-nums;text-align:right}
-table{width:100%;border-collapse:collapse;font-size:.95rem}
-th,td{text-align:right;padding:12px 5px;border-bottom:1px solid var(--line)}
-th:first-child{text-align:left;padding-left:0}
-thead th{font-size:.83rem;color:var(--muted);font-weight:600}
-tbody th{font-weight:400}
-tbody tr:last-child th,tbody tr:last-child td{font-weight:650}
-#finding{margin-top:16px;font-size:.97rem;color:#19584e}
-#placeholder{padding:24px 0;color:var(--error)}
-details{background:#fff;border:1px solid var(--line);border-radius:8px}
-summary{cursor:pointer;padding:13px 18px;font-weight:600}
-.detail{padding:0 18px 16px;font-size:.92rem}
-.detail p+p{margin-top:10px}
-a{color:var(--green);text-underline-offset:2px}
-footer{font-size:.82rem;color:var(--muted);padding-block:22px 30px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.mast,main,footer{padding-inline:18px}.intro{padding-top:22px}.card{padding:19px}.results{gap:12px}.layout{gap:14px}}
-@media(max-width:420px){.series{grid-template-columns:74px 1fr 55px;gap:7px}th,td{font-size:.86rem;padding:10px 2px}.card-title{flex-wrap:wrap}.size{font-size:.81rem}}
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+:root {
+  /* Surfaces & text */
+  --bg: #F6F8FB;
+  --surface: #FFFFFF;
+  --surface-subtle: #F1F5F9;
+  --surface-sunken: #F8FAFC;
+  --text: #172033;
+  --text-secondary: #5B6B80;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --control-border: #7C8BA1;
+  /* Interaction accent (buttons, focus, selection) */
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-strong: #2563EB;
+  --accent-text: #1D4ED8;
+  --accent-soft: #EFF6FF;
+  --on-accent: #FFFFFF;
+  /* Data series: one fixed identity per model (validated for CVD separation) */
+  --series-i: #2563EB;
+  --series-ii: #0D9488;
+  /* Status (reserved for validation & feedback, never for model comparison) */
+  --error: #B91C1C;
+  --error-border: #DC2626;
+  --error-soft: #FEF2F2;
+  --success: #15803D;
+  --notice-soft: #FFFBEB;
+  --notice-text: #92400E;
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08);
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  /* Type scale */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 14px;
+  --fs-base: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --control-h: 40px;
+  --header-h: 60px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --surface: #111827;
+  --surface-subtle: #1E293B;
+  --surface-sunken: #0F172A;
+  --text: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --border: #1F2937;
+  --border-strong: #334155;
+  --control-border: #64748B;
+  --accent: #3B82F6;
+  --accent-hover: #1D4ED8;
+  --accent-strong: #2563EB;
+  --accent-text: #93C5FD;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --on-accent: #FFFFFF;
+  --series-i: #3B82F6;
+  --series-ii: #11A193;
+  --error: #FCA5A5;
+  --error-border: #F87171;
+  --error-soft: rgba(248, 113, 113, 0.12);
+  --success: #4ADE80;
+  --notice-soft: rgba(245, 158, 11, 0.14);
+  --notice-text: #FCD34D;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-padding-top: calc(var(--header-h) + 16px); }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, p, figure, dl, dd { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden], .error:empty { display: none !important; }
+code { font-family: var(--font-mono); font-size: 0.92em; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 12px;
+  inset-block-start: -60px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-strong);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus { inset-block-start: 10px; }
+
+/* Series dots: identity marker that always sits next to a text label */
+.dot-i, .dot-ii {
+  display: inline-block;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-i { background: var(--series-i); }
+.dot-ii { background: var(--series-ii); }
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: saturate(1.4) blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner, .main-wrap, .app-footer {
+  max-inline-size: 1280px;
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+
+.header-inner {
+  min-block-size: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  font-size: var(--fs-base);
+  letter-spacing: -0.01em;
+  min-width: 0;
+}
+
+.brand-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.brand-mark {
+  inline-size: 30px;
+  block-size: 30px;
+  border-radius: 8px;
+  background: var(--accent-strong);
+  color: var(--on-accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.course-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: var(--control-h);
+  min-inline-size: var(--control-h);
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  font-weight: 550;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-xs);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.btn:hover { background: var(--surface-subtle); border-color: var(--control-border); }
+.btn:active { transform: translateY(0.5px); }
+
+.btn-primary {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--on-accent);
+}
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+.btn-danger {
+  background: #B91C1C;
+  border-color: #B91C1C;
+  color: #FFFFFF;
+}
+.btn-danger:hover { background: #991B1B; border-color: #991B1B; }
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--accent-text);
+  padding-inline: 10px;
+}
+.btn-ghost:hover { background: var(--accent-soft); border-color: transparent; }
+
+.btn-icon { padding-inline: 10px; }
+
+/* ==========================================================================
+   Introduction
+   ========================================================================== */
+.intro {
+  padding-block: 28px 24px;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.intro h1 {
+  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.lede {
+  color: var(--text-secondary);
+  font-size: 16px;
+  max-inline-size: 72ch;
+}
+.lede strong { color: var(--text); font-weight: 600; }
+
+.steps {
+  list-style: none;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--fs-md);
+  color: var(--text-secondary);
+}
+
+.steps li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.steps strong { color: var(--text); font-weight: 600; }
+
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Workspace layout
+   ========================================================================== */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(360px, 440px) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 22px;
+  min-width: 0;
+}
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-end: var(--space-4);
+}
+
+.panel-head h2, .results-head h2, .band-head h2 {
+  font-size: var(--fs-xl);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.panel-sub {
+  margin-block-start: 2px;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+/* Form sections */
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+
+.section-block + .section-block {
+  margin-block-start: var(--space-5);
+  padding-block-start: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+/* legend floats so it can lay out like a normal block inside the fieldset */
+.block-head {
+  float: left;
+  inline-size: 100%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-end: var(--space-1);
+}
+.block-head ~ * { clear: both; }
+
+.block-title {
+  font-size: var(--fs-base);
+  font-weight: 650;
+  color: var(--text);
+}
+
+.block-meta {
+  margin-inline-start: auto;
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.block-desc {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  margin-block-end: var(--space-3);
+}
+
+.custom-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 650;
+  background: var(--notice-soft);
+  color: var(--notice-text);
+}
+
+/* ==========================================================================
+   Scenario selector (native radios, presented as option cards)
+   ========================================================================== */
+.scenario-list { display: grid; gap: var(--space-2); }
+
+.scenario-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.scenario-card:hover { border-color: var(--control-border); background: var(--surface-sunken); }
+
+.scenario-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 2px 0 0;
+  inline-size: 18px;
+  block-size: 18px;
+  min-block-size: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--control-border);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.scenario-radio::before {
+  content: "";
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: scale(0);
+}
+.scenario-radio:checked { border-color: var(--accent); }
+.scenario-radio:checked::before { transform: scale(1); }
+.scenario-radio:focus-visible { outline: none; }
+.scenario-card:has(.scenario-radio:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.scenario-card:has(.scenario-radio:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.scenario-body { display: grid; gap: 3px; min-width: 0; }
+
+.scenario-name {
+  font-size: var(--fs-md);
+  font-weight: 650;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.scenario-tag {
+  font-size: 11px;
+  font-weight: 650;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.scenario-desc, .scenario-when {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+.scenario-when strong { color: var(--text); font-weight: 600; }
+
+.scenario-facts {
+  font-size: var(--fs-xs);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Form controls
+   ========================================================================== */
+input, select {
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  min-block-size: var(--control-h);
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--fs-md);
+  font-variant-numeric: tabular-nums;
+}
+
+input:hover, select:hover { border-color: var(--text-secondary); }
+
+select { inline-size: 100%; }
+
+[aria-invalid="true"] {
+  border-color: var(--error-border) !important;
+  background: var(--error-soft);
+}
+
+.field { display: grid; gap: 6px; }
+
+.field-label-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.field label, .field-label {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.field-hint {
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.field-error {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--error);
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+.field-error::before { content: "!"; display: inline-grid; place-items: center; inline-size: 15px; block-size: 15px; border-radius: 50%; background: var(--error-border); color: #fff; font-size: 10px; font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+
+.applies-to {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-sunken);
+}
+.applies-to .dot-i, .applies-to .dot-ii { inline-size: 8px; block-size: 8px; }
+
+.field-group { display: grid; gap: var(--space-4); }
+
+.currency-wrap {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+  min-block-size: var(--control-h);
+}
+.currency-wrap:hover { border-color: var(--text-secondary); }
+.currency-wrap:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+.currency-wrap.is-invalid { border-color: var(--error-border); background: var(--error-soft); }
+
+.currency-prefix, .currency-suffix {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 11px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.currency-prefix { background: var(--surface-subtle); border-inline-end: 1px solid var(--border); }
+
+.currency-wrap input {
+  border: 0;
+  border-radius: 0;
+  flex: 1;
+  background: transparent !important;
+  min-block-size: 0;
+}
+.currency-wrap input:focus-visible { outline: none; }
+
+/* Toggletips */
+.tip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0;
+  flex-shrink: 0;
+}
+.tip-btn:hover, .tip-btn[aria-expanded="true"] { color: var(--accent-text); border-color: var(--accent); }
+
+.tip-popover {
+  max-inline-size: min(300px, calc(100vw - 32px));
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--text);
+  color: var(--surface);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  line-height: 1.45;
+  box-shadow: var(--shadow-lg);
+}
+
+@supports (position-area: block-end) {
+  .tip-popover {
+    inset: auto;
+    margin: 6px 0 0 0;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+/* ==========================================================================
+   Module editor
+   ========================================================================== */
+.module-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px 36px;
+  gap: var(--space-2);
+  padding-inline: 11px;
+  margin-block-end: 6px;
+  font-size: 11.5px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+.module-head span:nth-child(2) { text-align: end; padding-inline-end: 4px; }
+
+.module-list { display: grid; gap: var(--space-2); }
+
+.module-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 11px;
+  background: var(--surface-sunken);
+  display: grid;
+  gap: var(--space-2);
+}
+.module-item.is-new { border-color: var(--accent); }
+
+.module-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px 36px;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.module-name-input {
+  inline-size: 100%;
+  font-weight: 550;
+  border-color: var(--border-strong);
+}
+
+.loc-wrap { position: relative; display: flex; align-items: center; }
+
+.loc-input {
+  text-align: right;
+  inline-size: 100%;
+  padding-inline-end: 42px;
+  font-weight: 550;
+}
+
+.loc-unit {
+  position: absolute;
+  inset-inline-end: 10px;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.remove-module {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 0;
+}
+.remove-module:hover { color: var(--error); background: var(--error-soft); border-color: var(--error-border); }
+
+.module-bar-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.module-track {
+  block-size: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  overflow: hidden;
+}
+
+.module-fill {
+  block-size: 100%;
+  background: var(--text-secondary);
+  border-radius: var(--radius-pill);
+  width: 0;
+}
+
+.share {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  min-inline-size: 104px;
+  text-align: right;
+}
+
+.module-total {
+  margin-block-start: var(--space-3);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+.module-total strong { color: var(--text); font-size: var(--fs-base); font-variant-numeric: tabular-nums; }
+.module-largest { flex-basis: 100%; font-size: var(--fs-xs); }
+
+.module-footer {
+  margin-block-start: var(--space-3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Advanced drivers (progressive disclosure)
+   ========================================================================== */
+.advanced-details {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+}
+
+.advanced-details > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  border-radius: var(--radius-md);
+}
+.advanced-details > summary:hover { background: var(--surface-subtle); }
+.advanced-details > summary::-webkit-details-marker { display: none; }
+
+.summary-left {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-md);
+  font-weight: 650;
+}
+.summary-left .optional { font-weight: 500; color: var(--text-secondary); font-size: var(--fs-sm); }
+
+.chevron {
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .chevron { transition: transform 0.16s ease; }
+}
+details[open] > summary .chevron { transform: rotate(90deg); }
+
+.summary-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-badge {
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.summary-badge.is-changed { background: var(--notice-soft); color: var(--notice-text); border-color: transparent; }
+
+.advanced-body {
+  padding: 4px 14px 16px;
+  display: grid;
+  gap: var(--space-5);
+}
+
+.adv-intro { font-size: var(--fs-sm); color: var(--text-secondary); }
+
+.adv-group-title {
+  float: left;
+  inline-size: 100%;
+  padding: 0 0 6px;
+  margin-block-end: var(--space-3);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.adv-group-title ~ * { clear: both; }
+.adv-group-name { font-size: var(--fs-md); font-weight: 650; color: var(--text); }
+.adv-group-meta { font-size: var(--fs-xs); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.adv-group-desc { font-size: var(--fs-xs); color: var(--text-secondary); margin-block-end: var(--space-3); }
+
+.adv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+
+.adv-subgroup { display: grid; gap: var(--space-2); }
+.adv-subgroup + .adv-subgroup { margin-block-start: var(--space-4); }
+.adv-subgroup-title {
+  font-size: 11.5px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.adv-item { display: grid; gap: 4px; align-content: start; }
+.adv-item .field-label-row { flex-wrap: nowrap; justify-content: space-between; }
+.adv-item label { font-size: var(--fs-sm); font-weight: 600; color: var(--text); }
+.adv-item select { font-size: var(--fs-sm); padding: 6px 8px; }
+.adv-item.is-changed select { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.adv-changed-note { font-size: 11.5px; color: var(--accent-text); font-weight: 600; min-block-size: 17px; }
+
+.adv-actions { display: flex; justify-content: flex-end; }
+
+/* Error summary */
+.error {
+  margin-block-end: var(--space-4);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--error-border);
+  background: var(--error-soft);
+  color: var(--error);
+  font-size: var(--fs-sm);
+  font-weight: 550;
+}
+
+/* ==========================================================================
+   Results (Level 1)
+   ========================================================================== */
+.results-col { display: grid; gap: var(--space-4); min-width: 0; }
+
+.results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.model-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  font-size: var(--fs-sm);
+  font-weight: 550;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.model-legend li { display: inline-flex; align-items: center; gap: 7px; }
+
+.assumptions {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: grid;
+  gap: 6px;
+  font-size: var(--fs-sm);
+}
+
+.assumption-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.assumption-list div { display: flex; gap: 6px; align-items: baseline; }
+.assumption-list dt { color: var(--text-secondary); }
+.assumption-list dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.impact-line {
+  padding-block-start: 6px;
+  border-top: 1px dashed var(--border-strong);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.impact-line strong { color: var(--text); font-weight: 600; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  padding: 16px 18px;
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.kpi-head { display: grid; gap: 2px; }
+
+.kpi-label {
+  font-size: var(--fs-base);
+  font-weight: 650;
+  color: var(--text);
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.kpi-unit { font-size: var(--fs-xs); font-weight: 500; color: var(--text-secondary); }
+.kpi-desc { font-size: var(--fs-xs); color: var(--text-secondary); line-height: 1.45; }
+
+.kpi-rows { display: grid; gap: 10px; }
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.kpi-model-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.kpi-value {
+  text-align: right;
+  white-space: nowrap;
+  min-inline-size: 76px;
+}
+
+.kpi-num {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  border-radius: 4px;
+}
+.kpi-u { font-size: var(--fs-xs); font-weight: 600; color: var(--text-secondary); margin-inline-start: 3px; }
+
+.track {
+  block-size: 10px;
+  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
+  background: var(--surface-subtle);
+  overflow: hidden;
+}
+.bar { block-size: 100%; border-radius: 0 var(--radius-pill) var(--radius-pill) 0; width: 0; }
+.bar-i { background: var(--series-i); }
+.bar-ii { background: var(--series-ii); }
+
+.kpi-diff {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding-block-start: 10px;
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-sm);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.delta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-subtle);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.results-note {
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.results-note a { color: var(--accent-text); font-weight: 600; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .scenario-card, input, select, .currency-wrap, .remove-module, .tip-btn { transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
+  .bar, .module-fill { transition: width 0.3s ease-out; }
+  .kpi-num.is-updated { animation: value-flash 0.9s ease-out; }
+  .module-item.is-new { animation: item-in 0.25s ease-out; }
+}
+@keyframes value-flash { 0% { background: var(--accent-soft); box-shadow: 0 0 0 4px var(--accent-soft); } 100% { background: transparent; box-shadow: 0 0 0 4px transparent; } }
+@keyframes item-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* Validation placeholder */
+.placeholder-box {
+  background: var(--surface);
+  border: 1px dashed var(--error-border);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  text-align: center;
+}
+.placeholder-title { font-weight: 650; font-size: var(--fs-lg); }
+#placeholder-msg { color: var(--error); font-weight: 550; font-size: var(--fs-md); max-inline-size: 52ch; }
+.placeholder-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; justify-content: center; margin-block-start: var(--space-2); }
+
+/* ==========================================================================
+   Detailed analysis (Level 2 & 3)
+   ========================================================================== */
+.analytics-band {
+  margin-block-start: var(--space-8);
+  display: grid;
+  gap: var(--space-5);
+}
+
+.band-head { display: grid; gap: 2px; }
+.band-head p { font-size: var(--fs-md); color: var(--text-secondary); }
+
+.card-title-sm { font-size: var(--fs-lg); font-weight: 650; letter-spacing: -0.01em; }
+.card-subtitle-sm { font-size: var(--fs-sm); color: var(--text-secondary); margin-block-start: 2px; max-inline-size: 90ch; }
+
+/* Why the estimates differ */
+.why-lead { font-size: var(--fs-base); margin-block-start: var(--space-3); max-inline-size: 90ch; }
+.why-lead strong { font-weight: 650; }
+
+.why-grid {
+  margin-block-start: var(--space-4);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.why-factor {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  padding: 12px 14px;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+.why-factor.is-total { background: var(--accent-soft); border-color: transparent; }
+.why-factor-label { font-size: var(--fs-xs); font-weight: 650; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
+.why-factor-value { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.why-factor-text { font-size: var(--fs-sm); color: var(--text-secondary); line-height: 1.45; }
+.why-factor-text strong { color: var(--text); font-weight: 600; }
+
+.why-notes {
+  margin: var(--space-4) 0 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+.why-notes strong { color: var(--text); font-weight: 600; }
+
+/* Difference table */
+.table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-block-start: var(--space-4);
+}
+
+.diff-table {
+  width: 100%;
+  min-inline-size: 640px;
+  border-collapse: collapse;
+  font-size: var(--fs-md);
+}
+
+.diff-table th, .diff-table td {
+  padding: 12px 16px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.diff-table th:first-child, .diff-table td:first-child { text-align: left; white-space: normal; }
+
+.diff-table thead th {
+  background: var(--surface-subtle);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-block: 11px;
+}
+.diff-table thead th .th-inner { display: inline-flex; align-items: center; gap: 6px; }
+
+.diff-table tbody tr:last-child th, .diff-table tbody tr:last-child td { border-bottom: 0; }
+.diff-table tbody tr:hover { background: var(--surface-sunken); }
+.diff-table tbody th { font-weight: 600; color: var(--text); }
+.diff-table .unit { display: block; font-weight: 400; font-size: var(--fs-xs); color: var(--text-secondary); }
+
+.model-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.diff-higher, .diff-lower { color: var(--text); font-weight: 650; }
+.diff-even { color: var(--text-secondary); }
+
+.table-note { margin-block-start: var(--space-3); font-size: var(--fs-sm); color: var(--text-secondary); }
+
+/* Sensitivity curve */
+.curve-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); flex-wrap: wrap; }
+
+.svg-wrap { position: relative; margin-block-start: var(--space-4); }
+
+.curve-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: crosshair;
+  touch-action: pan-y;
+  font-family: var(--font-sans);
+}
+
+.svg-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--text);
+  color: var(--surface);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-lg);
+  white-space: nowrap;
+  z-index: 5;
+}
+.svg-tooltip .tt-row { display: flex; align-items: center; gap: 6px; }
+.svg-tooltip .tt-head { font-weight: 700; }
+
+.curve-caption { margin-block-start: var(--space-2); font-size: var(--fs-sm); color: var(--text-secondary); }
+
+/* Explanatory details */
+.explain-details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.explain-details > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-radius: var(--radius-lg);
+}
+.explain-details > summary:hover { background: var(--surface-sunken); }
+.explain-details > summary::-webkit-details-marker { display: none; }
+.summary-text { display: grid; gap: 2px; }
+.summary-title { font-size: var(--fs-base); font-weight: 650; }
+.summary-sub { font-size: var(--fs-sm); color: var(--text-secondary); }
+
+.explain-body {
+  padding: 0 20px 20px;
+  display: grid;
+  gap: var(--space-3);
+  font-size: var(--fs-md);
+  color: var(--text-secondary);
+  max-inline-size: 110ch;
+}
+.explain-body strong { color: var(--text); }
+.explain-body ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 6px; }
+.explain-body a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
+.explain-body h2 { font-size: var(--fs-md); color: var(--text); font-weight: 650; margin-block-start: var(--space-2); }
+
+.calc-box {
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  color: var(--text);
+}
+
+.calc-row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+.calc-row:last-child { border-bottom: 0; }
+.calc-row > * { padding: 10px 12px; }
+.calc-row.calc-header { background: var(--surface-subtle); font-size: var(--fs-xs); font-weight: 650; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+.calc-row.calc-header span { display: inline-flex; align-items: center; gap: 6px; }
+.calc-step { font-size: var(--fs-xs); font-weight: 650; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.calc-line, .calc-cell {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.calc-line { display: contents; }
+.calc-cell { padding: 10px 12px; }
+
+/* ==========================================================================
+   Floating live estimate, toast, dialog
+   ========================================================================== */
+.live-bar {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 25;
+  display: flex;
+  justify-content: center;
+  padding: 0 12px 12px;
+  pointer-events: none;
+}
+.live-bar-inner {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-inline-size: 640px;
+  inline-size: 100%;
+  padding: 8px 8px 8px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--fs-sm);
+}
+.live-bar-title { font-weight: 650; color: var(--text-secondary); white-space: nowrap; }
+.live-bar-values { display: flex; flex-wrap: wrap; gap: 2px 14px; flex: 1; font-variant-numeric: tabular-nums; }
+.live-bar-values span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.live-bar-values strong { font-weight: 700; }
+
+.toast-region {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 84px;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  padding-inline: 12px;
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px 8px 8px 16px;
+  border-radius: var(--radius-md);
+  background: var(--text);
+  color: var(--surface);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--fs-sm);
+  max-inline-size: 560px;
+}
+.toast .btn { background: transparent; color: inherit; border-color: color-mix(in srgb, var(--surface) 45%, transparent); box-shadow: none; min-block-size: 36px; }
+.toast .btn:hover { background: color-mix(in srgb, var(--surface) 15%, transparent); }
+
+.confirm-dialog {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  padding: 22px;
+  max-inline-size: min(440px, calc(100vw - 32px));
+  box-shadow: var(--shadow-lg);
+}
+.confirm-dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+.confirm-dialog h2 { font-size: var(--fs-lg); font-weight: 650; }
+.confirm-dialog p { margin-block-start: var(--space-2); font-size: var(--fs-md); color: var(--text-secondary); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-block-start: var(--space-5); flex-wrap: wrap; }
+
+/* ==========================================================================
+   Hero (dark band in both themes)
+   ========================================================================== */
+body { overflow-x: clip; }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.9fr);
+  align-items: center;
+  gap: 36px;
+  padding-block: 48px 52px;
+  margin-block-end: 32px;
+  color: #E2E8F0;
+}
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+}
+.hero::before {
+  background:
+    radial-gradient(640px 320px at 12% 0%, rgba(59, 130, 246, 0.38), transparent 70%),
+    radial-gradient(520px 320px at 92% 100%, rgba(20, 184, 166, 0.30), transparent 70%),
+    linear-gradient(160deg, #0A1120 0%, #0F1E3D 55%, #0A1A2C 100%);
+}
+.hero::after {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse at 35% 40%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 35% 40%, #000 25%, transparent 75%);
+}
+.hero-copy { display: grid; gap: var(--space-3); }
+.hero .eyebrow { color: #93C5FD; }
+.hero h1 { color: #FFFFFF; font-size: clamp(2.1rem, 4.4vw, 3.1rem); letter-spacing: -0.035em; }
+.hero-accent {
+  background: linear-gradient(90deg, #60A5FA 10%, #2DD4BF 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero .lede { color: #CBD5E1; font-size: 16.5px; }
+.hero .lede strong { color: #FFFFFF; }
+.hero .steps { color: #CBD5E1; margin-block-start: var(--space-2); }
+.hero .steps strong { color: #FFFFFF; }
+.hero .step-num { background: rgba(96, 165, 250, 0.2); color: #BFDBFE; }
+
+.hero-card {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 18px;
+  padding: 20px 22px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  display: grid;
+  gap: 14px;
+}
+.hero-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #A5B4C8;
+}
+.live-dot { inline-size: 8px; block-size: 8px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot { animation: live-pulse 2s ease-out infinite; }
+}
+@keyframes live-pulse { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); } 70%, 100% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); } }
+
+.hero-vs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 12px; }
+.hero-model { display: flex; align-items: center; gap: 6px; font-size: var(--fs-sm); font-weight: 600; color: #CBD5E1; }
+.hero-big {
+  display: block;
+  margin-block-start: 2px;
+  font-size: clamp(30px, 3.4vw, 42px);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hero-unit { font-size: 14px; font-weight: 600; color: #A5B4C8; margin-inline-start: 4px; letter-spacing: 0; }
+.hero-vs-sep { padding-block-end: 10px; font-size: var(--fs-sm); font-weight: 700; color: #7C8BA1; }
+.hero-diff {
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(45, 212, 191, 0.12);
+  border: 1px solid rgba(45, 212, 191, 0.28);
+  font-size: var(--fs-md);
+  color: #E2E8F0;
+}
+.hero-diff strong { color: #FFFFFF; }
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding-block-start: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+.hero-meta dt { font-size: 11.5px; color: #A5B4C8; }
+.hero-meta dd { font-size: 13.5px; font-weight: 650; color: #F1F5F9; font-variant-numeric: tabular-nums; }
+.hero-link { justify-self: start; font-size: var(--fs-sm); font-weight: 600; color: #93C5FD; text-decoration: none; }
+.hero-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hero :focus-visible { outline-color: #93C5FD; }
+
+/* Card polish */
+.panel { border-radius: 16px; }
+.kpi-card { position: relative; overflow: hidden; border-radius: 16px; }
+.kpi-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: 3px;
+  background: linear-gradient(90deg, var(--series-i), var(--series-ii));
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .kpi-card, .why-factor { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .kpi-card:hover, .why-factor:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+}
+
+/* Visual equation in "Why the estimates differ" */
+.why-grid { column-gap: 34px; }
+.why-factor { position: relative; }
+.why-factor:not(.is-total)::after {
+  content: "×";
+  position: absolute;
+  inset-inline-end: -25px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+.why-factor:nth-child(2)::after { content: "="; }
+.why-factor.is-total { background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--series-ii) 14%, transparent)); }
+
+/* Chart: drawn-in lines with soft area fill */
+.curve-line { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.curve-svg:not(.is-revealed) .curve-line { stroke-dashoffset: 1; }
+.curve-svg:not(.is-revealed) .curve-area { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .curve-svg.is-revealed .curve-line { transition: stroke-dashoffset 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .curve-svg.is-revealed .curve-area { transition: opacity 0.8s ease 0.6s; }
+  .bar.is-intro, .module-fill.is-intro { transition: width 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+
+/* ==========================================================================
+   App shell: sidebar navigation + one section per view
+   ========================================================================== */
+html { scroll-padding-top: 72px; }
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  min-block-size: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  block-size: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 14px 18px;
+  background: #111111;
+  color: #B4B4B4;
+  border-inline-end: 1px solid #262626;
+}
+.sidebar :focus-visible { outline: 2px solid #93C5FD; outline-offset: 2px; }
+
+.side-brand { display: flex; align-items: center; gap: 10px; padding: 2px 8px 14px; color: #FAFAFA; }
+.side-brand-text { display: grid; line-height: 1.25; min-width: 0; }
+.side-brand-text strong { font-size: 14.5px; font-weight: 650; }
+.side-brand-text span { font-size: 12px; color: #8F8F8F; }
+
+.side-label { padding: 10px 12px 8px; font-size: 13.5px; color: #8F8F8F; }
+
+.side-nav { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: #B4B4B4;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+.side-link svg { inline-size: 21px; block-size: 21px; flex-shrink: 0; }
+.side-link:hover { background: rgba(255, 255, 255, 0.07); color: #FAFAFA; }
+.side-link[aria-current="page"] { background: #FAFAFA; color: #111111; font-weight: 600; }
+
+.side-footer {
+  margin-block-start: auto;
+  padding-block-start: 16px;
+  border-top: 1px solid #262626;
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+.side-btn {
+  margin-block-end: 8px;
+  padding: 9px 16px;
+  min-block-size: 40px;
+  border-radius: 10px;
+  border: 1px solid #3A3A3A;
+  background: #1A1A1A;
+  color: #FAFAFA;
+  font-size: 14.5px;
+  font-weight: 550;
+}
+.side-btn:hover { background: #262626; border-color: #4A4A4A; }
+.side-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 38px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #B4B4B4;
+  font-size: 14.5px;
+}
+.side-action:hover { color: #FAFAFA; background: rgba(255, 255, 255, 0.07); }
+
+.content { min-width: 0; display: flex; flex-direction: column; }
+.content .main-wrap, .content .app-footer {
+  inline-size: 100%;
+  max-inline-size: 1240px;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+.content .main-wrap { padding-block: 28px 8px; flex: 1; }
+.content .main-wrap:focus { outline: none; }
+
+/* Live summary (hidden on Overview, where the hero shows the same figures) */
+.summary-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 10px 32px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+body[data-view="overview"] .summary-bar { display: none; }
+.sb-scenario { font-weight: 650; padding: 2px 10px; border-radius: var(--radius-pill); background: var(--surface-subtle); border: 1px solid var(--border); }
+.sb-item { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); }
+.sb-item strong { color: var(--text); font-weight: 700; }
+.sb-delta { font-weight: 650; padding: 1px 8px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong); background: var(--surface-subtle); }
+.sb-paused { display: none; color: var(--error); font-weight: 600; }
+body.has-error .sb-item, body.has-error .sb-delta { display: none; }
+body.has-error .sb-paused { display: inline; }
+
+/* Views */
+.view { display: grid; gap: 20px; }
+.view-head { display: grid; gap: 4px; }
+.view-head h1 { font-size: clamp(1.6rem, 2.6vw, 2.05rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
+.view-head h1:focus, #page-title:focus { outline: none; }
+.view-kicker { font-size: var(--fs-xs); font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); }
+.view-lede { color: var(--text-secondary); font-size: 15.5px; max-inline-size: 78ch; }
+#view-overview > .view-head { display: none; }
+
+.view-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.view-grid-overview { grid-template-columns: minmax(340px, 420px) minmax(0, 1fr); }
+.side-panel { position: sticky; top: 68px; }
+.results-col { top: 16px; }
+.subhead { margin-block-start: 22px; }
+.view .analytics-band { margin-block-start: 0; }
+.view-note { color: var(--text-secondary); font-size: var(--fs-md); max-inline-size: 90ch; }
+.mode-table { min-inline-size: 0; }
+.mode-table thead th { text-transform: none; font-size: var(--fs-sm); letter-spacing: 0; }
+.mode-legend { margin-block-start: 8px; }
+.mode-table tr.is-active th, .mode-table tr.is-active td { background: var(--accent-soft); color: var(--text); font-weight: 650; }
+.mode-table-wrap { margin-block-start: 10px; }
+.pair { margin-block-start: 14px; }
+
+.paused-note { display: none; }
+body.has-error .paused-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 8px 8px 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--error-border);
+  background: var(--error-soft);
+  color: var(--error);
+  font-size: var(--fs-md);
+  font-weight: 550;
+}
+body.has-error .needs-valid { display: none !important; }
+
+/* Step-by-step live calculations */
+.calc-steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; counter-reset: calc-step; }
+.calc-steps li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--border);
+  counter-increment: calc-step;
+}
+.calc-steps li > * { grid-column: 2; }
+.calc-steps li::before {
+  content: counter(calc-step);
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.step-label { font-size: var(--fs-sm); font-weight: 650; color: var(--text); display: flex; align-items: center; gap: 6px; }
+.step-expr { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.step-value { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.step-value small { font-size: var(--fs-xs); font-weight: 600; color: var(--text-secondary); margin-inline-start: 4px; letter-spacing: 0; }
+
+/* Previous / next section */
+.view-pager { display: flex; gap: 12px; flex-wrap: wrap; margin-block-start: 8px; padding-block-start: 20px; border-top: 1px solid var(--border); }
+.pager-link {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 200px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+.pager-link span { font-size: var(--fs-xs); color: var(--text-secondary); }
+.pager-link strong { font-weight: 650; }
+.pager-link:hover { border-color: var(--accent); background: var(--accent-soft); }
+.pager-next { margin-inline-start: auto; text-align: end; }
+
+/* Hero becomes a rounded card inside the content column */
+.hero { border-radius: 20px; padding: 40px; margin-block-end: 0; overflow: hidden; }
+.hero::before, .hero::after { inset: 0; }
+.toast-region { inset-block-end: 24px; }
+
+/* Footer */
+.app-footer {
+  padding-block: 32px 40px;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.print-only-header { display: none; }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+/* Keep results in view while configuring, when the viewport is tall enough */
+@media (min-width: 1041px) and (min-height: 780px) {
+  .results-col { position: sticky; top: calc(var(--header-h) + 16px); }
+}
+
+@media screen and (max-width: 1180px) {
+  .why-grid { grid-template-columns: 1fr; row-gap: 30px; }
+  .why-factor:not(.is-total)::after { inset-inline-end: auto; inset-inline-start: 50%; inset-block: auto -27px; transform: translateX(-50%); }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr); }
+}
+
+@media screen and (max-width: 1040px) {
+  .workspace { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-3); }
+  .why-factor:not(.is-total)::after { inset-inline-start: auto; inset-inline-end: -25px; inset-block: 50% auto; transform: translateY(-50%); }
+  .hero { grid-template-columns: 1fr; padding-block: 36px 40px; }
+}
+
+@media screen and (max-width: 760px) {
+  .why-grid { grid-template-columns: 1fr; row-gap: 30px; }
+  .why-factor:not(.is-total)::after { inset-inline-end: auto; inset-inline-start: 50%; inset-block: auto -27px; transform: translateX(-50%); }
+  .calc-row { grid-template-columns: 1fr; }
+  .calc-row.calc-header { display: none; }
+  .calc-row > .calc-step { padding-block-end: 0; }
+  .calc-cell[data-model]::before { content: attr(data-model); display: block; font-family: var(--font-sans); font-size: 11.5px; font-weight: 650; color: var(--text-secondary); }
+
+  /* Difference table becomes stacked cards */
+  .table-wrapper { border: 0; overflow: visible; }
+  .diff-table { min-inline-size: 0; }
+  .diff-table thead { display: none; }
+  .diff-table, .diff-table tbody, .diff-table tr, .diff-table th, .diff-table td { display: block; }
+  .diff-table tr { border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px 12px; }
+  .diff-table tr + tr { margin-block-start: var(--space-2); }
+  .diff-table tbody th { padding: 0 0 6px; border: 0; }
+  .diff-table td { display: flex; justify-content: space-between; gap: var(--space-3); padding: 4px 0; border: 0; text-align: right; }
+  .diff-table td::before { content: attr(data-label); color: var(--text-secondary); font-weight: 500; text-align: left; white-space: normal; }
+  .diff-table tbody tr:last-child th { border: 0; }
+}
+
+@media screen and (max-width: 680px) {
+  .header-inner, .main-wrap, .app-footer { padding-inline: 16px; }
+  .btn-label { position: absolute; clip-path: inset(50%); overflow: hidden; width: 1px; height: 1px; white-space: nowrap; }
+  .header-actions .btn { padding-inline: 10px; }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .adv-grid { grid-template-columns: 1fr; }
+  .panel { padding: 16px; }
+  .intro { padding-block: 20px 18px; }
+  .hero { padding-block: 28px 32px; gap: 24px; }
+  .hero-card { padding: 16px; }
+  .hero-meta { grid-template-columns: 1fr 1fr; }
+  .steps { flex-direction: column; }
+}
+
+@media screen and (max-width: 420px) {
+  .course-badge { display: none; }
+  .module-head { display: none; }
+  .module-row { grid-template-columns: minmax(0, 1fr) 36px; }
+  .module-row .module-name-input { grid-column: 1 / -1; }
+  .share { min-inline-size: 0; }
+  .kpi-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "tag value" "bar bar"; gap: 4px 8px; }
+  .kpi-row .kpi-model-tag { grid-area: tag; }
+  .kpi-row .kpi-value { grid-area: value; }
+  .kpi-row .track { grid-area: bar; }
+  .kpi-num { font-size: 20px; }
+  .live-bar-title { display: none; }
+}
+
+@media screen and (max-width: 1100px) {
+  .view-grid, .view-grid-overview { grid-template-columns: 1fr; }
+  .side-panel { position: static; }
+}
+
+@media screen and (max-width: 900px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar { position: static; block-size: auto; padding: 12px 12px 10px; border-inline-end: 0; border-bottom: 1px solid #262626; }
+  .side-brand { padding-block-end: 10px; }
+  .side-label { display: none; }
+  .side-nav { display: flex; overflow-x: auto; gap: 4px; padding-block-end: 4px; scrollbar-width: thin; }
+  .side-link { white-space: nowrap; padding: 8px 12px; font-size: 14px; gap: 8px; }
+  .side-link svg { inline-size: 18px; block-size: 18px; }
+  .side-footer { margin-block-start: 8px; padding-block-start: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .side-btn { margin: 0; padding: 7px 12px; min-block-size: 38px; font-size: 13.5px; }
+  .side-action { font-size: 13.5px; padding-inline: 10px; }
+  .summary-bar { padding: 8px 16px; gap: 4px 12px; }
+  .content .main-wrap, .content .app-footer { padding-inline: 16px; }
+  .hero { padding: 28px 22px; }
+  .pager-link { min-inline-size: 0; flex: 1; }
+}
+
+@media (forced-colors: active) {
+  .bar, .dot-i, .dot-ii, .module-fill { forced-color-adjust: none; }
+  .scenario-radio:checked::before { background: Highlight; }
+}
+
+/* ==========================================================================
+   Print / PDF report
+   ========================================================================== */
+@media print {
+  :root, :root[data-theme="dark"] {
+    color-scheme: light !important;
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-subtle: #F1F5F9;
+    --surface-sunken: #FFFFFF;
+    --text: #111827;
+    --text-secondary: #4B5563;
+    --accent: #2563EB;
+    --accent-text: #1D4ED8;
+    --accent-soft: #EFF6FF;
+    --series-i: #2563EB;
+    --series-ii: #0D9488;
+    --border: #D1D5DB;
+    --border-strong: #9CA3AF;
+    --control-border: #9CA3AF;
+    --notice-soft: #FFFBEB;
+    --notice-text: #92400E;
+  }
+
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+  body { background: #fff !important; color: #111827 !important; font-size: 10pt; }
+
+  .app-header, .header-actions, .scenario-list, .block-actions, .remove-module,
+  .module-footer, .screen-only, #add-module, #restore, .tip-btn, .tip-popover,
+  .svg-tooltip, .steps, .live-bar, .toast-region, .confirm-dialog, .skip-link,
+  .adv-actions, .module-head, .placeholder-actions, .results-note a, .block-desc {
+    display: none !important;
+  }
+
+  .print-only-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #172033;
+    padding-block-end: 10px;
+    margin-block-end: 14px;
+  }
+  .print-only-header h2 { font-size: 15pt; margin: 0; }
+  .print-meta { font-size: 9pt; color: #4B5563; text-align: right; }
+
+  .main-wrap, .app-footer { max-inline-size: none; padding-inline: 0; }
+
+  .intro { padding-block: 0 12px; gap: 4px; }
+  .hero { display: block; color: #111827; margin: 0; }
+  .hero::before, .hero::after, .hero-card { display: none !important; }
+  .hero h1 { color: #111827; }
+  .hero-accent { color: inherit; background: none; -webkit-background-clip: border-box; background-clip: border-box; }
+  .hero .lede, .hero .eyebrow { color: #4B5563; }
+  .hero .lede strong { color: #111827; }
+  .curve-line { stroke-dashoffset: 0 !important; }
+  .curve-area { opacity: 1 !important; }
+  .kpi-card::before { display: none; }
+  .intro h1 { font-size: 18pt; }
+  .lede { font-size: 10pt; }
+
+  .workspace { grid-template-columns: 1fr; gap: 14px; }
+  .results-col { position: static !important; }
+  .analytics-band { margin-block-start: 14px; gap: 14px; }
+
+  .panel, .kpi-card, .explain-details, .assumptions, .why-factor {
+    box-shadow: none;
+    border: 1px solid #D1D5DB;
+    break-inside: avoid;
+    background: #FFFFFF !important;
+  }
+  .panel, .explain-details { padding: 12px 14px; }
+  .explain-details > summary { padding: 0 0 8px; }
+  .explain-body { padding: 0; }
+
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .kpi-num { font-size: 14pt; }
+  .why-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .module-item { padding: 6px 8px; background: #FFFFFF !important; }
+  .module-name-input, input, select {
+    border: 0;
+    padding: 0;
+    min-block-size: auto;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .currency-wrap { border: 0; min-block-size: 0; }
+  .currency-prefix { background: none; border: 0; padding-inline: 0 6px; }
+  select { appearance: none; -webkit-appearance: none; background-image: none !important; }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .loc-unit { position: static; margin-inline-start: 4px; }
+  .loc-wrap { justify-content: flex-end; }
+  .loc-input { padding-inline-end: 0; width: 76px; text-align: right; }
+  .presets-section, .panel-sub, .step-num, .optional { display: none !important; }
+  .presets-section + .section-block { margin-block-start: 0; padding-block-start: 0; border-top: 0; }
+  .results-col { order: -1; }
+  .module-row { grid-template-columns: minmax(0, 1fr) 120px; }
+  .module-name-input { font-weight: 600; }
+  .why-grid { break-inside: avoid; }
+  .adv-changed-note:empty { display: none; }
+  .advanced-body { gap: 10px; }
+  .table-wrapper { overflow: visible; border: 1px solid #D1D5DB; }
+  .diff-table { min-inline-size: 0; font-size: 9.5pt; }
+  .diff-table th, .diff-table td { padding: 8px 10px; }
+  details { break-inside: avoid; }
+  .advanced-details > summary { padding: 6px 0; }
+  .sidebar, .summary-bar, .view-pager, .paused-note, .view-kicker, .go-invalid { display: none !important; }
+  .app-shell { display: block; }
+  .view[hidden] { display: grid !important; }
+  .view + .view { margin-block-start: 18px; }
+  .view-grid, .view-grid-overview { grid-template-columns: 1fr !important; }
+  .side-panel { position: static !important; }
+  .view-grid-overview > .panel:first-child { display: none; }
+  .view-head h1 { font-size: 15pt; }
+  .view-lede { font-size: 10pt; }
+  .content .main-wrap, .content .app-footer { padding-inline: 0; max-inline-size: none; }
+  .calc-steps li { break-inside: avoid; }
+  .print-references { display: block !important; break-before: page; page-break-before: always; padding-block-start: 8px; }
+  .print-references h2 { font-size: 13pt; margin-block-end: 8px; }
+  .print-references ul { margin: 0; padding-inline-start: 18px; display: grid; gap: 6px; font-size: 9.5pt; }
+}
 </style>
 </head>
-<body>
-<header><div class="mast"><div class="brand"><span class="mark" aria-hidden="true"></span>Software estimation</div><span>CPIT-456</span></div></header>
-<main>
-<div class="intro"><h1>Loan desk estimator</h1><p>Compare two COCOMO estimates for a campus equipment-loan system. Edit an assumption to see the change.</p></div>
-<div class="layout">
-<section class="card" aria-labelledby="inputs-heading">
-<div class="card-title"><h2 id="inputs-heading">Case assumptions</h2><button type="button" id="restore">Restore baseline</button></div>
-<form id="case-form" novalidate>
-<div class="inputs"><div class="section-label"><span>Software module</span><span>New LOC</span></div>
-<label class="inputrow">Equipment catalog<input id="catalog" type="number" required min="0" max="1000000" step="1" value="900" aria-label="Equipment catalog lines of code"></label>
-<label class="inputrow">Reservations<input id="reservations" type="number" required min="0" max="1000000" step="1" value="1350" aria-label="Reservations lines of code"></label>
-<label class="inputrow">Checkout and returns<input id="loans" type="number" required min="0" max="1000000" step="1" value="1750" aria-label="Checkout and returns lines of code"></label>
-<label class="inputrow">Loan history<input id="history" type="number" required min="0" max="1000000" step="1" value="800" aria-label="Loan history lines of code"></label>
+<body data-view="overview">
+<a class="skip-link" href="#content">Skip to content</a>
+
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Estimator sections">
+    <div class="side-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="8" width="3" height="6" rx="1" fill="currentColor"/><rect x="6.5" y="5" width="3" height="9" rx="1" fill="currentColor"/><rect x="11" y="2" width="3" height="12" rx="1" fill="currentColor"/></svg>
+      </span>
+      <span class="side-brand-text"><strong>Loan Desk Estimator</strong><span>CPIT-456 · Software Estimation</span></span>
+    </div>
+    <p class="side-label" id="side-label">Estimate</p>
+    <nav aria-labelledby="side-label">
+      <ul class="side-nav">
+        <li><a class="side-link" href="#view-overview" data-nav="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Overview</span></a></li>
+        <li><a class="side-link" href="#view-size" data-nav="size"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Size (LOC)</span></a></li>
+        <li><a class="side-link" href="#view-cocomo1" data-nav="cocomo1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V11"/><path d="M10 21V7"/><path d="M14 21v-6"/></svg><span>COCOMO I</span></a></li>
+        <li><a class="side-link" href="#view-cocomo2" data-nav="cocomo2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-6"/><path d="M9 21V9"/><path d="M13 21V5"/><path d="M17 21v-9"/></svg><span>COCOMO II</span></a></li>
+        <li><a class="side-link" href="#view-compare" data-nav="compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16"/><path d="M3 8l4-4 4 4"/><path d="M17 20V4"/><path d="M13 16l4 4 4-4"/></svg><span>Comparison</span></a></li>
+        <li><a class="side-link" href="#view-schedule" data-nav="schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 2v4M16 2v4"/><path d="M7 13h4M7 17h7"/></svg><span>Schedule &amp; team</span></a></li>
+        <li><a class="side-link" href="#view-cost" data-nav="cost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>Cost (SAR)</span></a></li>
+        <li><a class="side-link" href="#view-sensitivity" data-nav="sensitivity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M6 16c4-1 7-4 9-10"/><path d="M6 18c5-.5 9-2.5 13-8"/></svg><span>Size sensitivity</span></a></li>
+        <li><a class="side-link" href="#view-method" data-nav="method"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Method &amp; references</span></a></li>
+      </ul>
+    </nav>
+    <div class="side-footer">
+      <button type="button" class="side-btn" id="restore">Reset to case study</button>
+      <button type="button" class="side-action" id="print-btn" aria-describedby="print-hint">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print / save PDF
+      </button>
+      <span id="print-hint" class="visually-hidden">Opens the print dialog. Choose “Save as PDF” as the destination.</span>
+      <button type="button" class="side-action" id="copy-summary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span id="copy-label">Copy summary</span>
+      </button>
+      <button type="button" class="side-action" id="theme-toggle">
+        <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span id="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="content">
+    <div class="summary-bar" id="live-bar" role="region" aria-label="Live estimate">
+      <span class="sb-scenario" id="live-scenario">Baseline</span>
+      <span class="sb-item"><span class="dot-i" aria-hidden="true"></span>COCOMO I <strong id="live-effort1"></strong></span>
+      <span class="sb-item"><span class="dot-ii" aria-hidden="true"></span>COCOMO II <strong id="live-effort2"></strong></span>
+      <span class="sb-delta" id="live-diff"></span>
+      <span class="sb-item sb-cost">Cost <strong id="live-cost"></strong></span>
+      <span class="sb-paused" id="live-paused">Results paused: fix the highlighted input</span>
+    </div>
+
+    <main class="main-wrap" id="content" tabindex="-1">
+      <div class="print-only-header">
+    <div>
+      <h2>Software Estimation Report · Loan Desk Estimator</h2>
+      <div>Basic COCOMO I vs. COCOMO II Early Design Analysis</div>
+    </div>
+    <div class="print-meta">
+      <div>Course: CPIT-456</div>
+      <div id="print-date"></div>
+    </div>
+  </div>
+
+      <form id="case-form" novalidate>
+        <p class="error" role="alert" id="error"></p>
+
+      <section class="view" id="view-overview" data-view="overview" aria-labelledby="h-overview">
+        <header class="view-head">
+          <p class="view-kicker">Overview</p>
+          <h1 id="h-overview" tabindex="-1">Estimate a campus equipment-loan system</h1>
+          <p class="view-lede">Pick a scenario and read the four headline estimates from both models. Every other section explains one part of the calculation.</p>
+        </header>
+        <p class="paused-note">Results are paused until the highlighted input is fixed. <button type="button" class="btn btn-ghost go-invalid">Go to the field</button></p>
+
+        <section class="intro hero" aria-labelledby="page-title">
+   <div class="hero-copy">
+    <p class="eyebrow">CPIT-456 Software Estimation · Course project</p>
+    <h1 id="page-title">Loan Desk <span class="hero-accent">Estimator</span></h1>
+    <p class="lede">Estimate the effort, schedule, team size and labor cost of building a campus equipment-loan system, and see how <strong>Basic COCOMO I</strong> (1981) and <strong>COCOMO II Early Design</strong> (2000) compare. All you need is the size of each software module in lines of code.</p>
+    <ol class="steps" aria-label="How to use this estimator">
+      <li><span class="step-num" aria-hidden="true">1</span><span><strong>Pick a scenario</strong> as your starting point</span></li>
+      <li><span class="step-num" aria-hidden="true">2</span><span><strong>Adjust</strong> module sizes, labor rate and drivers</span></li>
+      <li><span class="step-num" aria-hidden="true">3</span><span><strong>Compare</strong> both models and export a report</span></li>
+    </ol>
+   </div>
+   <aside class="hero-card" aria-labelledby="hero-card-title">
+     <p class="hero-card-title" id="hero-card-title"><span class="live-dot" aria-hidden="true"></span>Live estimate · <span id="hero-scenario">Baseline</span></p>
+     <div class="hero-vs">
+       <div>
+         <span class="hero-model"><span class="dot-i" aria-hidden="true"></span>COCOMO I</span>
+         <span class="hero-big"><span class="count" id="hero-effort1">–</span><span class="hero-unit">PM</span></span>
+       </div>
+       <span class="hero-vs-sep" aria-hidden="true">vs</span>
+       <div>
+         <span class="hero-model"><span class="dot-ii" aria-hidden="true"></span>COCOMO II</span>
+         <span class="hero-big"><span class="count" id="hero-effort2">–</span><span class="hero-unit">PM</span></span>
+       </div>
+     </div>
+     <p class="hero-diff" id="hero-diff"></p>
+     <dl class="hero-meta">
+       <div><dt>Project size</dt><dd id="hero-size">–</dd></div>
+       <div><dt>Duration</dt><dd id="hero-time">–</dd></div>
+       <div><dt>Labor cost</dt><dd id="hero-cost">–</dd></div>
+     </dl>
+     <a class="hero-link" href="#view-compare">See the full comparison <span aria-hidden="true">→</span></a>
+   </aside>
+  </section>
+
+        <div class="view-grid view-grid-overview">
+          <div class="panel">
+            <fieldset class="section-block presets-section" id="scenario-section">
+          <legend class="block-head">
+                        <span class="block-title">Scenario</span>
+            <span class="custom-badge" id="custom-badge" hidden>Edited</span>
+          </legend>
+          <p class="block-desc">A scenario fills in every input below. You can edit anything afterwards.</p>
+          <div class="scenario-list">
+            <label class="scenario-card">
+              <input type="radio" class="scenario-radio" name="scenario" value="baseline" data-preset="baseline" aria-describedby="scn-baseline-desc">
+              <span class="scenario-body">
+                <span class="scenario-name">Baseline <span class="scenario-tag">Start here</span></span>
+                <span class="scenario-facts" data-facts="baseline"></span>
+                <span class="scenario-desc" id="scn-baseline-desc">A small campus team builds the loan system as specified. Every COCOMO II driver is Nominal.
+                  <span class="scenario-when"><strong>Use for</strong> the reference estimate used throughout the course comparison.</span></span>
+              </span>
+            </label>
+            <label class="scenario-card">
+              <input type="radio" class="scenario-radio" name="scenario" value="tight" data-preset="tight" aria-describedby="scn-tight-desc">
+              <span class="scenario-body">
+                <span class="scenario-name">Tight &amp; complex</span>
+                <span class="scenario-facts" data-facts="tight"></span>
+                <span class="scenario-desc" id="scn-tight-desc">More features, a compressed 85% schedule, harder reliability and platform demands, and a less experienced team.
+                  <span class="scenario-when"><strong>Use to</strong> see how schedule pressure and complexity raise the estimate.</span></span>
+              </span>
+            </label>
+            <label class="scenario-card">
+              <input type="radio" class="scenario-radio" name="scenario" value="large" data-preset="large" aria-describedby="scn-large-desc">
+              <span class="scenario-body">
+                <span class="scenario-name">Large scale</span>
+                <span class="scenario-facts" data-facts="large"></span>
+                <span class="scenario-desc" id="scn-large-desc">An institution-wide rollout about four times larger, delivered by an experienced, highly capable team.
+                  <span class="scenario-when"><strong>Use to</strong> see how the two models diverge as project size grows.</span></span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+          </div>
+          <div class="results-col" id="comparison" aria-labelledby="results-heading">
+            <div class="results-head">
+              <h2 id="results-heading">Estimated results</h2>
+              <ul class="model-legend" aria-label="Models compared">
+                <li><span class="dot-i" aria-hidden="true"></span>COCOMO I — Basic</li>
+                <li><span class="dot-ii" aria-hidden="true"></span>COCOMO II — Early Design</li>
+              </ul>
+            </div>
+            <div class="assumptions" aria-label="Current assumptions">
+        <dl class="assumption-list">
+          <div><dt>Scenario</dt><dd id="assume-scenario">Baseline</dd></div>
+          <div id="size"><dt>Size</dt><dd id="size-text">4,800 LOC · 4.800 KLOC</dd></div>
+          <div id="assume-rate-row"><dt>Rate</dt><dd id="assume-rate">SAR 14,000 / PM</dd></div>
+          <div id="assume-model-row"><dt>Model settings</dt><dd id="active-params-pill">Organic · E = 1.0997 · EAF = 1.000</dd></div>
+        </dl>
+        <p class="impact-line" id="impact" hidden></p>
+      </div>
+            <div id="placeholder" class="placeholder-box" hidden>
+        <p class="placeholder-title">Results paused</p>
+        <p id="placeholder-msg">Estimates will appear once all module sizes and the labor rate are valid.</p>
+        <div class="placeholder-actions">
+          <button type="button" class="btn btn-primary" id="placeholder-fix">Go to the field</button>
+          <button type="button" class="btn" id="placeholder-restore">Restore valid baseline</button>
+        </div>
+      </div>
+            <div id="values" style="display:grid;gap:var(--space-3);">
+        <div class="kpi-grid">
+          <article class="kpi-card" aria-labelledby="kpi-effort-title">
+            <div class="kpi-head">
+              <h3 class="kpi-label" id="kpi-effort-title">Development effort <span class="kpi-unit">person-months (PM)</span></h3>
+              <p class="kpi-desc">Total work. 1 PM is one full-time person for one month.</p>
+            </div>
+            <div class="kpi-rows">
+              <div class="kpi-row">
+                <span class="kpi-model-tag"><span class="dot-i" aria-hidden="true"></span>COCOMO I</span>
+                <div class="track" aria-hidden="true"><div class="bar bar-i" id="bar1"></div></div>
+                <span class="kpi-value"><span class="kpi-num" id="kpi-effort1"></span><span class="kpi-u">PM</span></span>
+              </div>
+              <div class="kpi-row">
+                <span class="kpi-model-tag"><span class="dot-ii" aria-hidden="true"></span>COCOMO II</span>
+                <div class="track" aria-hidden="true"><div class="bar bar-ii" id="bar2"></div></div>
+                <span class="kpi-value"><span class="kpi-num" id="kpi-effort2"></span><span class="kpi-u">PM</span></span>
+              </div>
+            </div>
+            <p class="kpi-diff"><span class="delta-badge" id="kpi-diff-effort"></span><span id="kpi-note-effort"></span></p>
+          </article>
+
+          <article class="kpi-card" aria-labelledby="kpi-time-title">
+            <div class="kpi-head">
+              <h3 class="kpi-label" id="kpi-time-title">Development duration <span class="kpi-unit">calendar months</span></h3>
+              <p class="kpi-desc">Elapsed time from start of development to delivery.</p>
+            </div>
+            <div class="kpi-rows">
+              <div class="kpi-row">
+                <span class="kpi-model-tag"><span class="dot-i" aria-hidden="true"></span>COCOMO I</span>
+                <div class="track" aria-hidden="true"><div class="bar bar-i" id="timebar1"></div></div>
+                <span class="kpi-value"><span class="kpi-num" id="kpi-time1"></span><span class="kpi-u">mo</span></span>
+              </div>
+              <div class="kpi-row">
+                <span class="kpi-model-tag"><span class="dot-ii" aria-hidden="true"></span>COCOMO II</span>
+                <div class="track" aria-hidden="true"><div class="bar bar-ii" id="timebar2"></div></div>
+                <span class="kpi-value"><span class="kpi-num" id="kpi-time2"></span><span class="kpi-u">mo</span></span>
+              </div>
+            </div>
+            <p class="kpi-diff"><span class="delta-badge" id="kpi-diff-time"></span><span id="kpi-note-time"></span></p>
+          </article>
+
+          <article class="kpi-card" aria-labelledby="kpi-staff-title">
+            <div class="kpi-head">
+              <h3 class="kpi-label" id="kpi-staff-title">Average staffing <span class="kpi-unit">full-time equivalent (FTE)</span></h3>
+              <p class="kpi-desc">Average team size over the project: effort ÷ duration.</p>
+            </div>
+            <div class="kpi-rows">
+              <div class="kpi-row">
+                <span class="kpi-model-tag"><span class="dot-i" aria-hidden="true"></span>COCOMO I</span>
+                <div class="track" aria-hidden="true"><div class="bar bar-i" id="staffbar1"></div></div>
+                <span class="kpi-value"><span class="kpi-num" id="kpi-staff1"></span><span class="kpi-u">FTE</span></span>
+              </div>
+              <div class="kpi-row">
+                <span class="kpi-model-tag"><span class="dot-ii" aria-hidden="true"></span>COCOMO II</span>
+                <div class="track" aria-hidden="true"><div class="bar bar-ii" id="staffbar2"></div></div>
+                <span class="kpi-value"><span class="kpi-num" id="kpi-staff2"></span><span class="kpi-u">FTE</span></span>
+              </div>
+            </div>
+            <p class="kpi-diff"><span class="delta-badge" id="kpi-diff-staff"></span><span id="kpi-note-staff"></span></p>
+          </article>
+
+          <article class="kpi-card" aria-labelledby="kpi-cost-title">
+            <div class="kpi-head">
+              <h3 class="kpi-label" id="kpi-cost-title">Estimated labor cost <span class="kpi-unit">Saudi Riyals (SAR)</span></h3>
+              <p class="kpi-desc">Effort × monthly labor rate. Excludes hardware and post-release maintenance.</p>
+            </div>
+            <div class="kpi-rows">
+              <div class="kpi-row">
+                <span class="kpi-model-tag"><span class="dot-i" aria-hidden="true"></span>COCOMO I</span>
+                <div class="track" aria-hidden="true"><div class="bar bar-i" id="costbar1"></div></div>
+                <span class="kpi-value"><span class="kpi-num" id="kpi-cost1"></span><span class="kpi-u">SAR</span></span>
+              </div>
+              <div class="kpi-row">
+                <span class="kpi-model-tag"><span class="dot-ii" aria-hidden="true"></span>COCOMO II</span>
+                <div class="track" aria-hidden="true"><div class="bar bar-ii" id="costbar2"></div></div>
+                <span class="kpi-value"><span class="kpi-num" id="kpi-cost2"></span><span class="kpi-u">SAR</span></span>
+              </div>
+            </div>
+            <p class="kpi-diff"><span class="delta-badge" id="kpi-diff-cost"></span><span id="kpi-note-cost"></span></p>
+          </article>
+        </div>
+
+        <p class="results-note">
+          <span>Bars start at zero and compare the two models within each metric. Percentages are relative to COCOMO I.</span>
+          <a href="#view-compare" class="screen-only">Why do the models differ?</a>
+        </p>
+      </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-size" data-view="size" aria-labelledby="h-size">
+        <header class="view-head">
+          <p class="view-kicker">Input · Software size</p>
+          <h1 id="h-size" tabindex="-1">Size in lines of code</h1>
+          <p class="view-lede">Both models are driven by size: the new, delivered logical lines of code (LOC) of every module, converted to KLOC (thousands of lines).</p>
+        </header>
+        <p class="paused-note">Results are paused until the highlighted input is fixed. <button type="button" class="btn btn-ghost go-invalid">Go to the field</button></p>
+
+        <div class="view-grid">
+          <div class="panel">
+            <fieldset class="section-block" id="size-section">
+          <legend class="block-head">
+                        <span class="block-title">Software size</span>
+            <span class="block-meta" id="module-count">4 modules</span>
+          </legend>
+          <p class="block-desc">Estimated new, delivered logical lines of code (LOC) per module. Exclude comments and third-party libraries.</p>
+          <div class="module-head" aria-hidden="true"><span>Module name</span><span>Size</span><span></span></div>
+          <div class="module-list" id="module-list"></div>
+          <div class="module-total">
+            <span>Total size</span>
+            <strong id="module-total">4,800 LOC · 4.800 KLOC</strong>
+            <span class="module-largest" id="largest-module"></span>
+          </div>
+          <div class="module-footer">
+            <button type="button" class="btn" id="add-module">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add module
+            </button>
+          </div>
+        </fieldset>
+          </div>
+          <div class="panel side-panel needs-valid">
+            <h2 class="card-title-sm">What size does to the estimate</h2>
+            <ol class="calc-steps" id="size-steps"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-cocomo1" data-view="cocomo1" aria-labelledby="h-cocomo1">
+        <header class="view-head">
+          <p class="view-kicker">Model · Boehm (1981)</p>
+          <h1 id="h-cocomo1" tabindex="-1">COCOMO I — Basic</h1>
+          <p class="view-lede">Basic COCOMO I estimates effort from size alone. The only other input is the development mode, which fixes the coefficients a, b and d.</p>
+        </header>
+        <p class="paused-note">Results are paused until the highlighted input is fixed. <button type="button" class="btn btn-ghost go-invalid">Go to the field</button></p>
+
+        <div class="view-grid">
+          <div class="panel">
+            <div class="field-group">
+              <div class="field">
+            <div class="field-label-row">
+              <label for="mode">Development mode</label>
+              <span class="applies-to"><span class="dot-i" aria-hidden="true"></span>COCOMO I only</span>
+              <button type="button" class="tip-btn" popovertarget="tip-mode" popovertargetaction="toggle" aria-expanded="false" aria-label="About development mode">?</button>
+              <div id="tip-mode" popover="auto" class="tip-popover" role="tooltip">
+                Sets the Basic COCOMO I coefficients (a, b, d). Organic: small, familiar team and flexible requirements. Semi-detached: mixed experience. Embedded: tight hardware, software or operational constraints.
+              </div>
+            </div>
+            <select id="mode" name="mode" aria-describedby="mode-hint">
+              <option value="organic">Organic (small familiar team)</option>
+              <option value="semidetached">Semi-detached (mixed experience)</option>
+              <option value="embedded">Embedded (tight constraints)</option>
+            </select>
+            <p class="field-hint" id="mode-hint">The only project characteristic Basic COCOMO I takes into account.</p>
+          </div>
+            </div>
+            <h2 class="card-title-sm subhead">Mode coefficients</h2>
+            <div class="table-wrapper mode-table-wrap" tabindex="0" role="region" aria-label="COCOMO I mode coefficients">
+              <table class="diff-table mode-table">
+                <caption class="visually-hidden">Basic COCOMO I coefficients by development mode</caption>
+                <thead><tr><th scope="col">Mode</th><th scope="col">a</th><th scope="col">b</th><th scope="col">d</th></tr></thead>
+                <tbody id="mode-table"></tbody>
+              </table>
+            </div>
+            <p class="field-hint mode-legend"><strong>a</strong> effort coefficient · <strong>b</strong> size exponent (PM = a × KLOC<sup>b</sup>) · <strong>d</strong> schedule exponent (TDEV = 2.5 × PM<sup>d</sup>)</p>
+          </div>
+          <div class="panel side-panel needs-valid">
+            <h2 class="card-title-sm">Live calculation</h2>
+            <ol class="calc-steps" id="c1-steps"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-cocomo2" data-view="cocomo2" aria-labelledby="h-cocomo2">
+        <header class="view-head">
+          <p class="view-kicker">Model · Boehm et al. (2000)</p>
+          <h1 id="h-cocomo2" tabindex="-1">COCOMO II — Early Design</h1>
+          <p class="view-lede">COCOMO II adds five scale factors that change how effort grows with size, and seven effort multipliers that adjust it directly.</p>
+        </header>
+        <p class="paused-note">Results are paused until the highlighted input is fixed. <button type="button" class="btn btn-ghost go-invalid">Go to the field</button></p>
+
+        <div class="view-grid">
+          <div class="panel">
+            <div class="field-group">
+              <div class="field">
+            <div class="field-label-row">
+              <label for="experience">Team experience (PREX)</label>
+              <span class="applies-to"><span class="dot-ii" aria-hidden="true"></span>COCOMO II only</span>
+              <button type="button" class="tip-btn" popovertarget="tip-prex" popovertargetaction="toggle" aria-expanded="false" aria-label="About team experience (PREX)">?</button>
+              <div id="tip-prex" popover="auto" class="tip-popover" role="tooltip">
+                Personnel Experience (PREX) combines the team's familiarity with the application, platform, language and tools. It multiplies COCOMO II effort: values below 1.00 reduce it, values above 1.00 increase it.
+              </div>
+            </div>
+            <select id="experience" name="experience" aria-describedby="prex-hint">
+              <option value="1.59">Extra Low · 1.59</option>
+              <option value="1.33">Very Low · 1.33</option>
+              <option value="1.12">Low · 1.12</option>
+              <option value="1.00" selected>Nominal · 1.00</option>
+              <option value="0.87">High · 0.87</option>
+              <option value="0.74">Very High · 0.74</option>
+              <option value="0.62">Extra High · 0.62</option>
+            </select>
+            <p class="field-hint" id="prex-hint">Effort multiplier: × the selected value.</p>
+          </div>
+            </div>
+            <div class="subhead">
+              <details class="advanced-details" id="advanced-panel" open>
+            <summary>
+              <span class="summary-left">
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+                Scale factors &amp; effort multipliers <span class="optional">(11 drivers)</span>
+              </span>
+              <span class="summary-badges">
+                <span class="summary-badge" id="adv-changed">All Nominal</span>
+                <span class="summary-badge" id="sf-summary">E = 1.0997</span>
+                <span class="summary-badge" id="em-summary">Total EAF = 1.000</span>
+              </span>
+            </summary>
+            <div class="advanced-body">
+              <p class="adv-intro">These eleven drivers refine COCOMO II only; Basic COCOMO I ignores them. “Nominal” means no adjustment. Changed drivers are highlighted.</p>
+              <fieldset>
+                <legend class="adv-group-title">
+                  <span class="adv-group-name">Scale factors</span>
+                  <span class="adv-group-meta" id="sf-readout">ΣSF = 18.97</span>
+                </legend>
+                <p class="adv-group-desc">Change how fast effort grows with size, through the exponent E = 0.91 + 0.01 × ΣSF. Higher ratings mean a smaller exponent and less effort.</p>
+                <div class="adv-grid" id="sf-grid"></div>
+              </fieldset>
+              <fieldset>
+                <legend class="adv-group-title">
+                  <span class="adv-group-name">Effort multipliers</span>
+                  <span class="adv-group-meta" id="other-em-readout">Other EM = 1.000</span>
+                </legend>
+                <p class="adv-group-desc">Multiply effort directly. Together with team experience (PREX, above) they form the effort adjustment factor (EAF).</p>
+                <div id="em-grid"></div>
+              </fieldset>
+              <div class="adv-actions">
+                <button type="button" class="btn btn-ghost" id="reset-drivers">Reset these drivers to Nominal</button>
+              </div>
+            </div>
+          </details>
+            </div>
+          </div>
+          <div class="panel side-panel needs-valid">
+            <h2 class="card-title-sm">Live calculation</h2>
+            <ol class="calc-steps" id="c2-steps"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-compare" data-view="compare" aria-labelledby="h-compare">
+        <header class="view-head">
+          <p class="view-kicker">Analysis</p>
+          <h1 id="h-compare" tabindex="-1">Comparing the two models</h1>
+          <p class="view-lede">Why COCOMO II and Basic COCOMO I give different answers for the same project, and the exact differences on every metric.</p>
+        </header>
+        <p class="paused-note">Results are paused until the highlighted input is fixed. <button type="button" class="btn btn-ghost go-invalid">Go to the field</button></p>
+
+        <div class="analytics-band needs-valid" id="analytics">
+          <section class="panel" aria-labelledby="why-heading">
+      <h2 id="why-heading" class="card-title-sm">Why the estimates differ</h2>
+      <p class="card-subtitle-sm">COCOMO II effort ÷ COCOMO I effort splits exactly into two factors: the starting multiplier and how each model scales with size.</p>
+      <p class="why-lead" id="finding"></p>
+      <div class="why-grid" id="why-grid"></div>
+      <ul class="why-notes" id="why-notes"></ul>
+    </section>
+          <section class="panel" aria-labelledby="diff-heading">
+      <h2 id="diff-heading" class="card-title-sm">Difference analysis</h2>
+      <p class="card-subtitle-sm" id="diff-explainer">Difference = COCOMO II − COCOMO I. Percentages are relative to COCOMO I.</p>
+      <div tabindex="0" role="region" aria-label="Difference table, scrollable" class="table-wrapper">
+        <table class="diff-table">
+          <caption class="visually-hidden">Difference analysis between Basic COCOMO I and COCOMO II Early Design</caption>
+          <colgroup>
+            <col style="width:24%">
+            <col style="width:18%">
+            <col style="width:20%">
+            <col style="width:22%">
+            <col style="width:16%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col"><span class="th-inner"><span class="dot-i" aria-hidden="true"></span>COCOMO I — Basic</span></th>
+              <th scope="col"><span class="th-inner"><span class="dot-ii" aria-hidden="true"></span>COCOMO II — Early Design</span></th>
+              <th scope="col">Difference (II − I)</th>
+              <th scope="col">Higher estimate</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Effort<span class="unit">person-months</span></th>
+              <td id="table-effort1" data-label="COCOMO I"></td>
+              <td id="table-effort2" data-label="COCOMO II"></td>
+              <td id="diff-effort" data-label="Difference (II − I)"></td>
+              <td id="higher-effort" data-label="Higher estimate"></td>
+            </tr>
+            <tr>
+              <th scope="row">Duration<span class="unit">calendar months</span></th>
+              <td id="time1" data-label="COCOMO I"></td>
+              <td id="time2" data-label="COCOMO II"></td>
+              <td id="diff-time" data-label="Difference (II − I)"></td>
+              <td id="higher-time" data-label="Higher estimate"></td>
+            </tr>
+            <tr>
+              <th scope="row">Average staffing<span class="unit">FTE</span></th>
+              <td id="staff1" data-label="COCOMO I"></td>
+              <td id="staff2" data-label="COCOMO II"></td>
+              <td id="diff-staff" data-label="Difference (II − I)"></td>
+              <td id="higher-staff" data-label="Higher estimate"></td>
+            </tr>
+            <tr>
+              <th scope="row">Labor cost<span class="unit">SAR</span></th>
+              <td id="cost1" data-label="COCOMO I"></td>
+              <td id="cost2" data-label="COCOMO II"></td>
+              <td id="diff-cost" data-label="Difference (II − I)"></td>
+              <td id="higher-cost" data-label="Higher estimate"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-schedule" data-view="schedule" aria-labelledby="h-schedule">
+        <header class="view-head">
+          <p class="view-kicker">Output · Time & people</p>
+          <h1 id="h-schedule" tabindex="-1">Schedule &amp; team</h1>
+          <p class="view-lede">Duration is how long development takes; average staffing is how many full-time people that requires (effort ÷ duration).</p>
+        </header>
+        <p class="paused-note">Results are paused until the highlighted input is fixed. <button type="button" class="btn btn-ghost go-invalid">Go to the field</button></p>
+
+        <div class="view-grid view-grid-even needs-valid">
+          <div class="panel">
+            <h2 class="card-title-sm">Development duration <span class="kpi-unit">calendar months</span></h2>
+            <div class="kpi-rows pair" id="sched-time"></div>
+            <ol class="calc-steps" id="sched-time-steps"></ol>
+          </div>
+          <div class="panel">
+            <h2 class="card-title-sm">Average staffing <span class="kpi-unit">full-time equivalent (FTE)</span></h2>
+            <div class="kpi-rows pair" id="sched-staff"></div>
+            <ol class="calc-steps" id="sched-staff-steps"></ol>
+          </div>
+        </div>
+        <p class="view-note needs-valid" id="sched-note"></p>
+      </section>
+
+      <section class="view" id="view-cost" data-view="cost" aria-labelledby="h-cost">
+        <header class="view-head">
+          <p class="view-kicker">Output · Money</p>
+          <h1 id="h-cost" tabindex="-1">Labor cost in Saudi Riyals</h1>
+          <p class="view-lede">Labor cost converts effort into money: effort (person-months) × the monthly cost of one person. Hardware and post-release maintenance are excluded.</p>
+        </header>
+        <p class="paused-note">Results are paused until the highlighted input is fixed. <button type="button" class="btn btn-ghost go-invalid">Go to the field</button></p>
+
+        <div class="view-grid">
+          <div class="panel">
+            <div class="field-group">
+              <div class="field">
+            <div class="field-label-row">
+              <label for="rate">Monthly labor rate</label>
+              <span class="applies-to">Both models</span>
+            </div>
+            <div class="currency-wrap" id="rate-wrap">
+              <span class="currency-prefix" aria-hidden="true">SAR</span>
+              <input id="rate" name="rate" type="number" inputmode="decimal" required min="0.01" max="1000000" step="0.01" value="14000" aria-describedby="rate-hint">
+              <span class="currency-suffix" aria-hidden="true">per person-month</span>
+            </div>
+            <p class="field-hint" id="rate-hint">Cost of one person working one month, in Saudi Riyals. Used only for the labor-cost estimate.</p>
+            <p class="field-error" id="rate-error" hidden></p>
+          </div>
+            </div>
+          </div>
+          <div class="panel side-panel needs-valid">
+            <h2 class="card-title-sm">Estimated labor cost <span class="kpi-unit">SAR</span></h2>
+            <div class="kpi-rows pair" id="cost-pair"></div>
+            <ol class="calc-steps" id="cost-steps"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-sensitivity" data-view="sensitivity" aria-labelledby="h-sensitivity">
+        <header class="view-head">
+          <p class="view-kicker">Analysis · What if the size is wrong?</p>
+          <h1 id="h-sensitivity" tabindex="-1">Size sensitivity</h1>
+          <p class="view-lede">Early size estimates are uncertain. This chart shows how each model's effort changes if the project turns out smaller or larger than planned.</p>
+        </header>
+        <p class="paused-note">Results are paused until the highlighted input is fixed. <button type="button" class="btn btn-ghost go-invalid">Go to the field</button></p>
+
+        <div class="needs-valid">
+          <section class="panel" aria-labelledby="curve-heading">
+      <div class="curve-head">
+        <div>
+          <h2 id="curve-heading" class="card-title-sm">How effort grows with project size</h2>
+          <p class="card-subtitle-sm">Both models with your current settings, from 0 KLOC to beyond your project's size. The dashed line marks your project.</p>
+          <p class="card-subtitle-sm screen-only" id="curve-help">Hover or drag across the chart to read values. With the keyboard, focus the chart and use the Left/Right arrow keys, Home and End.</p>
+        </div>
+        <ul class="model-legend" aria-label="Chart legend">
+          <li><span class="dot-i" aria-hidden="true"></span>COCOMO I — Basic</li>
+          <li><span class="dot-ii" aria-hidden="true"></span>COCOMO II — Early Design</li>
+        </ul>
+      </div>
+      <figure class="svg-wrap">
+        <svg id="sensitivity-svg" class="curve-svg" viewBox="0 0 920 280" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight Home End Escape" role="img" aria-labelledby="svg-title" aria-describedby="curve-caption curve-help">
+          <title id="svg-title">Effort versus project size for Basic COCOMO I and COCOMO II Early Design</title>
+        </svg>
+        <div id="svg-tooltip" class="svg-tooltip" role="status" hidden></div>
+        <figcaption class="curve-caption" id="curve-caption"></figcaption>
+      </figure>
+    </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-method" data-view="method" aria-labelledby="h-method">
+        <header class="view-head">
+          <p class="view-kicker">Reference</p>
+          <h1 id="h-method" tabindex="-1">Method &amp; references</h1>
+          <p class="view-lede">The case study, the assumptions behind each scenario, both models' equations with your current numbers, and the sources.</p>
+        </header>
+        <p class="paused-note">Results are paused until the highlighted input is fixed. <button type="button" class="btn btn-ghost go-invalid">Go to the field</button></p>
+
+        <div class="analytics-band">
+          <details class="explain-details" id="case-study-panel" open>
+      <summary>
+        <span class="summary-text">
+          <span class="summary-title">Case study &amp; scenario assumptions</span>
+          <span class="summary-sub">What the system does, what each module contains, and why each scenario is set up the way it is</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </summary>
+      <div class="explain-body">
+        <p><strong>System Scope:</strong> The <em>Loan Desk Estimator</em> models a campus equipment-loan management application used by three primary roles: <strong>borrowers</strong> (students and faculty browsing items and submitting reservations), <strong>desk staff</strong> (issuing checkouts, recording returns, and inspecting condition), and <strong>lab administrators</strong> (maintaining the equipment catalog and auditing loan history).</p>
+        <p><strong>Baseline Module Responsibilities (Illustrative 4,800 LOC Assumption):</strong></p>
+        <ul>
+          <li><strong>Equipment catalog (900 LOC):</strong> Asset inventory CRUD, item categories, availability status, and search/filtering views.</li>
+          <li><strong>Reservations (1,350 LOC):</strong> Date-window booking rules, conflict detection, approval queues, and reservation notifications.</li>
+          <li><strong>Checkout and returns (1,750 LOC):</strong> Desk issuance workflows, barcode/ID lookup, due-date tracking, return inspection, and overdue flags.</li>
+          <li><strong>Loan history (800 LOC):</strong> Borrower audit logs, utilization summaries, and administrative CSV/report exports.</li>
+        </ul>
+        <p><strong>Illustrative Basis &amp; Labor Rate Note:</strong> Both the <code>4,800 LOC</code> baseline size and the <code>SAR 14,000</code> per person-month labor rate are illustrative academic assumptions chosen for comparative modeling, not empirical measurements of an existing codebase or a verified market salary survey.</p>
+        <p><strong>Scenario Rationale:</strong> <em>Baseline (4.8 KLOC)</em> models a small, familiar campus team using Organic COCOMO I and Nominal COCOMO II drivers; <em>Tight &amp; Complex (6.5 KLOC)</em> introduces mixed team familiarity (Semi-detached), compressed schedule (<code>85% SCED</code>), higher reliability/complexity (<code>RCPX = 1.33</code>), and lower process maturity; <em>Large Scale (20 KLOC)</em> models an institutional rollout (Embedded mode in COCOMO I) paired with an experienced, high-capability engineering team (<code>PREX = 0.87</code>, <code>PERS = 0.83</code>, <code>FCIL = 0.87</code>).</p>
+      </div>
+    </details>
+          <details class="explain-details" id="explain-panel" open>
+      <summary>
+        <span class="summary-text">
+          <span class="summary-title">Method, live equations &amp; references</span>
+          <span class="summary-sub">Definitions, both models' formulas with your current numbers substituted, limitations and sources</span>
+        </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </summary>
+      <div class="explain-body">
+        <p><strong>Key Definitions:</strong> <strong>KLOC</strong> denotes thousands of new, delivered logical source lines of code (excluding comments and third-party libraries). One <strong>Person-Month (PM)</strong> represents the software development effort equivalent to one full-time developer working for one calendar month. <strong>Average Staffing (FTE)</strong> represents Full-Time Equivalent concurrent headcount, derived as <code>Effort / Duration</code>.</p>
+        <p><strong>Model Selection &amp; Divergence:</strong> <strong>Basic COCOMO I</strong> (Boehm, 1981) estimates effort solely from KLOC and three fixed development modes (<code>Organic</code>, <code>Semi-detached</code>, <code>Embedded</code>). <strong>COCOMO II Early Design</strong> (Boehm et al., 2000) uses a 2000 calibration (<code>A = 2.94</code>), five additive scale factors yielding diseconomy-of-scale exponent <code>E = 0.91 + 0.01×ΣSF</code>, and seven multiplicative effort drivers (<code>EAF</code>). Schedule duration uses nominal-schedule effort <code>PM_NS</code> (excluding <code>SCED</code>) before applying <code>SCED%</code>. Because COCOMO II responds dynamically to team experience, complexity, and schedule compression while Basic COCOMO I relies strictly on fixed mode exponents (<code>1.05</code>, <code>1.12</code>, <code>1.20</code>), COCOMO II predicts higher effort when complexity/schedule pressure rise, but can predict lower effort than Embedded COCOMO I when an experienced team operates at larger scale.</p>
+        <h2>Live calculation with your current inputs</h2>
+        <div class="calc-box" aria-label="Live calculation">
+          <div class="calc-row calc-header" aria-hidden="true">
+            <span>Step</span>
+            <span><span class="dot-i"></span>COCOMO I — Basic</span>
+            <span><span class="dot-ii"></span>COCOMO II — Early Design</span>
+          </div>
+          <div class="calc-row"><span class="calc-step">Inputs</span><div class="calc-line" id="eaf-breakdown"></div></div>
+          <div class="calc-row"><span class="calc-step">Formulas</span><div class="calc-line" id="equations"></div></div>
+          <div class="calc-row"><span class="calc-step">Results</span><div class="calc-line" id="substitutions"></div></div>
+        </div>
+        <p><strong>Cost &amp; Limitations:</strong> Labor cost is computed as <code>Effort × Monthly Labor Rate</code>, excluding hardware purchases and post-release maintenance. Algorithmic estimates are subject to early-phase sizing uncertainty (cone of uncertainty) and reflect historical calibration datasets rather than a specific organization's measured velocity.</p>
+        <p><strong>References:</strong> Boehm, B. W. (1981), <em>Software Engineering Economics</em>, Prentice-Hall; Boehm et al. (2000), <a href="https://info.usherbrooke.ca/llavoie/enseignement/References/CocomoII_Model_Manual.pdf" target="_blank" rel="noopener">USC COCOMO II Model Definition Manual v2.1 (§1.2, Tables 62–63)</a>; Keesee, J. (2003), <a href="https://ocw.mit.edu/courses/16-851-satellite-engineering-fall-2003/5d9af82827551ee0b09dfb50b5053a57_l16_software.pdf" target="_blank" rel="noopener">MIT OCW 16.851 Basic COCOMO Lecture</a>.</p>
+      </div>
+    </details>
+          <section class="print-references" hidden aria-label="Academic References">
+      <h2>References</h2>
+      <ul>
+        <li>Boehm, B. W. (1981). <em>Software Engineering Economics</em>. Prentice-Hall, Englewood Cliffs, NJ.</li>
+        <li>Boehm, B., Abts, C., Brown, A. W., Chulani, S., Clark, B. K., Horowitz, E., Madachy, R., Reifer, D., &amp; Steece, B. (2000). <em>COCOMO II Model Definition Manual</em> (Version 2.1). University of Southern California, Center for Software Engineering.</li>
+        <li>Keesee, J. (Fall 2003). <em>Satellite Systems Software</em> (Lecture 16, 16.851 Satellite Engineering). MIT OpenCourseWare.</li>
+      </ul>
+    </section>
+        </div>
+      </section>
+      </form>
+    </main>
+
+    <footer class="app-footer">
+  <span>Albaraa Alghamdi · CPIT-456 Software Estimation Course Project</span>
+  <span>Illustrative assumptions for academic comparison, not measured actuals.</span>
+</footer>
+  </div>
 </div>
-<div class="settings">
-<label class="setting">Labor rate (SAR per person-month)<input id="rate" type="number" required min="0.01" max="1000000" step="0.01" value="14000"></label>
-<label class="setting">COCOMO I development mode<select id="mode"><option value="organic">Organic</option><option value="semidetached">Semi-detached</option><option value="embedded">Embedded</option></select></label>
-<label class="setting">COCOMO II team experience (PREX)<select id="experience"><option value="1.12">Low · 1.12</option><option selected value="1">Nominal · 1.00</option><option value="0.87">High · 0.87</option></select></label>
+
+<div class="toast-region" id="toast-region" hidden>
+  <div class="toast" role="status">
+    <span id="toast-msg"></span>
+    <button type="button" class="btn" id="toast-undo">Undo</button>
+  </div>
 </div>
-<p class="error" role="alert" id="error"></p>
-</form>
-</section>
-<div class="results">
-<section class="card" id="comparison" aria-labelledby="results-heading">
-<div class="card-title"><h2 id="results-heading">Model comparison</h2><span class="size" id="size"></span></div>
-<div id="placeholder" hidden>Estimates will appear when the inputs are valid.</div>
-<div id="values">
-<div class="chart"><h3>Development effort <span class="small">(person-months)</span></h3>
-<div class="series"><span>COCOMO I</span><div class="track" aria-hidden="true"><div class="bar" id="bar1"></div></div><span class="number" id="effort1"></span></div>
-<div class="series"><span>COCOMO II</span><div class="track" aria-hidden="true"><div class="bar" id="bar2"></div></div><span class="number" id="effort2"></span></div>
-</div>
-<table aria-label="Estimated duration, staffing and labor cost"><thead><tr><th scope="col">Estimate</th><th scope="col">I · Basic</th><th scope="col">II · Early Design</th></tr></thead>
-<tbody><tr><th scope="row">Duration (months)</th><td id="time1"></td><td id="time2"></td></tr>
-<tr><th scope="row">Average staff (FTE)</th><td id="staff1"></td><td id="staff2"></td></tr>
-<tr><th scope="row">Labor cost (SAR)</th><td id="cost1"></td><td id="cost2"></td></tr></tbody></table>
-<p id="finding" aria-live="polite" aria-atomic="true"></p></div>
-</section>
-<details><summary>How the estimates work</summary><div class="detail">
-<p>Add the four module sizes and divide by 1,000 to get KLOC. Count new, delivered logical source lines. Exclude comments and third-party code. The starting sizes and labor rate are assumptions for this case.</p>
-<p>Basic COCOMO uses a pair of effort coefficients for each development mode. The baseline assumes a small team familiar with internal loan procedures. The Early Design calculation uses the 2000 calibration, with all five scale factors at nominal and a normal schedule.</p>
-<p id="equations"></p>
-<p>PREX represents experience with the application, platform and development tools. The other Early Design effort multipliers stay at 1.00. Both models divide effort by months for average full-time equivalent staff (FTE) and multiply effort by the labor rate for cost. Costs exclude equipment purchases and ongoing support.</p>
-<p>Model sources · <a href="https://ocw.mit.edu/courses/16-851-satellite-engineering-fall-2003/5d9af82827551ee0b09dfb50b5053a57_l16_software.pdf">MIT Basic COCOMO lecture</a> and <a href="https://info.usherbrooke.ca/llavoie/enseignement/References/CocomoII_Model_Manual.pdf">USC COCOMO II manual, §1.2 and tables 62–63</a>.</p>
-</div></details>
-</div></div></main>
-<footer>Albaraa Alghamdi · CPIT-456 course project</footer>
+
+<p class="visually-hidden" id="sr-status" role="status" aria-live="polite"></p>
+
+<dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-msg">
+  <form method="dialog">
+    <h2 id="confirm-title">Replace your edits?</h2>
+    <p id="confirm-msg"></p>
+    <div class="dialog-actions">
+      <button type="submit" class="btn" value="cancel" id="confirm-cancel" autofocus>Keep my edits</button>
+      <button type="submit" class="btn btn-primary" value="confirm" id="confirm-ok">Replace</button>
+    </div>
+  </form>
+</dialog>
+
 <script>
 "use strict";
 const byId = id => document.getElementById(id);
-const form = byId("case-form");
-const moduleFields = ["catalog", "reservations", "loans", "history"].map(byId);
-const numericFields = [...moduleFields, byId("rate")];
-const modes = {
-  organic: {a: 2.4, b: 1.05, d: 0.38},
-  semidetached: {a: 3.0, b: 1.12, d: 0.35},
-  embedded: {a: 3.6, b: 1.20, d: 0.32}
+
+const COCOMO_I_MODES = {
+  organic: {a: 2.4, b: 1.05, d: 0.38, label: "Organic"},
+  semidetached: {a: 3.0, b: 1.12, d: 0.35, label: "Semi-detached"},
+  embedded: {a: 3.6, b: 1.20, d: 0.32, label: "Embedded"}
 };
-const nominalScaleFactors = [3.72, 3.04, 4.24, 3.29, 4.68];
-const exponent = 0.91 + 0.01 * nominalScaleFactors.reduce((sum, value) => sum + value, 0);
-const scheduleExponent = 0.28 + 0.2 * (exponent - 0.91);
-const format = (n, digits) => n.toLocaleString("en-US", {minimumFractionDigits: digits, maximumFractionDigits: digits});
+
+const SCALE_FACTORS = [
+  {id: "PREC", label: "Precedentedness (PREC)", options: [["Very Low", 6.20], ["Low", 4.96], ["Nominal", 3.72], ["High", 2.48], ["Very High", 1.24], ["Extra High", 0.00]], defaultIdx: 2},
+  {id: "FLEX", label: "Dev. Flexibility (FLEX)", options: [["Very Low", 5.07], ["Low", 4.05], ["Nominal", 3.04], ["High", 2.03], ["Very High", 1.01], ["Extra High", 0.00]], defaultIdx: 2},
+  {id: "RESL", label: "Risk Resolution (RESL)", options: [["Very Low", 7.07], ["Low", 5.65], ["Nominal", 4.24], ["High", 2.83], ["Very High", 1.41], ["Extra High", 0.00]], defaultIdx: 2},
+  {id: "TEAM", label: "Team Cohesion (TEAM)", options: [["Very Low", 5.48], ["Low", 4.38], ["Nominal", 3.29], ["High", 2.19], ["Very High", 1.10], ["Extra High", 0.00]], defaultIdx: 2},
+  {id: "PMAT", label: "Process Maturity (PMAT)", options: [["Very Low", 7.80], ["Low", 6.24], ["Nominal", 4.68], ["High", 3.12], ["Very High", 1.56], ["Extra High", 0.00]], defaultIdx: 2}
+];
+
+const EARLY_MULTIPLIERS = [
+  {id: "RCPX", label: "Reliability & Complexity (RCPX)", options: [["Extra Low", 0.49], ["Very Low", 0.60], ["Low", 0.83], ["Nominal", 1.00], ["High", 1.33], ["Very High", 1.91], ["Extra High", 2.72]], defaultIdx: 3},
+  {id: "RUSE", label: "Required Reuse (RUSE)", options: [["Low", 0.95], ["Nominal", 1.00], ["High", 1.07], ["Very High", 1.15], ["Extra High", 1.24]], defaultIdx: 1},
+  {id: "PDIF", label: "Platform Difficulty (PDIF)", options: [["Low", 0.87], ["Nominal", 1.00], ["High", 1.29], ["Very High", 1.81], ["Extra High", 2.61]], defaultIdx: 1},
+  {id: "PERS", label: "Personnel Capability (PERS)", options: [["Extra Low", 2.12], ["Very Low", 1.62], ["Low", 1.26], ["Nominal", 1.00], ["High", 0.83], ["Very High", 0.63], ["Extra High", 0.50]], defaultIdx: 3},
+  {id: "FCIL", label: "Facilities (FCIL)", options: [["Extra Low", 1.43], ["Very Low", 1.30], ["Low", 1.10], ["Nominal", 1.00], ["High", 0.87], ["Very High", 0.73], ["Extra High", 0.62]], defaultIdx: 3},
+  {id: "SCED", label: "Required Schedule (SCED)", options: [["Very Low (75%)", 1.43, 0.75], ["Low (85%)", 1.14, 0.85], ["Nominal (100%)", 1.00, 1.00], ["High (130%)", 1.00, 1.30], ["Very High (160%)", 1.00, 1.60]], defaultIdx: 2}
+];
+
+const BASELINE_MODULES = [
+  {name: "Equipment catalog", loc: 900},
+  {name: "Reservations", loc: 1350},
+  {name: "Checkout and returns", loc: 1750},
+  {name: "Loan history", loc: 800}
+];
+
+const PRESETS = {
+  baseline: {
+    modules: BASELINE_MODULES,
+    rate: 14000,
+    mode: "organic",
+    experience: "1.00",
+    sf: {PREC: 2, FLEX: 2, RESL: 2, TEAM: 2, PMAT: 2},
+    em: {RCPX: 3, RUSE: 1, PDIF: 1, PERS: 3, FCIL: 3, SCED: 2}
+  },
+  tight: {
+    modules: [
+      {name: "Equipment catalog", loc: 1200},
+      {name: "Reservations", loc: 1800},
+      {name: "Checkout and returns", loc: 2400},
+      {name: "Loan history", loc: 1100}
+    ],
+    rate: 16500,
+    mode: "semidetached",
+    experience: "1.12",
+    sf: {PREC: 1, FLEX: 1, RESL: 1, TEAM: 2, PMAT: 1},
+    em: {RCPX: 4, RUSE: 2, PDIF: 2, PERS: 3, FCIL: 3, SCED: 1}
+  },
+  large: {
+    modules: [
+      {name: "Core catalog & inventory", loc: 4200},
+      {name: "Scheduling & approvals", loc: 5300},
+      {name: "Checkout & mobile API", loc: 6500},
+      {name: "Audit, analytics & reports", loc: 4000}
+    ],
+    rate: 15000,
+    mode: "embedded",
+    experience: "0.87",
+    sf: {PREC: 2, FLEX: 2, RESL: 3, TEAM: 3, PMAT: 3},
+    em: {RCPX: 4, RUSE: 2, PDIF: 2, PERS: 4, FCIL: 4, SCED: 2}
+  }
+};
+
+let moduleSeq = 0;
+
+function format(n, digits) {
+  return n.toLocaleString("en-US", {minimumFractionDigits: digits, maximumFractionDigits: digits});
+}
+
+function formatSigned(n, digits, prefix = "") {
+  const sign = n > 0 ? "+" : n < 0 ? "-" : "";
+  return sign + prefix + format(Math.abs(n), digits);
+}
+
+function computeModels({kloc, rate, modeKey, prex, scaleSum, eafNoSced, scedEm, scedPct}) {
+  const {a, b, d} = COCOMO_I_MODES[modeKey];
+  const basicEffort = a * kloc ** b;
+  const basicDuration = 2.5 * basicEffort ** d;
+
+  const exponent = 0.91 + 0.01 * scaleSum;
+  const scheduleExponent = 0.28 + 0.2 * (exponent - 0.91);
+  const eafTotal = prex * eafNoSced * scedEm;
+  const earlyEffortNs = 2.94 * kloc ** exponent * (prex * eafNoSced);
+  const earlyEffort = earlyEffortNs * scedEm;
+  const earlyDuration = 3.67 * earlyEffortNs ** scheduleExponent * scedPct;
+
+  return {
+    exponent,
+    scheduleExponent,
+    eafTotal,
+    basic: {
+      effort: basicEffort,
+      duration: basicDuration,
+      staff: basicEffort / basicDuration,
+      cost: basicEffort * rate
+    },
+    early: {
+      effort: earlyEffort,
+      effortNs: earlyEffortNs,
+      duration: earlyDuration,
+      staff: earlyEffort / earlyDuration,
+      cost: earlyEffort * rate
+    }
+  };
+}
+
+/* ==========================================================================
+   Presentation layer. Everything below only reads results from
+   computeModels(); no coefficient, multiplier or formula lives here.
+   ========================================================================== */
+
+function computeNiceMax(rawMax) {
+  if (rawMax <= 0) return 10;
+  const targetStep = rawMax / 4;
+  const pow = 10 ** Math.floor(Math.log10(targetStep));
+  const norm = targetStep / pow;
+  const niceNorm = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(n => norm <= n) || 10;
+  return niceNorm * pow * 4;
+}
+
+const DRIVER_INFO = {
+  PREC: "How familiar the organization is with this kind of system. Higher ratings (more precedent) lower the exponent E.",
+  FLEX: "How much freedom the team has to meet requirements and external interfaces. More flexibility lowers E.",
+  RESL: "How thoroughly the architecture is defined and major risks are resolved early. Better risk resolution lowers E.",
+  TEAM: "How well stakeholders and developers cooperate and share objectives. A more cohesive team lowers E.",
+  PMAT: "The organization's software process maturity (CMM-based). A more mature process lowers E.",
+  RCPX: "Required reliability, product complexity, database size and documentation needs. Higher ratings increase effort.",
+  RUSE: "Extra effort to build components meant for reuse in future projects. Higher ratings increase effort.",
+  PDIF: "Execution-time and storage constraints plus platform volatility. Higher ratings increase effort.",
+  PERS: "Analyst and programmer capability and staff continuity. A more capable team reduces effort.",
+  FCIL: "Quality of software tools and support for multi-site development. Better facilities reduce effort.",
+  SCED: "Required schedule relative to nominal. Compressing it (75% or 85%) adds effort; stretching it (130% or 160%) lengthens duration without changing effort."
+};
+
+const EM_GROUPS = [
+  {title: "Product", ids: ["RCPX", "RUSE"]},
+  {title: "Platform", ids: ["PDIF"]},
+  {title: "Personnel", ids: ["PERS"]},
+  {title: "Project", ids: ["FCIL", "SCED"]}
+];
+
+const SCENARIO_NAMES = {baseline: "Baseline", tight: "Tight & complex", large: "Large scale"};
+
+const ui = {
+  activePreset: "baseline",
+  dirty: false,
+  reference: null,
+  lastRes: null,
+  firstInvalid: null,
+  initialized: false,
+  liveBarWanted: () => false,
+  srTimer: null,
+  curveArgs: null
+};
+
+const reducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+// Fill an element from a list of plain strings and ["strong", text] pairs (no HTML parsing).
+function setRich(target, parts) {
+  target.textContent = "";
+  for (const part of parts) {
+    if (Array.isArray(part)) target.appendChild(el(part[0], "", part[1]));
+    else target.appendChild(document.createTextNode(part));
+  }
+}
+
+function announce(message, delay = 0) {
+  clearTimeout(ui.srTimer);
+  ui.srTimer = setTimeout(() => {
+    const region = byId("sr-status");
+    region.textContent = "";
+    requestAnimationFrame(() => { region.textContent = message; });
+  }, delay);
+}
+
+/* ---------- Advanced drivers ---------- */
+
+function buildDriverControl(driver, kind) {
+  const id = (kind === "sf" ? "sf-" : "em-") + driver.id;
+  const wrap = el("div", "adv-item");
+  wrap.dataset.defaultIdx = String(driver.defaultIdx);
+
+  const labelRow = el("div", "field-label-row");
+  const label = el("label", "", driver.label);
+  label.setAttribute("for", id);
+  const tipId = "tip-" + id;
+  const tipBtn = el("button", "tip-btn", "?");
+  tipBtn.type = "button";
+  tipBtn.setAttribute("popovertarget", tipId);
+  tipBtn.setAttribute("popovertargetaction", "toggle");
+  tipBtn.setAttribute("aria-expanded", "false");
+  tipBtn.setAttribute("aria-label", "About " + driver.label);
+  const tip = el("div", "tip-popover", DRIVER_INFO[driver.id] || "");
+  tip.id = tipId;
+  tip.setAttribute("popover", "auto");
+  tip.setAttribute("role", "tooltip");
+  labelRow.append(label, tipBtn, tip);
+
+  const select = document.createElement("select");
+  select.id = id;
+  select.name = id;
+  driver.options.forEach((optData, idx) => {
+    const [name, val, schedPct] = optData;
+    const opt = document.createElement("option");
+    opt.value = String(val);
+    if (schedPct !== undefined) opt.dataset.schedPct = String(schedPct);
+    opt.textContent = name + " · " + val.toFixed(2);
+    if (idx === driver.defaultIdx) opt.selected = true;
+    select.appendChild(opt);
+  });
+
+  const note = el("p", "adv-changed-note");
+  note.id = id + "-note";
+  select.setAttribute("aria-describedby", note.id);
+
+  wrap.append(labelRow, select, note);
+  return wrap;
+}
+
+function createAdvancedControls() {
+  const sfGrid = byId("sf-grid");
+  for (const sf of SCALE_FACTORS) sfGrid.appendChild(buildDriverControl(sf, "sf"));
+
+  const emGrid = byId("em-grid");
+  const byKey = Object.fromEntries(EARLY_MULTIPLIERS.map(em => [em.id, em]));
+  const placed = new Set();
+  for (const group of EM_GROUPS) {
+    const sub = el("div", "adv-subgroup");
+    sub.appendChild(el("p", "adv-subgroup-title", group.title));
+    const grid = el("div", "adv-grid");
+    for (const id of group.ids) {
+      if (!byKey[id]) continue;
+      grid.appendChild(buildDriverControl(byKey[id], "em"));
+      placed.add(id);
+    }
+    sub.appendChild(grid);
+    emGrid.appendChild(sub);
+  }
+  // Safety net: never drop a driver that is not listed in a group.
+  const rest = EARLY_MULTIPLIERS.filter(em => !placed.has(em.id));
+  if (rest.length) {
+    const grid = el("div", "adv-grid");
+    rest.forEach(em => grid.appendChild(buildDriverControl(em, "em")));
+    emGrid.appendChild(grid);
+  }
+}
+
+function driverSelects() {
+  return [
+    ...SCALE_FACTORS.map(sf => ({def: sf, select: byId("sf-" + sf.id)})),
+    ...EARLY_MULTIPLIERS.map(em => ({def: em, select: byId("em-" + em.id)}))
+  ];
+}
+
+function updateDriverHighlights() {
+  let changed = 0;
+  for (const {def, select} of driverSelects()) {
+    const isChanged = select.selectedIndex !== def.defaultIdx;
+    if (isChanged) changed += 1;
+    const item = select.closest(".adv-item");
+    item.classList.toggle("is-changed", isChanged);
+    const note = byId(select.id + "-note");
+    const nominal = def.options[def.defaultIdx];
+    note.textContent = isChanged ? "Changed from " + nominal[0] + " · " + nominal[1].toFixed(2) : "";
+  }
+  const badge = byId("adv-changed");
+  badge.textContent = changed ? changed + " of 11 changed" : "All Nominal";
+  badge.classList.toggle("is-changed", changed > 0);
+}
+
+/* ---------- Modules ---------- */
+
+const TRASH_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+
+function addModuleRow(name, loc, index) {
+  moduleSeq += 1;
+  const list = byId("module-list");
+  const item = el("div", "module-item");
+  const row = el("div", "module-row");
+
+  const nameInput = document.createElement("input");
+  nameInput.type = "text";
+  nameInput.id = "mod-name-" + moduleSeq;
+  nameInput.className = "module-name-input";
+  nameInput.value = name;
+  nameInput.placeholder = "e.g. Notifications";
+  nameInput.maxLength = 60;
+  nameInput.autocomplete = "off";
+  nameInput.setAttribute("aria-label", "Module name");
+
+  const locWrap = el("div", "loc-wrap");
+  const locInput = document.createElement("input");
+  locInput.type = "number";
+  locInput.id = "mod-loc-" + moduleSeq;
+  locInput.className = "loc-input";
+  locInput.required = true;
+  locInput.min = "0";
+  locInput.max = "1000000";
+  locInput.step = "1";
+  locInput.inputMode = "numeric";
+  locInput.value = String(loc);
+  const locUnit = el("span", "loc-unit", "LOC");
+  locUnit.setAttribute("aria-hidden", "true");
+  locWrap.append(locInput, locUnit);
+
+  const removeBtn = el("button", "remove-module");
+  removeBtn.type = "button";
+  removeBtn.innerHTML = TRASH_ICON;
+  removeBtn.addEventListener("click", () => removeModule(item));
+
+  const syncNames = () => {
+    const labelText = nameInput.value.trim() || "Unnamed module";
+    removeBtn.setAttribute("aria-label", "Remove module: " + labelText);
+    removeBtn.title = "Remove " + labelText;
+    locInput.setAttribute("aria-label", labelText + " size in lines of code");
+  };
+  nameInput.addEventListener("input", syncNames);
+  syncNames();
+
+  row.append(nameInput, locWrap, removeBtn);
+
+  const barRow = el("div", "module-bar-row");
+  const track = el("div", "module-track");
+  track.setAttribute("aria-hidden", "true");
+  track.appendChild(el("div", "module-fill"));
+  const share = el("span", "share", "0%");
+  barRow.append(track, share);
+
+  const err = el("p", "field-error");
+  err.id = "mod-err-" + moduleSeq;
+  err.hidden = true;
+
+  item.append(row, err, barRow);
+  const ref = Number.isInteger(index) ? list.children[index] : null;
+  list.insertBefore(item, ref || null);
+  updateModuleCount();
+  return nameInput;
+}
+
+function removeModule(item) {
+  const list = byId("module-list");
+  if (list.children.length <= 1) return;
+  const index = Array.from(list.children).indexOf(item);
+  const name = item.querySelector(".module-name-input").value;
+  const locRaw = item.querySelector(".loc-input").value;
+  const neighbour = item.nextElementSibling || item.previousElementSibling;
+  item.remove();
+  updateModuleCount();
+  markPresetInactive();
+  compare();
+  const focusTarget = neighbour && neighbour.querySelector(".remove-module:not([hidden])");
+  (focusTarget || byId("add-module")).focus();
+
+  const label = name.trim() || "Unnamed module";
+  const locText = locRaw === "" ? "no size" : (Number.isFinite(Number(locRaw)) ? format(Number(locRaw), 0) : locRaw) + " LOC";
+  showToast("Removed “" + label + "” (" + locText + ").", () => {
+    const restored = addModuleRow(name, locRaw, index);
+    markPresetInactive();
+    compare();
+    restored.closest(".module-item").querySelector(".loc-input").focus();
+    announce("Module “" + label + "” restored.");
+  });
+}
+
+function setModules(modules) {
+  const list = byId("module-list");
+  list.innerHTML = "";
+  for (const mod of modules) addModuleRow(mod.name, mod.loc);
+}
+
+function updateModuleCount() {
+  const list = byId("module-list");
+  const count = list.children.length;
+  byId("module-count").textContent = count + (count === 1 ? " module" : " modules");
+  Array.from(list.children).forEach((item, i) => {
+    item.querySelector(".module-name-input").setAttribute("aria-label", "Module " + (i + 1) + " name");
+    item.querySelector(".remove-module").hidden = count <= 1;
+  });
+}
+
+/* ---------- Scenarios ---------- */
+
+function renderScenarioFacts() {
+  for (const node of document.querySelectorAll("[data-facts]")) {
+    const p = PRESETS[node.dataset.facts];
+    if (!p) continue;
+    const loc = p.modules.reduce((s, m) => s + m.loc, 0);
+    const changed =
+      SCALE_FACTORS.filter(sf => p.sf[sf.id] !== sf.defaultIdx).length +
+      EARLY_MULTIPLIERS.filter(em => p.em[em.id] !== em.defaultIdx).length +
+      (Number(p.experience) !== 1 ? 1 : 0);
+    node.textContent = format(loc, 0) + " LOC · " + COCOMO_I_MODES[p.mode].label + " · SAR " + format(p.rate, 0) + "/PM · " +
+      (changed ? changed + " of 12 COCOMO II drivers changed" : "All COCOMO II drivers Nominal");
+  }
+}
+
+function syncScenarioRadios() {
+  for (const radio of document.querySelectorAll("[data-preset]")) {
+    radio.checked = !ui.dirty && radio.dataset.preset === ui.activePreset;
+  }
+}
+
+function applyPreset(key) {
+  const preset = PRESETS[key];
+  if (!preset) return;
+  setModules(preset.modules);
+  byId("rate").value = String(preset.rate);
+  byId("mode").value = preset.mode;
+  byId("experience").value = preset.experience;
+
+  for (const sf of SCALE_FACTORS) {
+    byId("sf-" + sf.id).selectedIndex = preset.sf[sf.id];
+  }
+  for (const em of EARLY_MULTIPLIERS) {
+    byId("em-" + em.id).selectedIndex = preset.em[em.id];
+  }
+
+  ui.activePreset = key;
+  ui.dirty = false;
+  syncScenarioRadios();
+  byId("custom-badge").hidden = true;
+  ui.reference = compare();
+  if (ui.initialized) announce(SCENARIO_NAMES[key] + " scenario applied. " + resultsSentence(ui.reference), 150);
+}
+
+function markPresetInactive() {
+  ui.dirty = true;
+  syncScenarioRadios();
+  byId("custom-badge").hidden = false;
+}
+
+function confirmAction({title, message, confirmLabel}) {
+  const dialog = byId("confirm-dialog");
+  if (typeof dialog.showModal !== "function") return Promise.resolve(window.confirm(message));
+  byId("confirm-title").textContent = title;
+  byId("confirm-msg").textContent = message;
+  byId("confirm-ok").textContent = confirmLabel;
+  dialog.returnValue = "";
+  dialog.showModal();
+  return new Promise(resolve => {
+    dialog.addEventListener("close", () => resolve(dialog.returnValue === "confirm"), {once: true});
+  });
+}
+
+async function requestPreset(key, verb) {
+  if (ui.dirty) {
+    const ok = await confirmAction({
+      title: "Replace your edits?",
+      message: verb + " “" + SCENARIO_NAMES[key] + "” replaces your current modules, labor rate and all model drivers. This can't be undone.",
+      confirmLabel: "Replace with " + SCENARIO_NAMES[key]
+    });
+    if (!ok) { syncScenarioRadios(); return; }
+  }
+  applyPreset(key);
+}
+
+/* ---------- Toast with undo ---------- */
+
+let toastTimer = null;
+let toastUndo = null;
+
+function showToast(message, undoFn) {
+  const region = byId("toast-region");
+  byId("toast-msg").textContent = message;
+  toastUndo = undoFn;
+  byId("toast-undo").hidden = !undoFn;
+  region.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 8000);
+}
+
+function hideToast() {
+  clearTimeout(toastTimer);
+  byId("toast-region").hidden = true;
+  toastUndo = null;
+}
+
+function setupToast() {
+  const region = byId("toast-region");
+  byId("toast-undo").addEventListener("click", () => {
+    const fn = toastUndo;
+    hideToast();
+    if (fn) fn();
+  });
+  // Pause the auto-dismiss while the user is interacting with the toast (WCAG 2.2.1).
+  region.addEventListener("pointerenter", () => clearTimeout(toastTimer));
+  region.addEventListener("focusin", () => clearTimeout(toastTimer));
+  region.addEventListener("pointerleave", () => { if (!region.hidden) toastTimer = setTimeout(hideToast, 4000); });
+  region.addEventListener("focusout", () => { if (!region.hidden) toastTimer = setTimeout(hideToast, 4000); });
+}
+
+/* ---------- Results helpers ---------- */
+
+// The final formatted value is written immediately (it is the source of truth for
+// copy/print/tests); the count-up only animates the visible digits towards it.
+const countFrames = new WeakMap();
+function animateNumber(node, text, duration = 450) {
+  const parse = t => Number(String(t).replace(/,/g, ""));
+  const from = parse(node.textContent);
+  const target = parse(text);
+  cancelAnimationFrame(countFrames.get(node));
+  node.textContent = text;
+  if (!ui.initialized || reducedMotion() || !Number.isFinite(from) || !Number.isFinite(target) || from === target) return;
+  const digits = (String(text).split(".")[1] || "").length;
+  const start = performance.now();
+  const step = now => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - (1 - t) ** 3;
+    node.textContent = t < 1 ? format(from + (target - from) * eased, digits) : text;
+    if (t < 1) countFrames.set(node, requestAnimationFrame(step));
+  };
+  countFrames.set(node, requestAnimationFrame(step));
+}
+
+function setKpi(id, text) {
+  animateNumber(byId(id), text);
+}
+
+function updateHero(res) {
+  byId("hero-scenario").textContent = SCENARIO_NAMES[ui.activePreset] + (ui.dirty ? " (edited)" : "");
+  if (!res) {
+    for (const id of ["hero-effort1", "hero-effort2", "hero-size", "hero-time", "hero-cost"]) byId(id).textContent = "–";
+    byId("hero-diff").textContent = "Fix the highlighted input to see the estimate.";
+    return;
+  }
+  animateNumber(byId("hero-effort1"), format(res.basic.effort, 2));
+  animateNumber(byId("hero-effort2"), format(res.early.effort, 2));
+  const pct = (res.early.effort / res.basic.effort - 1) * 100;
+  const same = Math.abs(res.early.effort - res.basic.effort) <= 0.0005;
+  setRich(byId("hero-diff"), same ? ["Both models estimate the same effort."] : [
+    "COCOMO II estimates ", ["strong", format(Math.abs(pct), 1) + "% " + (pct >= 0 ? "more" : "less") + " effort"], " than Basic COCOMO I."
+  ]);
+  byId("hero-size").textContent = format(res.basic && ui.lastSize || 0, 0) + " LOC";
+  const lo = (a, b) => Math.min(a, b), hi = (a, b) => Math.max(a, b);
+  byId("hero-time").textContent = format(lo(res.basic.duration, res.early.duration), 1) + "–" + format(hi(res.basic.duration, res.early.duration), 1) + " mo";
+  byId("hero-cost").textContent = "SAR " + format(lo(res.basic.cost, res.early.cost) / 1000, 0) + "K–" + format(hi(res.basic.cost, res.early.cost) / 1000, 0) + "K";
+}
+
+function introAnimation() {
+  if (reducedMotion() || byId("values").hidden) return;
+  for (const node of document.querySelectorAll(".kpi-num, .hero-big .count")) {
+    const finalText = node.textContent;
+    const digits = (finalText.split(".")[1] || "").length;
+    node.textContent = format(0, digits);
+    animateNumber(node, finalText, 1000);
+  }
+  const bars = Array.from(document.querySelectorAll(".bar, .module-fill"));
+  const widths = bars.map(b => b.style.width);
+  bars.forEach(b => { b.classList.add("is-intro"); b.style.width = "0%"; });
+  void document.body.offsetWidth;
+  bars.forEach((b, i) => { b.style.width = widths[i]; });
+  setTimeout(() => bars.forEach(b => b.classList.remove("is-intro")), 1000);
+}
+
+function updateDeltaBadge(id, pct) {
+  const node = byId(id);
+  node.textContent = "";
+  const arrow = el("span", "", pct > 0.05 ? "▲" : pct < -0.05 ? "▼" : "=");
+  arrow.setAttribute("aria-hidden", "true");
+  node.append(arrow, formatSigned(pct, 1) + "%");
+  node.className = "delta-badge" + (pct > 0.05 ? " is-higher" : pct < -0.05 ? " is-lower" : "");
+}
+
+function setTableDiff(diffId, higherId, diff, pct, digits, prefix = "") {
+  const diffCell = byId(diffId);
+  const higherCell = byId(higherId);
+  const absEps = 0.0005;
+  diffCell.textContent = formatSigned(diff, digits, prefix) + " (" + formatSigned(pct, 1) + "%)";
+  higherCell.textContent = "";
+  const pill = document.createElement("span");
+  pill.className = "model-pill";
+  if (diff > absEps) {
+    diffCell.className = "diff-higher";
+    const dot = document.createElement("span");
+    dot.className = "dot-ii";
+    dot.setAttribute("aria-hidden", "true");
+    pill.append(dot, "COCOMO II");
+  } else if (diff < -absEps) {
+    diffCell.className = "diff-lower";
+    const dot = document.createElement("span");
+    dot.className = "dot-i";
+    dot.setAttribute("aria-hidden", "true");
+    pill.append(dot, "COCOMO I");
+  } else {
+    diffCell.className = "diff-even";
+    pill.textContent = "Equal";
+  }
+  higherCell.appendChild(pill);
+}
+
+function diffNote(diff, digits, words, unit, prefix = "") {
+  if (Math.abs(diff) <= 0.0005) return "Both models give the same estimate.";
+  const amount = prefix + format(Math.abs(diff), digits) + (unit ? " " + unit : "");
+  return words.subject + " " + amount + " " + (diff > 0 ? words.more : words.less) + words.tail;
+}
+
+function resultsSentence(res) {
+  if (!res) return "";
+  return "Effort: COCOMO I " + format(res.basic.effort, 2) + " person-months, COCOMO II " + format(res.early.effort, 2) + " person-months.";
+}
+
+function setBar(id, value, max) {
+  byId(id).style.width = (100 * value / max) + "%";
+}
+
+function locMessage(field) {
+  const v = field.validity;
+  if (v.badInput || v.valueMissing) return "Enter the size as a whole number of LOC (use 0 to exclude this module).";
+  if (v.rangeUnderflow) return "Size can't be negative. Enter a whole number from 0 to 1,000,000 LOC.";
+  if (v.rangeOverflow) return "Size can't exceed 1,000,000 LOC.";
+  if (v.stepMismatch) return "Use a whole number of lines; decimals aren't allowed.";
+  return "Enter a whole number between 0 and 1,000,000 LOC for each module.";
+}
+
+function rateMessage(field) {
+  if (field.validity.valueMissing || field.validity.badInput) return "Enter a monthly labor rate between 0.01 and 1,000,000 SAR.";
+  return "Enter a monthly labor rate between 0.01 and 1,000,000 SAR (up to two decimal places).";
+}
+
+/* ---------- Main update ---------- */
 
 function compare() {
-  const size = moduleFields.reduce((sum, field) => sum + field.valueAsNumber, 0);
-  const kloc = size / 1000;
-  const {a, b, d} = modes[byId("mode").value];
-  const experience = Number(byId("experience").value);
-  byId("equations").textContent = "For the selected mode, Basic effort = " + a + " × KLOC^" + b + " and months = 2.5 × effort^" + d + ". Early Design effort = 2.94 × KLOC^" + exponent.toFixed(4) + " × " + experience.toFixed(2) + " and months = 3.67 × effort^" + scheduleExponent.toFixed(5) + ".";
+  const locInputs = Array.from(document.querySelectorAll(".loc-input"));
+  const rateField = byId("rate");
+  const rateWrap = byId("rate-wrap");
+  const numericFields = [...locInputs, rateField];
+
   let error = "";
+  let size = 0;
+  let invalidCount = 0;
+  let firstInvalid = null;
+  let largestMod = {name: "", loc: -1};
+
   for (const field of numericFields) {
-    field.removeAttribute("aria-describedby");
-    field.setAttribute("aria-invalid", String(!field.validity.valid));
-    if (!field.validity.valid) {
-      field.setAttribute("aria-describedby", "error");
-      if (!error) error = field.id === "rate"
-        ? "Enter a labor rate from 0.01 to 1,000,000 SAR, with up to two decimal places."
-        : "Enter a whole number from 0 to 1,000,000 for each module.";
+    const isRate = field === rateField;
+    const valid = field.validity.valid;
+    const errEl = isRate ? byId("rate-error") : field.closest(".module-item").querySelector(".field-error");
+    const baseDesc = isRate ? "rate-hint" : "";
+    field.setAttribute("aria-invalid", String(!valid));
+    if (isRate) rateWrap.classList.toggle("is-invalid", !valid);
+    if (!valid) {
+      invalidCount += 1;
+      const msg = isRate ? rateMessage(field) : locMessage(field);
+      errEl.textContent = msg;
+      errEl.hidden = false;
+      field.setAttribute("aria-describedby", (baseDesc ? baseDesc + " " : "") + errEl.id);
+      if (!firstInvalid) {
+        firstInvalid = field;
+        const modName = isRate ? "" : (field.closest(".module-item").querySelector(".module-name-input").value.trim() || "Unnamed module");
+        error = isRate ? msg : "“" + modName + "”: " + msg;
+      }
+    } else {
+      errEl.textContent = "";
+      errEl.hidden = true;
+      if (baseDesc) field.setAttribute("aria-describedby", baseDesc);
+      else field.removeAttribute("aria-describedby");
+      if (!isRate) {
+        size += field.valueAsNumber;
+        const modName = field.closest(".module-item").querySelector(".module-name-input").value.trim() || "Unnamed module";
+        if (field.valueAsNumber > largestMod.loc) largestMod = {name: modName, loc: field.valueAsNumber};
+      }
     }
   }
+  if (invalidCount > 1) error += " " + (invalidCount - 1) + (invalidCount === 2 ? " other field also needs" : " other fields also need") + " attention.";
+
   if (!error && size === 0) {
-    error = "Enter at least one line of code across the four modules.";
-    moduleFields.forEach(field => { field.setAttribute("aria-invalid", "true"); field.setAttribute("aria-describedby", "error"); });
+    error = "Enter at least 1 line of code across your software modules.";
+    locInputs.forEach(field => {
+      field.setAttribute("aria-invalid", "true");
+      field.setAttribute("aria-describedby", "error");
+    });
+    firstInvalid = locInputs[0] || null;
   }
+
+  for (const field of locInputs) {
+    const item = field.closest(".module-item");
+    const shareEl = item.querySelector(".share");
+    const fillEl = item.querySelector(".module-fill");
+    if (size > 0 && field.validity.valid) {
+      const pct = (field.valueAsNumber / size) * 100;
+      shareEl.textContent = format(pct, 1) + "% of total";
+      fillEl.style.width = pct.toFixed(1) + "%";
+    } else {
+      shareEl.textContent = "—";
+      fillEl.style.width = "0%";
+    }
+  }
+
+  // Driver read-outs (same expressions as the model inputs below)
+  const scaleSum = SCALE_FACTORS.reduce((sum, sf) => sum + Number(byId("sf-" + sf.id).value), 0);
+  const exponentPreview = 0.91 + 0.01 * scaleSum;
+  byId("sf-summary").textContent = "E = " + exponentPreview.toFixed(4);
+  byId("sf-readout").textContent = "ΣSF = " + scaleSum.toFixed(2) + " → E = " + exponentPreview.toFixed(4);
+
+  let eafNoSced = 1;
+  for (const em of EARLY_MULTIPLIERS) {
+    if (em.id !== "SCED") eafNoSced *= Number(byId("em-" + em.id).value);
+  }
+  const scedSelect = byId("em-SCED");
+  const scedEm = Number(scedSelect.value);
+  const scedPct = Number(scedSelect.selectedOptions[0].dataset.schedPct || "1");
+  const prex = Number(byId("experience").value);
+  const otherEm = eafNoSced * scedEm;
+  const totalEafPreview = prex * otherEm;
+  byId("other-em-readout").textContent = "Other EM = " + otherEm.toFixed(3);
+  byId("em-summary").textContent = "Total EAF = " + totalEafPreview.toFixed(3);
+  updateDriverHighlights();
+
+  ui.firstInvalid = firstInvalid;
+  document.body.classList.toggle("has-error", Boolean(error));
   byId("error").textContent = error;
+  if (error) byId("placeholder-msg").textContent = error;
   byId("values").hidden = Boolean(error);
+  byId("analytics").hidden = Boolean(error);
   byId("placeholder").hidden = !error;
   byId("size").hidden = Boolean(error);
-  if (error) return;
-  byId("size").textContent = format(size, 0) + " LOC · " + format(kloc, 3) + " KLOC";
-  const basic = a * kloc ** b;
-  const early = 2.94 * kloc ** exponent * experience;
-  const estimates = [[basic, 2.5 * basic ** d], [early, 3.67 * early ** scheduleExponent]];
-  const rate = byId("rate").valueAsNumber;
-  estimates.forEach(([effort, duration], index) => {
-    const suffix = index + 1;
-    byId("effort" + suffix).textContent = format(effort, 2);
-    byId("time" + suffix).textContent = format(duration, 2);
-    byId("staff" + suffix).textContent = format(effort / duration, 2);
-    byId("cost" + suffix).textContent = format(effort * rate, 0);
-    byId("bar" + suffix).style.width = (100 * effort / Math.max(basic, early)) + "%";
-  });
-  const difference = 100 * (early / basic - 1);
-  byId("finding").textContent = "Early Design estimates " + format(Math.abs(difference), 1) + "% " + (difference >= 0 ? "more" : "less") + " effort than Basic COCOMO.";
+  byId("assume-rate-row").hidden = Boolean(error);
+  byId("assume-model-row").hidden = Boolean(error);
+  byId("assume-scenario").textContent = SCENARIO_NAMES[ui.activePreset] + (ui.dirty ? " (edited)" : "");
+  if (error) {
+    byId("module-total").textContent = "—";
+    byId("largest-module").textContent = "";
+    byId("impact").hidden = true;
+    ui.lastRes = null;
+    updateHero(null);
+    updateLiveBar();
+    return null;
+  }
+
+  const kloc = size / 1000;
+  const rate = rateField.valueAsNumber;
+  const modeKey = byId("mode").value;
+  const modeCfg = COCOMO_I_MODES[modeKey];
+  const params = {kloc, rate, modeKey, prex, scaleSum, eafNoSced, scedEm, scedPct};
+  const res = computeModels(params);
+
+  // Size & assumptions
+  const sizeText = format(size, 0) + " LOC · " + format(kloc, 3) + " KLOC";
+  byId("size-text").textContent = sizeText;
+  byId("module-total").textContent = sizeText;
+  byId("largest-module").textContent = "Largest module: " + largestMod.name + " (" + format((largestMod.loc / size) * 100, 1) + "%)";
+  byId("assume-rate").textContent = "SAR " + format(rate, Number.isInteger(rate) ? 0 : 2) + " / PM";
+  byId("active-params-pill").textContent = modeCfg.label + " · E = " + res.exponent.toFixed(4) + " · EAF = " + res.eafTotal.toFixed(3);
+
+  // KPI values
+  setKpi("kpi-effort1", format(res.basic.effort, 2));
+  setKpi("kpi-effort2", format(res.early.effort, 2));
+  setKpi("kpi-time1", format(res.basic.duration, 2));
+  setKpi("kpi-time2", format(res.early.duration, 2));
+  setKpi("kpi-staff1", format(res.basic.staff, 2));
+  setKpi("kpi-staff2", format(res.early.staff, 2));
+  setKpi("kpi-cost1", format(res.basic.cost, 0));
+  setKpi("kpi-cost2", format(res.early.cost, 0));
+
+  const effPct = (res.early.effort / res.basic.effort - 1) * 100;
+  const timePct = (res.early.duration / res.basic.duration - 1) * 100;
+  const staffPct = (res.early.staff / res.basic.staff - 1) * 100;
+  const costPct = (res.early.cost / res.basic.cost - 1) * 100;
+  const effDiff = res.early.effort - res.basic.effort;
+  const timeDiff = res.early.duration - res.basic.duration;
+  const staffDiff = res.early.staff - res.basic.staff;
+  const costDiff = res.early.cost - res.basic.cost;
+
+  updateDeltaBadge("kpi-diff-effort", effPct);
+  updateDeltaBadge("kpi-diff-time", timePct);
+  updateDeltaBadge("kpi-diff-staff", staffPct);
+  updateDeltaBadge("kpi-diff-cost", costPct);
+
+  byId("kpi-note-effort").textContent = diffNote(effDiff, 2, {subject: "COCOMO II estimates", more: "more", less: "less", tail: " effort than COCOMO I."}, "PM");
+  byId("kpi-note-time").textContent = diffNote(timeDiff, 2, {subject: "COCOMO II's schedule is", more: "longer", less: "shorter", tail: " than COCOMO I's."}, "months");
+  byId("kpi-note-staff").textContent = diffNote(staffDiff, 2, {subject: "COCOMO II averages", more: "more", less: "fewer", tail: " people than COCOMO I."}, "FTE");
+  byId("kpi-note-cost").textContent = diffNote(costDiff, 0, {subject: "COCOMO II costs", more: "more", less: "less", tail: " than COCOMO I."}, "", "SAR ");
+
+  // Bars: zero-based, scaled to the larger of the two models within each metric
+  const maxEff = Math.max(res.basic.effort, res.early.effort) || 1;
+  setBar("bar1", res.basic.effort, maxEff);
+  setBar("bar2", res.early.effort, maxEff);
+  const maxTime = Math.max(res.basic.duration, res.early.duration) || 1;
+  setBar("timebar1", res.basic.duration, maxTime);
+  setBar("timebar2", res.early.duration, maxTime);
+  const maxStaff = Math.max(res.basic.staff, res.early.staff) || 1;
+  setBar("staffbar1", res.basic.staff, maxStaff);
+  setBar("staffbar2", res.early.staff, maxStaff);
+  const maxCost = Math.max(res.basic.cost, res.early.cost) || 1;
+  setBar("costbar1", res.basic.cost, maxCost);
+  setBar("costbar2", res.early.cost, maxCost);
+
+  // Impact of the user's edits relative to the scenario they started from
+  const impact = byId("impact");
+  if (ui.dirty && ui.reference) {
+    const ref = ui.reference;
+    const d1 = res.basic.effort - ref.basic.effort;
+    const d2 = res.early.effort - ref.early.effort;
+    setRich(impact, [
+      "Impact of your edits vs. the " + SCENARIO_NAMES[ui.activePreset] + " scenario: COCOMO I effort ",
+      ["strong", formatSigned(d1, 2) + " PM (" + formatSigned((res.basic.effort / ref.basic.effort - 1) * 100, 1) + "%)"],
+      " · COCOMO II effort ",
+      ["strong", formatSigned(d2, 2) + " PM (" + formatSigned((res.early.effort / ref.early.effort - 1) * 100, 1) + "%)"]
+    ]);
+    impact.hidden = false;
+  } else {
+    impact.hidden = true;
+  }
+
+  // Difference table
+  byId("table-effort1").textContent = format(res.basic.effort, 2);
+  byId("table-effort2").textContent = format(res.early.effort, 2);
+  byId("time1").textContent = format(res.basic.duration, 2);
+  byId("time2").textContent = format(res.early.duration, 2);
+  byId("staff1").textContent = format(res.basic.staff, 2);
+  byId("staff2").textContent = format(res.early.staff, 2);
+  byId("cost1").textContent = "SAR " + format(res.basic.cost, 0);
+  byId("cost2").textContent = "SAR " + format(res.early.cost, 0);
+
+  setTableDiff("diff-effort", "higher-effort", effDiff, effPct, 2);
+  setTableDiff("diff-time", "higher-time", timeDiff, timePct, 2);
+  setTableDiff("diff-staff", "higher-staff", staffDiff, staffPct, 2);
+  setTableDiff("diff-cost", "higher-cost", costDiff, costPct, 0, "SAR ");
+
+  byId("diff-explainer").textContent =
+    "Difference = COCOMO II − COCOMO I; percentages are relative to COCOMO I. For example, the effort difference of " +
+    formatSigned(effPct, 1) + "% means COCOMO II's effort estimate is " + format(Math.abs(effPct), 1) + "% " +
+    (effPct >= 0 ? "larger" : "smaller") + " than COCOMO I's.";
+
+  renderWhy(res, modeCfg, kloc, rate, {effPct, timePct, staffPct, costPct, effDiff, timeDiff}, {scedEm, scedPct, scedLabel: scedSelect.selectedOptions[0].textContent});
+
+  // Equations & numerical substitutions
+  const cell = (text, model) => {
+    const node = el("div", "calc-cell", text);
+    node.dataset.model = model;
+    return node;
+  };
+  const I = "COCOMO I — Basic";
+  const II = "COCOMO II — Early Design";
+  byId("eaf-breakdown").replaceChildren(
+    cell("Mode = " + modeCfg.label + " (a = " + modeCfg.a + ", b = " + modeCfg.b + ", d = " + modeCfg.d + "); KLOC = " + format(kloc, 3), I),
+    cell("E = 0.91 + 0.01 × " + scaleSum.toFixed(2) + " = " + res.exponent.toFixed(4) + "; EAF = PREX (" + prex.toFixed(2) +
+      ") × Other EM (" + otherEm.toFixed(3) + ") = " + res.eafTotal.toFixed(3), II)
+  );
+  byId("equations").replaceChildren(
+    cell("PM = " + modeCfg.a + " × KLOC^" + modeCfg.b + "; TDEV = 2.5 × PM^" + modeCfg.d, I),
+    cell("PM = 2.94 × KLOC^" + res.exponent.toFixed(4) + " × " + res.eafTotal.toFixed(3) + "; TDEV = 3.67 × PM_NS^" +
+      res.scheduleExponent.toFixed(5) + (scedPct !== 1 ? " × " + scedPct.toFixed(2) : ""), II)
+  );
+  byId("substitutions").replaceChildren(
+    cell("PM = " + format(res.basic.effort, 2) + "; TDEV = " + format(res.basic.duration, 2) + " mo; Staff = " + format(res.basic.staff, 2) + " FTE", I),
+    cell("PM_NS = " + format(res.early.effortNs, 2) + "; PM = " + format(res.early.effort, 2) + "; TDEV = " +
+      format(res.early.duration, 2) + " mo; Staff = " + format(res.early.staff, 2) + " FTE", II)
+  );
+
+  renderSectionViews(res, {size, kloc, rate, modeKey, modeCfg, prex, scaleSum, eafNoSced, scedEm, scedPct, otherEm, scedLabel: scedSelect.selectedOptions[0].textContent});
+
+  ui.curveArgs = [kloc, params];
+  renderSensitivityCurve(kloc, params);
+
+  ui.lastRes = {res, sizeText, modeCfg, rate};
+  ui.lastSize = size;
+  updateHero(res);
+  if (ui.initialized) announce("Estimates updated. " + resultsSentence(res), 900);
+  updateLiveBar();
+  return res;
 }
-form.addEventListener("input", compare);
-form.addEventListener("submit", event => event.preventDefault());
-byId("restore").addEventListener("click", () => { form.reset(); compare(); });
-compare();
-</script></body></html>
+
+/* ---------- Why the estimates differ ---------- */
+
+function renderWhy(res, modeCfg, kloc, rate, d, sced) {
+  // early.effort / basic.effort = (2.94·EAF / a) × KLOC^(E − b): an exact identity of the two formulas,
+  // evaluated from computeModels' own outputs so it always matches the displayed results.
+  const coefII = res.early.effort / kloc ** res.exponent;
+  const coefFactor = coefII / modeCfg.a;
+  const sizeFactor = kloc ** (res.exponent - modeCfg.b);
+  const ratio = res.early.effort / res.basic.effort;
+  const calib = coefII / res.eafTotal;
+
+  const same = Math.abs(d.effDiff) <= 0.0005;
+  const effWord = d.effPct >= 0 ? "more" : "less";
+  const timeWord = d.timeDiff >= 0 ? "longer" : "shorter";
+  const dominant = Math.abs(Math.log(coefFactor)) >= Math.abs(Math.log(sizeFactor))
+    ? "the starting multiplier (calibration constant and effort multipliers)"
+    : "the difference in how the two models scale with size";
+
+  setRich(byId("finding"), same
+    ? ["Both models estimate the same effort (" + format(res.basic.effort, 2) + " PM) for this configuration."]
+    : [
+        "COCOMO II estimates ",
+        ["strong", format(Math.abs(d.effPct), 1) + "% " + effWord + " effort"],
+        " (" + formatSigned(d.effDiff, 2) + " PM) and a ",
+        ["strong", format(Math.abs(d.timeDiff), 2) + "-month " + timeWord + " schedule"],
+        " than Basic COCOMO I in " + modeCfg.label + " mode. Most of the gap comes from " + dominant + "."
+      ]);
+
+  const grid = byId("why-grid");
+  grid.textContent = "";
+  const factor = (label, value, parts, extra) => {
+    const box = el("div", "why-factor" + (extra || ""));
+    box.append(el("span", "why-factor-label", label), el("span", "why-factor-value", value));
+    const text = el("p", "why-factor-text");
+    setRich(text, parts);
+    box.appendChild(text);
+    grid.appendChild(box);
+  };
+  factor("1 · Starting multiplier", "×" + format(coefFactor, 3), [
+    "COCOMO II: ", ["strong", format(calib, 2) + " × EAF " + res.eafTotal.toFixed(3) + " = " + format(coefII, 3)],
+    ". COCOMO I (" + modeCfg.label + "): ", ["strong", "a = " + modeCfg.a],
+    ". EAF bundles PREX and the other effort multipliers, which Basic COCOMO I does not have."
+  ]);
+  const growth = res.exponent > modeCfg.b
+    ? "COCOMO II grows faster with size, so this factor increases for larger projects."
+    : res.exponent < modeCfg.b
+      ? "COCOMO I grows faster with size, so this factor decreases for larger projects."
+      : "Both models grow at the same rate.";
+  factor("2 · Size scaling", "×" + format(sizeFactor, 3), [
+    "At " + format(kloc, 3) + " KLOC, COCOMO II's exponent is ", ["strong", "E = " + res.exponent.toFixed(4)],
+    " vs. COCOMO I's ", ["strong", "b = " + modeCfg.b], ". " + growth
+  ]);
+  factor("Combined effort ratio", "×" + format(ratio, 3), [
+    format(coefFactor, 3) + " × " + format(sizeFactor, 3) + " = " + format(ratio, 3) + ", so COCOMO II's effort is ",
+    ["strong", same ? "the same as" : format(Math.abs(d.effPct), 1) + "% " + (d.effPct >= 0 ? "higher" : "lower") + " than"],
+    " COCOMO I's."
+  ], " is-total");
+
+  const notes = byId("why-notes");
+  notes.textContent = "";
+  const note = parts => { const li = el("li"); setRich(li, parts); notes.appendChild(li); };
+  note([["strong", "Duration: "], "each model has its own schedule formula (COCOMO I: 2.5 × PM^" + modeCfg.d +
+    "; COCOMO II: 3.67 × PM_NS^" + res.scheduleExponent.toFixed(5) + (sced.scedPct !== 1 ? " × " + sced.scedPct.toFixed(2) : "") +
+    "), so COCOMO II's schedule is " + format(Math.abs(d.timePct), 1) + "% " + timeWord + "."]);
+  note([["strong", "Staffing: "], "average staff is effort ÷ duration. Combining the effort and schedule differences above gives COCOMO II " +
+    format(Math.abs(d.staffPct), 1) + "% " + (d.staffPct >= 0 ? "more" : "fewer") + " people on average."]);
+  if (sced.scedPct !== 1 || sced.scedEm !== 1) {
+    note([["strong", "Schedule constraint: "], "SCED " + sced.scedLabel + " multiplies COCOMO II effort by " + sced.scedEm.toFixed(2) +
+      " and sets its duration to " + format(sced.scedPct * 100, 0) + "% of nominal. Basic COCOMO I has no schedule driver."]);
+  }
+  note([["strong", "Cost: "], "both models use the same SAR " + format(rate, Number.isInteger(rate) ? 0 : 2) +
+    " per person-month, so the cost gap equals the effort gap (" + formatSigned(d.costPct, 1) + "%)."]);
+}
+
+/* ---------- Size sensitivity chart ---------- */
+
+let lastCurveState = null;
+
+function renderSensitivityCurve(currentKloc, params) {
+  const svg = byId("sensitivity-svg");
+  const minKloc = 0;
+  const maxKloc = Math.max(25, Math.ceil(currentKloc * 1.4 / 5) * 5);
+  const steps = 48;
+
+  const xSamples = [];
+  for (let i = 0; i <= steps; i++) {
+    xSamples.push(minKloc + (maxKloc - minKloc) * (i / steps));
+  }
+  if (currentKloc > minKloc && currentKloc < maxKloc && !xSamples.some(x => Math.abs(x - currentKloc) < 1e-6)) {
+    xSamples.push(currentKloc);
+    xSamples.sort((a, b) => a - b);
+  }
+
+  const pointsI = [];
+  const pointsII = [];
+  let rawMaxEffort = 1;
+  for (const k of xSamples) {
+    const res = k === 0 ? {basic: {effort: 0}, early: {effort: 0}} : computeModels({...params, kloc: k});
+    pointsI.push([k, res.basic.effort]);
+    pointsII.push([k, res.early.effort]);
+    rawMaxEffort = Math.max(rawMaxEffort, res.basic.effort, res.early.effort);
+  }
+  const currentRes = computeModels({...params, kloc: currentKloc});
+  rawMaxEffort = Math.max(rawMaxEffort, currentRes.basic.effort, currentRes.early.effort);
+  const maxEffort = computeNiceMax(rawMaxEffort * 1.06);
+
+  // Size the drawing to its container so text renders at real pixel sizes on every screen.
+  const available = svg.parentElement ? svg.parentElement.clientWidth : 0;
+  const W = Math.round(Math.max(300, Math.min(1200, available || 920)));
+  const compact = W < 560;
+  const H = compact ? 260 : 300;
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  const fs = compact ? 11 : 12;
+  const pad = {left: compact ? 50 : 66, right: compact ? 14 : 22, top: 30, bottom: 50};
+  const width = W - pad.left - pad.right;
+  const height = H - pad.top - pad.bottom;
+
+  const mapX = k => pad.left + ((k - minKloc) / (maxKloc - minKloc)) * width;
+  const mapY = e => pad.top + height - (e / maxEffort) * height;
+  const toPath = pts => pts.map(([k, e], idx) => (idx === 0 ? "M" : "L") + mapX(k).toFixed(2) + "," + mapY(e).toFixed(2)).join(" ");
+
+  const xCurr = mapX(Math.max(minKloc, Math.min(maxKloc, currentKloc)));
+  const yI = mapY(currentRes.basic.effort);
+  const yII = mapY(currentRes.early.effort);
+
+  const ns = "http://www.w3.org/2000/svg";
+  while (svg.lastChild && svg.lastChild.tagName !== "title") svg.removeChild(svg.lastChild);
+  const addEl = (tag, attrs, text) => {
+    const node = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+    if (text !== undefined) node.textContent = text;
+    svg.appendChild(node);
+    return node;
+  };
+  const halo = {"paint-order": "stroke", stroke: "var(--surface-sunken)", "stroke-width": 4, "stroke-linejoin": "round"};
+
+  for (const frac of [0, 0.25, 0.5, 0.75, 1]) {
+    const yt = maxEffort * frac;
+    const y = mapY(yt).toFixed(2);
+    const yDecimals = Math.abs(yt * 10 - Math.round(yt * 10)) > 1e-6 ? 2 : Math.abs(yt - Math.round(yt)) > 1e-6 ? 1 : 0;
+    addEl("line", {x1: pad.left, y1: y, x2: W - pad.right, y2: y, stroke: frac === 0 ? "var(--border-strong)" : "var(--border)", "stroke-width": 1});
+    addEl("text", {x: pad.left - 8, y: Number(y) + 4, "text-anchor": "end", fill: "var(--text-secondary)", "font-size": fs}, format(yt, yDecimals));
+  }
+
+  const xStep = maxKloc / 5;
+  for (let i = 0; i <= 5; i++) {
+    const xt = minKloc + xStep * i;
+    addEl("text", {x: mapX(xt).toFixed(2), y: pad.top + height + 18, "text-anchor": i === 5 ? "end" : i === 0 ? "start" : "middle", fill: "var(--text-secondary)", "font-size": fs}, format(xt, Number.isInteger(xt) ? 0 : 1));
+  }
+  addEl("text", {x: pad.left + width / 2, y: H - 8, "text-anchor": "middle", fill: "var(--text-secondary)", "font-size": fs, "font-weight": 600}, "Project size (KLOC)");
+  addEl("text", {x: 14, y: pad.top + height / 2, "text-anchor": "middle", fill: "var(--text-secondary)", "font-size": fs, "font-weight": 600, transform: "rotate(-90 14 " + (pad.top + height / 2) + ")"}, "Effort (person-months)");
+
+  addEl("line", {x1: xCurr.toFixed(2), y1: pad.top - 6, x2: xCurr.toFixed(2), y2: pad.top + height, stroke: "var(--text-secondary)", "stroke-dasharray": "4 4", "stroke-width": 1.2});
+  const markerRight = xCurr > pad.left + width * 0.62;
+  addEl("text", {x: (xCurr + (markerRight ? -6 : 6)).toFixed(2), y: pad.top - 12, "text-anchor": markerRight ? "end" : "start", fill: "var(--text)", "font-size": fs, "font-weight": 600},
+    "Your project · " + format(currentKloc, 2) + " KLOC");
+
+  const defs = addEl("defs", {});
+  for (const [gid, color] of [["curve-grad-i", "var(--series-i)"], ["curve-grad-ii", "var(--series-ii)"]]) {
+    const grad = document.createElementNS(ns, "linearGradient");
+    grad.setAttribute("id", gid);
+    grad.setAttribute("x1", "0"); grad.setAttribute("y1", "0"); grad.setAttribute("x2", "0"); grad.setAttribute("y2", "1");
+    for (const [offset, opacity] of [["0", "0.22"], ["1", "0"]]) {
+      const stop = document.createElementNS(ns, "stop");
+      stop.setAttribute("offset", offset);
+      stop.setAttribute("stop-color", color);
+      stop.setAttribute("stop-opacity", opacity);
+      grad.appendChild(stop);
+    }
+    defs.appendChild(grad);
+  }
+  const toArea = pts => toPath(pts) + " L" + mapX(maxKloc).toFixed(2) + "," + mapY(0).toFixed(2) + " L" + mapX(minKloc).toFixed(2) + "," + mapY(0).toFixed(2) + " Z";
+  addEl("path", {d: toArea(pointsII), fill: "url(#curve-grad-ii)", class: "curve-area"});
+  addEl("path", {d: toArea(pointsI), fill: "url(#curve-grad-i)", class: "curve-area"});
+  addEl("path", {d: toPath(pointsI), fill: "none", stroke: "var(--series-i)", "stroke-width": 2.75, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, class: "curve-line"});
+  addEl("path", {d: toPath(pointsII), fill: "none", stroke: "var(--series-ii)", "stroke-width": 2.75, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, class: "curve-line"});
+
+  // Direct labels at the line ends (identity never relies on colour alone)
+  const endI = pointsI[pointsI.length - 1];
+  const endII = pointsII[pointsII.length - 1];
+  const yEndI = mapY(endI[1]);
+  const yEndII = mapY(endII[1]);
+  const iIsHigher = yEndI <= yEndII;
+  const labelX = W - pad.right - 4;
+  addEl("text", {x: labelX, y: (iIsHigher ? yEndI - 9 : yEndI + 18).toFixed(2), "text-anchor": "end", fill: "var(--text)", "font-size": fs, "font-weight": 600, ...halo}, "COCOMO I");
+  addEl("text", {x: labelX, y: (iIsHigher ? yEndII + 18 : yEndII - 9).toFixed(2), "text-anchor": "end", fill: "var(--text)", "font-size": fs, "font-weight": 600, ...halo}, "COCOMO II");
+
+  addEl("circle", {cx: xCurr.toFixed(2), cy: yI.toFixed(2), r: 6, fill: "var(--series-i)", stroke: "var(--surface-sunken)", "stroke-width": 2});
+  addEl("circle", {cx: xCurr.toFixed(2), cy: yII.toFixed(2), r: 6, fill: "var(--series-ii)", stroke: "var(--surface-sunken)", "stroke-width": 2});
+
+  const hoverLine = addEl("line", {x1: 0, y1: pad.top, x2: 0, y2: pad.top + height, stroke: "var(--text-secondary)", "stroke-width": 1, visibility: "hidden"});
+  const hoverDotI = addEl("circle", {cx: 0, cy: 0, r: 5, fill: "var(--series-i)", stroke: "var(--surface-sunken)", "stroke-width": 2, visibility: "hidden"});
+  const hoverDotII = addEl("circle", {cx: 0, cy: 0, r: 5, fill: "var(--series-ii)", stroke: "var(--surface-sunken)", "stroke-width": 2, visibility: "hidden"});
+
+  lastCurveState = {minKloc, maxKloc, maxEffort, pad, width, height, W, H, params, currentKloc, mapX, mapY, hoverLine, hoverDotI, hoverDotII};
+
+  const faster = params && currentRes.exponent > COCOMO_I_MODES[params.modeKey].b ? "COCOMO II" : "COCOMO I";
+  byId("curve-caption").textContent =
+    "Your project (" + format(currentKloc, 2) + " KLOC): Basic COCOMO I = " + format(currentRes.basic.effort, 2) +
+    " PM, COCOMO II Early Design = " + format(currentRes.early.effort, 2) + " PM. " +
+    (currentRes.exponent === COCOMO_I_MODES[params.modeKey].b ? "Both curves bend at the same rate." :
+      faster + "'s curve bends upward faster (exponent " + (faster === "COCOMO II" ? currentRes.exponent.toFixed(4) : COCOMO_I_MODES[params.modeKey].b) + ").");
+}
+
+// Hover, touch & keyboard scrubbing using exact SVG coordinates
+function setupCurveInteraction() {
+  const svg = byId("sensitivity-svg");
+  const tooltip = byId("svg-tooltip");
+  let activeK = null;
+
+  const showAtKloc = k => {
+    if (!lastCurveState) return;
+    const {minKloc, maxKloc, params, mapX, mapY, hoverLine, hoverDotI, hoverDotII} = lastCurveState;
+    const clampedK = Math.max(minKloc, Math.min(maxKloc, k));
+    activeK = clampedK;
+    const res = clampedK === 0 ? {basic: {effort: 0}, early: {effort: 0}} : computeModels({...params, kloc: clampedK});
+
+    const cx = mapX(clampedK).toFixed(2);
+    const cyI = mapY(res.basic.effort).toFixed(2);
+    const cyII = mapY(res.early.effort).toFixed(2);
+    hoverLine.setAttribute("x1", cx);
+    hoverLine.setAttribute("x2", cx);
+    hoverLine.setAttribute("visibility", "visible");
+    hoverDotI.setAttribute("cx", cx);
+    hoverDotI.setAttribute("cy", cyI);
+    hoverDotI.setAttribute("visibility", "visible");
+    hoverDotII.setAttribute("cx", cx);
+    hoverDotII.setAttribute("cy", cyII);
+    hoverDotII.setAttribute("visibility", "visible");
+
+    tooltip.textContent = "";
+    tooltip.appendChild(el("div", "tt-head", format(clampedK, 2) + " KLOC"));
+    for (const [dotClass, name, value] of [["dot-i", "COCOMO I", res.basic.effort], ["dot-ii", "COCOMO II", res.early.effort]]) {
+      const row = el("div", "tt-row");
+      const dot = el("span", dotClass);
+      dot.setAttribute("aria-hidden", "true");
+      row.append(dot, name + ": " + format(value, 2) + " PM");
+      tooltip.appendChild(row);
+    }
+    tooltip.hidden = false;
+
+    const rect = svg.getBoundingClientRect();
+    const pxX = (Number(cx) / lastCurveState.W) * rect.width;
+    const pxY = (Math.min(Number(cyI), Number(cyII)) / lastCurveState.H) * rect.height;
+    const tipX = pxX + 14 + tooltip.offsetWidth > rect.width - 8 ? pxX - 14 - tooltip.offsetWidth : pxX + 14;
+    const tipY = Math.max(8, pxY - tooltip.offsetHeight - 10);
+    tooltip.style.left = Math.max(8, tipX) + "px";
+    tooltip.style.top = tipY + "px";
+  };
+
+  const hideTooltip = () => {
+    tooltip.hidden = true;
+    activeK = null;
+    if (lastCurveState) {
+      lastCurveState.hoverLine.setAttribute("visibility", "hidden");
+      lastCurveState.hoverDotI.setAttribute("visibility", "hidden");
+      lastCurveState.hoverDotII.setAttribute("visibility", "hidden");
+    }
+  };
+
+  const fromPointer = event => {
+    if (!lastCurveState) return;
+    const {minKloc, maxKloc, pad, width, W} = lastCurveState;
+    const rect = svg.getBoundingClientRect();
+    let svgX;
+    const ctm = svg.getScreenCTM();
+    if (ctm) {
+      const pt = svg.createSVGPoint();
+      pt.x = event.clientX;
+      pt.y = event.clientY;
+      svgX = pt.matrixTransform(ctm.inverse()).x;
+    } else {
+      svgX = ((event.clientX - rect.left) / rect.width) * W;
+    }
+    const clampedX = Math.max(pad.left, Math.min(pad.left + width, svgX));
+    showAtKloc(minKloc + ((clampedX - pad.left) / width) * (maxKloc - minKloc));
+  };
+
+  svg.addEventListener("pointermove", fromPointer);
+  svg.addEventListener("pointerdown", fromPointer);
+  svg.addEventListener("keydown", event => {
+    if (!lastCurveState) return;
+    const step = lastCurveState.maxKloc / 25;
+    const baseK = activeK !== null ? activeK : lastCurveState.currentKloc;
+    if (event.key === "ArrowRight") { event.preventDefault(); showAtKloc(baseK + step); }
+    else if (event.key === "ArrowLeft") { event.preventDefault(); showAtKloc(baseK - step); }
+    else if (event.key === "Home") { event.preventDefault(); showAtKloc(lastCurveState.minKloc); }
+    else if (event.key === "End") { event.preventDefault(); showAtKloc(lastCurveState.maxKloc); }
+    else if (event.key === "Escape") hideTooltip();
+  });
+  svg.addEventListener("pointerleave", hideTooltip);
+  svg.addEventListener("blur", hideTooltip);
+
+  // Draw the curves in the first time the chart scrolls into view.
+  const reveal = () => svg.classList.add("is-revealed");
+  if (reducedMotion() || !("IntersectionObserver" in window)) reveal();
+  else {
+    const io = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { reveal(); io.disconnect(); }
+    }, {threshold: 0.35});
+    io.observe(svg);
+  }
+  window.addEventListener("beforeprint", reveal);
+
+  // Redraw at the new width when the container is resized.
+  if ("ResizeObserver" in window) {
+    let lastWidth = 0;
+    let frame = 0;
+    new ResizeObserver(entries => {
+      const w = Math.round(entries[0].contentRect.width);
+      if (!w || w === lastWidth) return;
+      lastWidth = w;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (ui.curveArgs && !byId("analytics").hidden) {
+          hideTooltip();
+          renderSensitivityCurve(...ui.curveArgs);
+        }
+      });
+    }).observe(svg.parentElement);
+  }
+}
+
+/* ---------- Floating live estimate ---------- */
+
+function updateLiveBar() {
+  byId("live-scenario").textContent = SCENARIO_NAMES[ui.activePreset] + (ui.dirty ? " (edited)" : "");
+  const last = ui.lastRes;
+  if (!last) return;
+  const {res} = last;
+  byId("live-effort1").textContent = format(res.basic.effort, 2) + " PM";
+  byId("live-effort2").textContent = format(res.early.effort, 2) + " PM";
+  byId("live-diff").textContent = formatSigned((res.early.effort / res.basic.effort - 1) * 100, 1) + "% effort";
+  byId("live-cost").textContent = "SAR " + format(Math.min(res.basic.cost, res.early.cost) / 1000, 0) + "K–" + format(Math.max(res.basic.cost, res.early.cost) / 1000, 0) + "K";
+}
+
+/* ---------- Section views (sidebar navigation) ---------- */
+
+function renderSteps(id, steps) {
+  const list = byId(id);
+  list.textContent = "";
+  for (const st of steps) {
+    const li = el("li");
+    const label = el("span", "step-label");
+    if (st.dot) {
+      const dot = el("span", st.dot);
+      dot.setAttribute("aria-hidden", "true");
+      label.appendChild(dot);
+    }
+    label.append(st.label);
+    li.appendChild(label);
+    if (st.expr) li.appendChild(el("span", "step-expr", st.expr));
+    const value = el("span", "step-value", st.value);
+    if (st.unit) value.appendChild(el("small", "", st.unit));
+    li.appendChild(value);
+    list.appendChild(li);
+  }
+}
+
+function renderPair(id, v1, v2, digits, unit, prefix = "") {
+  const box = byId(id);
+  box.textContent = "";
+  const max = Math.max(v1, v2) || 1;
+  for (const [cls, name, v] of [["i", "COCOMO I", v1], ["ii", "COCOMO II", v2]]) {
+    const row = el("div", "kpi-row");
+    const tag = el("span", "kpi-model-tag");
+    const dot = el("span", "dot-" + cls);
+    dot.setAttribute("aria-hidden", "true");
+    tag.append(dot, name);
+    const track = el("div", "track");
+    track.setAttribute("aria-hidden", "true");
+    const bar = el("div", "bar bar-" + cls);
+    bar.style.width = (100 * v / max) + "%";
+    track.appendChild(bar);
+    const value = el("span", "kpi-value");
+    value.append(el("span", "kpi-num", prefix + format(v, digits)));
+    if (unit) value.append(el("span", "kpi-u", unit));
+    row.append(tag, track, value);
+    box.appendChild(row);
+  }
+}
+
+function renderSectionViews(res, c) {
+  const {a, b, d, label} = c.modeCfg;
+  const k3 = format(c.kloc, 3);
+  const rateText = "SAR " + format(c.rate, Number.isInteger(c.rate) ? 0 : 2);
+  const pm1 = format(res.basic.effort, 2), pm2 = format(res.early.effort, 2), pmNs = format(res.early.effortNs, 2);
+  const t1 = format(res.basic.duration, 2), t2 = format(res.early.duration, 2);
+  const sced = c.scedPct !== 1 ? " × " + c.scedPct.toFixed(2) : "";
+
+  // Size
+  const locs = Array.from(document.querySelectorAll(".loc-input")).map(f => format(f.valueAsNumber, 0));
+  renderSteps("size-steps", [
+    {label: "Add up every module", expr: (locs.length > 6 ? locs.slice(0, 6).join(" + ") + " + …" : locs.join(" + ")), value: format(c.size, 0), unit: "LOC"},
+    {label: "Convert to thousands of lines", expr: format(c.size, 0) + " ÷ 1,000", value: k3, unit: "KLOC"},
+    {label: "COCOMO I effort grows with KLOC^b", dot: "dot-i", expr: "b = " + b + " (" + label + " mode)", value: pm1, unit: "PM"},
+    {label: "COCOMO II effort grows with KLOC^E", dot: "dot-ii", expr: "E = " + res.exponent.toFixed(4) + " (from the scale factors)", value: pm2, unit: "PM"},
+    {label: "If the project were twice as large", expr: "effort × 2^b  vs.  effort × 2^E", value: "×" + format(2 ** b, 2) + " vs ×" + format(2 ** res.exponent, 2)}
+  ]);
+
+  // COCOMO I
+  const tbody = byId("mode-table");
+  tbody.textContent = "";
+  for (const [key, mode] of Object.entries(COCOMO_I_MODES)) {
+    const tr = el("tr", key === c.modeKey ? "is-active" : "");
+    const th = el("th", "", mode.label + (key === c.modeKey ? " (selected)" : ""));
+    th.scope = "row";
+    const cell = (text, name) => { const td = el("td", "", text); td.dataset.label = name; return td; };
+    tr.append(th, cell(mode.a.toFixed(1), "a"), cell(mode.b.toFixed(2), "b"), cell(mode.d.toFixed(2), "d"));
+    tbody.appendChild(tr);
+  }
+  renderSteps("c1-steps", [
+    {label: "Size", expr: format(c.size, 0) + " LOC ÷ 1,000", value: k3, unit: "KLOC"},
+    {label: "Effort", expr: "PM = " + a + " × " + k3 + "^" + b, value: pm1, unit: "person-months"},
+    {label: "Duration", expr: "TDEV = 2.5 × " + pm1 + "^" + d, value: t1, unit: "months"},
+    {label: "Average staffing", expr: pm1 + " ÷ " + t1, value: format(res.basic.staff, 2), unit: "FTE"},
+    {label: "Labor cost", expr: pm1 + " × " + rateText, value: "SAR " + format(res.basic.cost, 0)}
+  ]);
+
+  // COCOMO II
+  renderSteps("c2-steps", [
+    {label: "Scale factors → exponent E", expr: "E = 0.91 + 0.01 × " + c.scaleSum.toFixed(2), value: res.exponent.toFixed(4)},
+    {label: "Effort adjustment factor (EAF)", expr: "PREX " + c.prex.toFixed(2) + " × other multipliers " + c.otherEm.toFixed(3), value: res.eafTotal.toFixed(3)},
+    {label: "Nominal-schedule effort", expr: "PM_NS = 2.94 × " + k3 + "^" + res.exponent.toFixed(4) + " × " + (c.prex * c.eafNoSced).toFixed(3), value: pmNs, unit: "person-months"},
+    {label: "Effort with schedule constraint", expr: "PM = " + pmNs + " × SCED " + c.scedEm.toFixed(2), value: pm2, unit: "person-months"},
+    {label: "Duration", expr: "TDEV = 3.67 × " + pmNs + "^" + res.scheduleExponent.toFixed(5) + sced, value: t2, unit: "months"},
+    {label: "Average staffing", expr: pm2 + " ÷ " + t2, value: format(res.early.staff, 2), unit: "FTE"},
+    {label: "Labor cost", expr: pm2 + " × " + rateText, value: "SAR " + format(res.early.cost, 0)}
+  ]);
+
+  // Schedule & team
+  renderPair("sched-time", res.basic.duration, res.early.duration, 2, "mo");
+  renderPair("sched-staff", res.basic.staff, res.early.staff, 2, "FTE");
+  renderSteps("sched-time-steps", [
+    {label: "COCOMO I", dot: "dot-i", expr: "TDEV = 2.5 × " + pm1 + "^" + d, value: t1, unit: "months"},
+    {label: "COCOMO II", dot: "dot-ii", expr: "TDEV = 3.67 × " + pmNs + "^" + res.scheduleExponent.toFixed(5) + sced, value: t2, unit: "months"}
+  ]);
+  renderSteps("sched-staff-steps", [
+    {label: "COCOMO I", dot: "dot-i", expr: pm1 + " PM ÷ " + t1 + " months", value: format(res.basic.staff, 2), unit: "FTE"},
+    {label: "COCOMO II", dot: "dot-ii", expr: pm2 + " PM ÷ " + t2 + " months", value: format(res.early.staff, 2), unit: "FTE"}
+  ]);
+  const timeDiff = res.early.duration - res.basic.duration;
+  const staffPct = (res.early.staff / res.basic.staff - 1) * 100;
+  byId("sched-note").textContent =
+    "COCOMO II's schedule is " + format(Math.abs(timeDiff), 2) + " months " + (timeDiff >= 0 ? "longer" : "shorter") +
+    ", so it spreads its effort over " + (timeDiff >= 0 ? "more" : "fewer") + " months and averages " +
+    format(Math.abs(staffPct), 1) + "% " + (staffPct >= 0 ? "more" : "fewer") + " people. " +
+    (c.scedPct !== 1 ? "The schedule constraint (SCED " + c.scedLabel + ") is active. " : "") +
+    "To compress or stretch the COCOMO II schedule, change SCED in the COCOMO II section.";
+
+  // Cost
+  renderPair("cost-pair", res.basic.cost, res.early.cost, 0, "SAR");
+  const costDiff = res.early.cost - res.basic.cost;
+  renderSteps("cost-steps", [
+    {label: "COCOMO I", dot: "dot-i", expr: pm1 + " PM × " + rateText, value: "SAR " + format(res.basic.cost, 0)},
+    {label: "COCOMO II", dot: "dot-ii", expr: pm2 + " PM × " + rateText, value: "SAR " + format(res.early.cost, 0)},
+    {label: "Difference (II − I)", expr: "SAR " + format(res.early.cost, 0) + " − SAR " + format(res.basic.cost, 0),
+      value: formatSigned(costDiff, 0, "SAR ") + " (" + formatSigned((res.early.cost / res.basic.cost - 1) * 100, 1) + "%)"}
+  ]);
+}
+
+let viewOrder = [];
+
+function showView(key, {focus = false} = {}) {
+  if (!viewOrder.includes(key)) key = "overview";
+  for (const view of document.querySelectorAll(".view")) view.hidden = view.dataset.view !== key;
+  for (const link of document.querySelectorAll("[data-nav]")) {
+    if (link.dataset.nav === key) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  document.body.dataset.view = key;
+  const active = document.querySelector('[data-nav="' + key + '"]');
+  if (active && active.parentElement.parentElement.scrollWidth > active.parentElement.parentElement.clientWidth) {
+    active.scrollIntoView({block: "nearest", inline: "center"});
+  }
+  if (focus) {
+    window.scrollTo(0, 0);
+    const heading = key === "overview" ? byId("page-title") : byId("h-" + key);
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({preventScroll: true});
+    }
+  }
+}
+
+function routeFromHash(focus) {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) { showView("overview", {focus}); return; }
+  const target = document.getElementById(id);
+  const view = target && (target.matches(".view") ? target : target.closest(".view"));
+  if (!view) return;
+  showView(view.dataset.view, {focus: focus && target === view});
+  if (target !== view) target.scrollIntoView({block: "start"});
+}
+
+function setupViews() {
+  viewOrder = Array.from(document.querySelectorAll(".view")).map(v => v.dataset.view);
+  const titleOf = key => document.querySelector('[data-nav="' + key + '"] span').textContent;
+  viewOrder.forEach((key, i) => {
+    const pager = el("nav", "view-pager");
+    pager.setAttribute("aria-label", "Previous and next section");
+    const link = (target, cls, small, text) => {
+      const a = el("a", "pager-link " + cls);
+      a.href = "#view-" + target;
+      a.append(el("span", "", small), el("strong", "", text));
+      pager.appendChild(a);
+    };
+    if (i > 0) link(viewOrder[i - 1], "pager-prev", "Previous", "← " + titleOf(viewOrder[i - 1]));
+    if (i < viewOrder.length - 1) link(viewOrder[i + 1], "pager-next", "Next", titleOf(viewOrder[i + 1]) + " →");
+    byId("view-" + key).appendChild(pager);
+  });
+  window.addEventListener("hashchange", () => routeFromHash(true));
+  routeFromHash(false);
+}
+
+/* ---------- Header actions ---------- */
+
+function setupThemeToggle() {
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const btn = byId("theme-toggle");
+  const label = byId("theme-label");
+  const moonIcon = byId("icon-moon");
+  const sunIcon = byId("icon-sun");
+
+  const syncLabel = theme => {
+    const isDark = theme === "dark";
+    label.textContent = isDark ? "Light mode" : "Dark mode";
+    btn.title = isDark ? "Switch to light mode" : "Switch to dark mode";
+    moonIcon.hidden = isDark;
+    sunIcon.hidden = !isDark;
+  };
+  syncLabel(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+
+  btn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    meta.content = next;
+    syncLabel(next);
+    try { localStorage.setItem("ldes-theme", next); } catch (_) {}
+    announce((next === "dark" ? "Dark" : "Light") + " mode on.");
+  });
+}
+
+function buildSummaryText() {
+  const last = ui.lastRes;
+  if (!last) return "";
+  const {res, sizeText, modeCfg, rate} = last;
+  return [
+    "Loan Desk Estimator (CPIT-456)",
+    "Scenario: " + byId("assume-scenario").textContent,
+    "Size: " + sizeText + " | Labor rate: SAR " + format(rate, Number.isInteger(rate) ? 0 : 2) + " per person-month",
+    "Model settings: " + byId("active-params-pill").textContent,
+    "COCOMO I (Basic, " + modeCfg.label + "): " + format(res.basic.effort, 2) + " PM, " + format(res.basic.duration, 2) + " months, " +
+      format(res.basic.staff, 2) + " FTE, SAR " + format(res.basic.cost, 0),
+    "COCOMO II (Early Design): " + format(res.early.effort, 2) + " PM, " + format(res.early.duration, 2) + " months, " +
+      format(res.early.staff, 2) + " FTE, SAR " + format(res.early.cost, 0),
+    "Insight: " + byId("finding").textContent
+  ].join("\n");
+}
+
+function setupCopySummary() {
+  const btn = byId("copy-summary");
+  const label = byId("copy-label");
+  let timer = null;
+
+  btn.addEventListener("click", async () => {
+    const summary = buildSummaryText();
+    let ok = false;
+    if (!summary) {
+      label.textContent = "Fix inputs first";
+      announce("Nothing to copy. Fix the highlighted inputs first.");
+    } else {
+      try {
+        await navigator.clipboard.writeText(summary);
+        ok = true;
+      } catch (_) {
+        const area = el("textarea");
+        area.value = summary;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+        area.remove();
+      }
+      label.textContent = ok ? "Copied!" : "Copy failed";
+      announce(ok ? "Estimate summary copied to the clipboard." : "Copy failed. Your browser blocked clipboard access.");
+    }
+    btn.classList.add("is-feedback");
+    clearTimeout(timer);
+    timer = setTimeout(() => { label.textContent = "Copy summary"; }, 2000);
+  });
+}
+
+// Keep toggletip aria-expanded synchronized and expand details when printing
+document.addEventListener("toggle", event => {
+  const target = event.target;
+  if (!(target instanceof HTMLElement) || !target.hasAttribute("popover") || !target.id) return;
+  const trigger = document.querySelector(`[popovertarget="${CSS.escape(target.id)}"]`);
+  if (trigger) trigger.setAttribute("aria-expanded", String(event.newState === "open"));
+}, true);
+
+let printOpenStates = null;
+window.addEventListener("beforeprint", () => {
+  const detailsEls = Array.from(document.querySelectorAll("details"));
+  printOpenStates = detailsEls.map(d => d.open);
+  detailsEls.forEach(d => { d.open = true; });
+});
+window.addEventListener("afterprint", () => {
+  if (!printOpenStates) return;
+  const detailsEls = Array.from(document.querySelectorAll("details"));
+  detailsEls.forEach((d, idx) => { d.open = Boolean(printOpenStates[idx]); });
+  printOpenStates = null;
+});
+
+/* ---------- Wiring ---------- */
+
+createAdvancedControls();
+renderScenarioFacts();
+applyPreset("baseline");
+setupCurveInteraction();
+setupThemeToggle();
+setupCopySummary();
+setupToast();
+setupViews();
+byId("print-date").textContent = "Generated: " + new Date().toLocaleDateString("en-US", {year: "numeric", month: "short", day: "numeric"});
+ui.initialized = true;
+introAnimation();
+
+byId("case-form").addEventListener("input", event => {
+  if (event.target && event.target.name === "scenario") return;
+  markPresetInactive();
+  compare();
+});
+byId("case-form").addEventListener("submit", event => event.preventDefault());
+
+for (const radio of document.querySelectorAll("[data-preset]")) {
+  radio.addEventListener("change", () => {
+    if (radio.checked) requestPreset(radio.dataset.preset, "Switching to");
+  });
+}
+byId("restore").addEventListener("click", () => requestPreset("baseline", "Resetting to"));
+byId("placeholder-restore").addEventListener("click", () => requestPreset("baseline", "Restoring"));
+function goToFirstInvalid() {
+  const field = ui.firstInvalid;
+  if (!field) return;
+  const view = field.closest(".view");
+  if (view && view.hidden) {
+    history.pushState(null, "", "#" + view.id);
+    showView(view.dataset.view);
+  }
+  field.scrollIntoView({behavior: reducedMotion() ? "auto" : "smooth", block: "center"});
+  field.focus({preventScroll: true});
+  if (typeof field.select === "function") field.select();
+}
+byId("placeholder-fix").addEventListener("click", goToFirstInvalid);
+for (const btn of document.querySelectorAll(".go-invalid")) btn.addEventListener("click", goToFirstInvalid);
+
+byId("add-module").addEventListener("click", () => {
+  const count = byId("module-list").children.length + 1;
+  const input = addModuleRow("Module " + count, 500);
+  const item = input.closest(".module-item");
+  item.classList.add("is-new");
+  setTimeout(() => item.classList.remove("is-new"), 1600);
+  markPresetInactive();
+  compare();
+  input.focus();
+  input.select();
+  announce("Module " + count + " added with 500 LOC.");
+});
+
+byId("reset-drivers").addEventListener("click", () => {
+  const before = driverSelects().map(({select}) => select.selectedIndex);
+  let changed = false;
+  for (const {def, select} of driverSelects()) {
+    if (select.selectedIndex !== def.defaultIdx) changed = true;
+    select.selectedIndex = def.defaultIdx;
+  }
+  if (!changed) { announce("All drivers are already Nominal."); return; }
+  markPresetInactive();
+  compare();
+  showToast("Scale factors and effort multipliers reset to Nominal.", () => {
+    driverSelects().forEach(({select}, i) => { select.selectedIndex = before[i]; });
+    compare();
+    announce("Driver settings restored.");
+  });
+});
+
+byId("print-btn").addEventListener("click", () => window.print());
+</script>
+</body>
+</html>
