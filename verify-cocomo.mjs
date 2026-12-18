@@ -119,8 +119,14 @@ const requiredIds = [
   "sensitivity-svg", "svg-tooltip", "finding", "eaf-breakdown", "equations", "substitutions",
   "print-btn", "theme-toggle", "copy-summary", "custom-badge",
   "placeholder-msg", "placeholder-restore", "icon-moon", "icon-sun",
-  "other-em-readout", "active-params-pill"
+  "other-em-readout", "active-params-pill",
+  // UX layer: scenario radios, why-panel, staffing bars, feedback & recovery affordances
+  "scenario-section", "module-total", "staffbar1", "staffbar2", "why-grid", "why-notes", "impact",
+  "confirm-dialog", "toast-region", "toast-undo", "placeholder-fix", "reset-drivers", "adv-changed", "sr-status", "live-bar"
 ];
+for (const preset of Object.keys(api.PRESETS)) {
+  assert.ok(html.includes(`data-preset="${preset}"`), `Missing scenario control for preset "${preset}"`);
+}
 for (const id of requiredIds) {
   assert.ok(html.includes(`id="${id}"`), `Missing expected DOM id="${id}"`);
 }

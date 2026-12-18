@@ -8,10 +8,14 @@ Download or clone this repository, then open `loan-desk-estimator.html` in a mod
 
 ## Features
 
-- **Module breakdown & custom modules:** Edit estimated new logical LOC for each module, view each module's percentage share of total size, or add/remove modules dynamically.
-- **Quick scenarios:** Switch between **Baseline (4.8 KLOC)**, **Tight & complex**, and **Large scale (20 KLOC)** presets, or click **Restore baseline** to reset.
-- **Full COCOMO I & II controls:** Choose the COCOMO I development mode (`Organic`, `Semi-detached`, `Embedded`), select COCOMO II `PREX` across the 7-point rating scale, and expand **Advanced COCOMO II parameters** to adjust all 5 Scale Factors (`PREC`, `FLEX`, `RESL`, `TEAM`, `PMAT`) and the remaining 6 Early Design Effort Multipliers (`RCPX`, `RUSE`, `PDIF`, `PERS`, `FCIL`, `SCED`).
-- **Visual & tabular comparison:** View side-by-side effort and labor cost bars, a difference column (`II vs I`) across every metric, a live SVG **Size sensitivity curve** (`KLOC vs. Effort`), live substituted formulas in **How the estimates work**, and a **Print / PDF** view.
+- **Section-by-section layout:** A sidebar opens one section at a time: Overview, Size (LOC), COCOMO I, COCOMO II, Comparison, Schedule & team, Cost (SAR), Size sensitivity, and Method & references. Each model section shows its calculation step by step with your current numbers, a live summary bar stays at the top, and Previous/Next buttons make it easy to present in order.
+- **Scenarios:** Choose **Baseline**, **Tight & complex**, or **Large scale**. Each card explains its purpose, key assumptions, and when to use it. Switching scenarios or clicking **Reset to baseline** after editing asks for confirmation first.
+- **Module editor:** Edit each module's new logical LOC and see its share of total size and the running total. Add or remove modules; a removed module can be restored with **Undo**. Invalid sizes show an inline message on the affected field.
+- **Full COCOMO I & II controls:** Choose the COCOMO I development mode (`Organic`, `Semi-detached`, `Embedded`) and COCOMO II `PREX`. Expand **Advanced COCOMO II drivers** to adjust all 5 Scale Factors (`PREC`, `FLEX`, `RESL`, `TEAM`, `PMAT`) and the 6 other Early Design Effort Multipliers, grouped as Product (`RCPX`, `RUSE`), Platform (`PDIF`), Personnel (`PERS`), and Project (`FCIL`, `SCED`). Each driver has a short explanation, and changed drivers are highlighted.
+- **Results & comparison:** Effort, duration, average staffing, and labor cost are shown for both models with zero-based comparison bars and a plain-language difference. After you edit, a line shows the impact of your changes compared with the starting scenario.
+- **Analysis:** **Why the estimates differ** splits the effort ratio exactly into a starting multiplier and a size-scaling factor. Also includes a **Difference analysis** table, an interactive **effort vs. project size** chart (mouse, touch, or keyboard), case-study assumptions, and live substituted formulas.
+- **Export:** **Export PDF** opens a print-optimised report (results first, all sections expanded); **Copy summary** copies a plain-text summary.
+- **Accessibility:** Keyboard operable, visible focus, labelled controls and errors, WCAG AA contrast in light and dark themes (the dark theme follows the OS setting by default), and responsive layouts from phone to desktop.
 
 ## Verify calculations
 
